@@ -1,0 +1,185 @@
+{
+  "catalog_type": "ITEM",
+  "version": "1.1",
+  "total_records": 5,
+  "records": [
+    {
+      "atfarm_id": "item_hoi_huyet_dan",
+      "game_id": null,
+      "name": "Hồi Huyết Đơn",
+      "category": "consumable",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Hồi Huyết Đơn",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_ITEM_NAME_HHD",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Shop_Grid",
+            "confidence": 0.94,
+            "raw_evidence_reference": "Shop_Potion_Item_Cell"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN"
+        },
+        "vendor_npc_atfarm_id": {
+          "value": "npc_chu_duoc_diem",
+          "status": "OBSERVED"
+        },
+        "effect": {
+          "value": "Hồi phục HP",
+          "status": "HYPOTHESIS"
+        },
+        "durability_supported": {
+          "value": false,
+          "status": "STATIC_ONLY"
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED"
+    },
+    {
+      "atfarm_id": "item_hoi_khi_dan",
+      "game_id": null,
+      "name": "Hồi Khí Đơn",
+      "category": "consumable",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Hồi Khí Đơn",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_ITEM_NAME_HKD",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Shop_Grid",
+            "confidence": 0.94,
+            "raw_evidence_reference": "Shop_Potion_Item_Cell"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN"
+        },
+        "vendor_npc_atfarm_id": {
+          "value": "npc_chu_duoc_diem",
+          "status": "OBSERVED"
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED"
+    },
+    {
+      "atfarm_id": "item_tho_dia_phu",
+      "game_id": null,
+      "name": "Thổ Địa Phù",
+      "category": "consumable",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Thổ Địa Phù",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_ITEM_NAME_TDP",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Shop_Grid",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Shop_General_Item_Cell"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN"
+        },
+        "vendor_npc_atfarm_id": {
+          "value": "npc_chu_tap_hoa",
+          "status": "OBSERVED"
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED"
+    },
+    {
+      "atfarm_id": "item_cuu_chuyen_hoan_hon_dan",
+      "game_id": null,
+      "name": "Cửu Chuyển Hoàn Hồn Đan",
+      "category": "consumable",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Cửu Chuyển Hoàn Hồn Đan",
+          "status": "STATIC_ONLY",
+          "evidence": {
+            "evidence_id": "EV_ITEM_NAME_CCHHD",
+            "artifact_path": "lib/arm64-v8a/libMyGame.so",
+            "artifact_sha256": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+            "observed_at": "2026-11-26T10:43:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "ELF_String_Analysis",
+            "confidence": 1.0,
+            "raw_evidence_reference": "rodata_item_string"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN"
+        }
+      },
+      "overall_record_status": "STATIC_ONLY"
+    },
+    {
+      "atfarm_id": "item_tan_thu_kiem",
+      "game_id": null,
+      "name": "Tân Thủ Kiếm",
+      "category": "equipment",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Tân Thủ Kiếm",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_ITEM_NAME_TTK",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Shop_Grid",
+            "confidence": 0.95,
+            "raw_evidence_reference": "Shop_Weapon_Item_Cell"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN"
+        },
+        "durability_supported": {
+          "value": true,
+          "status": "STATIC_ONLY"
+        },
+        "durability_default": {
+          "value": "100/100",
+          "status": "HYPOTHESIS"
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED"
+    }
+  ]
+}

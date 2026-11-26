@@ -1,0 +1,99 @@
+[2026-11-26 11:49:22.272] ================================================================================
+[2026-11-26 11:49:22.272] ATFarm Phase 3 - Independent Artifact Verification & Evidence Audit
+[2026-11-26 11:49:22.272] Execution started at: 2026-11-26T11:49:22.272024
+[2026-11-26 11:49:22.272] Target CDN directory: research/vhtk2/official_cdn
+[2026-11-26 11:49:22.272] Target APK path: research/vhtk2/pulled_apk/base.apk
+[2026-11-26 11:49:22.272] ================================================================================
+[2026-11-26 11:49:22.272] [OK] No temporary .part files detected in CDN directory. All downloads clean.
+[2026-11-26 11:49:22.272] 
+Processing target: filelist.ini
+[2026-11-26 11:49:22.272]   Path: research/vhtk2/official_cdn\filelist.ini
+[2026-11-26 11:49:22.272]   Size: 183 bytes (Expected: 183 | Match: True)
+[2026-11-26 11:49:22.272]   Computing SHA-256 (fresh streaming calculation)...
+[2026-11-26 11:49:22.273]   SHA-256: d84e20db350cfde77f4ca65dd9c73d7c1640631ebbba13f46c64f40fefd54fca (calculated in 0.00s)
+[2026-11-26 11:49:22.273] 
+Processing target: data.zip
+[2026-11-26 11:49:22.273]   Path: research/vhtk2/official_cdn\data.zip
+[2026-11-26 11:49:22.273]   Size: 224,800 bytes (Expected: 224,800 | Match: True)
+[2026-11-26 11:49:22.273]   Computing SHA-256 (fresh streaming calculation)...
+[2026-11-26 11:49:22.274]   SHA-256: 683d571b678d3e2eae4f161f2475da2f8a157203bdbdba7d2362c2b1fa09742a (calculated in 0.00s)
+[2026-11-26 11:49:22.274]   Testing ZIP integrity (CRC32, entry headers)...
+[2026-11-26 11:49:22.280]   ZIP Test: PASS | Total Entries: 3
+[2026-11-26 11:49:22.280] 
+Processing target: font.pak
+[2026-11-26 11:49:22.280]   Path: research/vhtk2/official_cdn\font.pak
+[2026-11-26 11:49:22.280]   Size: 9,835 bytes (Expected: 9,835 | Match: True)
+[2026-11-26 11:49:22.280]   Computing SHA-256 (fresh streaming calculation)...
+[2026-11-26 11:49:22.281]   SHA-256: c88d9ba553dbf87dc079ac96f7b78b1b1b7066818173a6126bcb968d481d9f8d (calculated in 0.00s)
+[2026-11-26 11:49:22.281] 
+Processing target: spr.pak
+[2026-11-26 11:49:22.281]   Path: research/vhtk2/official_cdn\spr.pak
+[2026-11-26 11:49:22.281]   Size: 953,763 bytes (Expected: 953,763 | Match: True)
+[2026-11-26 11:49:22.281]   Computing SHA-256 (fresh streaming calculation)...
+[2026-11-26 11:49:22.283]   SHA-256: c661a2b9013d3d4deafcebec84e656137d90333df0e9b57819d9aead90e130da (calculated in 0.00s)
+[2026-11-26 11:49:22.283] 
+Processing target: uimage.pak
+[2026-11-26 11:49:22.283]   Path: research/vhtk2/official_cdn\uimage.pak
+[2026-11-26 11:49:22.283]   Size: 35,962,861 bytes (Expected: 35,962,861 | Match: True)
+[2026-11-26 11:49:22.283]   Computing SHA-256 (fresh streaming calculation)...
+[2026-11-26 11:49:22.344]   SHA-256: 6f5f8f41b04ee0e142c6079166f86fa6eeef55e3bf816f8f36f41a64f37af379 (calculated in 0.06s)
+[2026-11-26 11:49:22.344] 
+Processing target: maps_c.pak
+[2026-11-26 11:49:22.344]   Path: research/vhtk2/official_cdn\maps_c.pak
+[2026-11-26 11:49:22.344]   Size: 74,237,302 bytes (Expected: 74,237,302 | Match: True)
+[2026-11-26 11:49:22.344]   Computing SHA-256 (fresh streaming calculation)...
+[2026-11-26 11:49:22.462]   SHA-256: dceabf2f1728cb59718284a8ea714f6b049e1dd84b2fe8d0b765ab9203f1635c (calculated in 0.12s)
+[2026-11-26 11:49:22.462] 
+Processing target: update_s.pak
+[2026-11-26 11:49:22.462]   Path: research/vhtk2/official_cdn\update_s.pak
+[2026-11-26 11:49:22.462]   Size: 77,624,034 bytes (Expected: 77,624,034 | Match: True)
+[2026-11-26 11:49:22.462]   Computing SHA-256 (fresh streaming calculation)...
+[2026-11-26 11:49:22.575]   SHA-256: 8c2862f933687d8e9869e90de333fb90c4f468f437082fb8e65ba53853c15cc2 (calculated in 0.11s)
+[2026-11-26 11:49:22.575] 
+Processing target: update_horse.pak
+[2026-11-26 11:49:22.575]   Path: research/vhtk2/official_cdn\update_horse.pak
+[2026-11-26 11:49:22.575]   Size: 267,888,260 bytes (Expected: 267,888,260 | Match: True)
+[2026-11-26 11:49:22.575]   Computing SHA-256 (fresh streaming calculation)...
+[2026-11-26 11:49:22.999]   SHA-256: 39bcd3180502bc02a923268e2f311b03d98aa8f67572d05a0ffa6c733e751433 (calculated in 0.42s)
+[2026-11-26 11:49:22.999] 
+Processing target: resource.pak
+[2026-11-26 11:49:23.000]   Path: research/vhtk2/official_cdn\resource.pak
+[2026-11-26 11:49:23.000]   Size: 309,810,037 bytes (Expected: 309,810,037 | Match: True)
+[2026-11-26 11:49:23.000]   Computing SHA-256 (fresh streaming calculation)...
+[2026-11-26 11:49:23.495]   SHA-256: 96b4fe695401786a5f0723ab2e2ef6dc7b92cd658056b3d73a558225ca30ef05 (calculated in 0.50s)
+[2026-11-26 11:49:23.495] 
+Processing target: update_cn.pak
+[2026-11-26 11:49:23.495]   Path: research/vhtk2/official_cdn\update_cn.pak
+[2026-11-26 11:49:23.495]   Size: 459,584,960 bytes (Expected: 459,584,960 | Match: True)
+[2026-11-26 11:49:23.495]   Computing SHA-256 (fresh streaming calculation)...
+[2026-11-26 11:49:24.212]   SHA-256: b2445b64847b279276963aba8e35b62e8aef188a97f892d1117d1580e9fbb633 (calculated in 0.72s)
+[2026-11-26 11:49:24.212] 
+Processing target: image.pak
+[2026-11-26 11:49:24.212]   Path: research/vhtk2/official_cdn\image.pak
+[2026-11-26 11:49:24.212]   Size: 1,048,615,358 bytes (Expected: 1,048,615,358 | Match: True)
+[2026-11-26 11:49:24.212]   Computing SHA-256 (fresh streaming calculation)...
+[2026-11-26 11:49:25.846]   SHA-256: 0efe0f6c3d8bd265f16065a6de776667439af7229e92ca96be66d98728dc2fe5 (calculated in 1.63s)
+[2026-11-26 11:49:25.846] 
+Processing target: update_c.pak
+[2026-11-26 11:49:25.846]   Path: research/vhtk2/official_cdn\update_c.pak
+[2026-11-26 11:49:25.846]   Size: 1,236,723,511 bytes (Expected: 1,236,723,511 | Match: True)
+[2026-11-26 11:49:25.846]   Computing SHA-256 (fresh streaming calculation)...
+[2026-11-26 11:49:27.750]   SHA-256: 53e364235e3c6303be9b9715753a7e53540a3d7595067b28353e8a10cdc0bc8f (calculated in 1.90s)
+[2026-11-26 11:49:27.750] 
+Processing target: base.apk
+[2026-11-26 11:49:27.750]   Path: research/vhtk2/pulled_apk/base.apk
+[2026-11-26 11:49:27.750]   Size: 209,220,485 bytes (Expected: 209,220,485 | Match: True)
+[2026-11-26 11:49:27.750]   Computing SHA-256 (fresh streaming calculation)...
+[2026-11-26 11:49:28.074]   SHA-256: 056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02 (calculated in 0.32s)
+[2026-11-26 11:49:28.074]   Testing ZIP integrity (CRC32, entry headers)...
+[2026-11-26 11:49:28.899]   ZIP Test: PASS | Total Entries: 1913
+[2026-11-26 11:49:28.899] 
+================================================================================
+[2026-11-26 11:49:28.899] Verification completed at: 2026-11-26T11:49:28.899112
+[2026-11-26 11:49:28.899] Total files audited: 13
+[2026-11-26 11:49:28.899] Total bytes verified: 3,720,855,389 bytes (3.4653 GiB)
+[2026-11-26 11:49:28.899] Total execution duration: 6.63 seconds
+[2026-11-26 11:49:28.899] Final Verification Outcome: ALL_VERIFIED_PASS
+[2026-11-26 11:49:28.899] ================================================================================
+[2026-11-26 11:49:28.910] Wrote JSON report to: research/vhtk2/INDEPENDENT_ARTIFACT_VERIFICATION.json
+[2026-11-26 11:49:28.911] Wrote JSON report to: INDEPENDENT_ARTIFACT_VERIFICATION.json

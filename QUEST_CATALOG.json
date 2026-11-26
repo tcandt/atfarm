@@ -1,0 +1,149 @@
+{
+  "catalog_type": "QUEST",
+  "version": "1.1",
+  "total_records": 3,
+  "records": [
+    {
+      "atfarm_id": "quest_tutorial_bai_kien_da_tau",
+      "game_id": null,
+      "game_id_status": "UNKNOWN",
+      "name": "Nhiệm vụ hướng dẫn Tân Thủ: Bái kiến Dã Tẩu",
+      "category": "tutorial",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Nhiệm vụ hướng dẫn Tân Thủ: Bái kiến Dã Tẩu",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_Q_NAME_TUTORIAL",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_HUD_Tracker",
+            "confidence": 0.98,
+            "raw_evidence_reference": "HUD_QuestTracker_LeftPanel"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN"
+        },
+        "auto_navigation_target": {
+          "value": "*Bái kiến Dã Tẩu",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_Q_NAV_TUTORIAL",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_HUD_Tracker",
+            "confidence": 0.98,
+            "raw_evidence_reference": "HUD_QuestTracker_ItemAsterisk"
+          }
+        },
+        "target_npc_atfarm_id": {
+          "value": "npc_da_tau",
+          "status": "OBSERVED"
+        },
+        "lifecycle_state": {
+          "value": "IN_PROGRESS",
+          "status": "OBSERVED"
+        },
+        "level_requirement": {
+          "value": 1,
+          "status": "HYPOTHESIS",
+          "is_production_executable": false
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED_WITH_HYPOTHESIS"
+    },
+    {
+      "atfarm_id": "quest_da_tau_daily",
+      "game_id": null,
+      "game_id_status": "UNKNOWN",
+      "name": "Chuỗi Nhiệm vụ Dã Tẩu Hàng Ngày",
+      "category": "daily",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Chuỗi Nhiệm vụ Dã Tẩu Hàng Ngày",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_Q_NAME_DATAU",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_NPC_Dialog",
+            "confidence": 0.95,
+            "raw_evidence_reference": "NPC_Dialog_DaTau"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN"
+        },
+        "max_daily_limit": {
+          "value": 40,
+          "status": "HYPOTHESIS",
+          "is_production_executable": false,
+          "note": "Traditional JX2 rule; needs runtime verification"
+        },
+        "task_subtypes": {
+          "value": [
+            "find_item",
+            "defeat_monsters",
+            "buy_equipment",
+            "deliver_letter"
+          ],
+          "status": "HYPOTHESIS"
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED_WITH_HYPOTHESIS"
+    },
+    {
+      "atfarm_id": "quest_sect_entry",
+      "game_id": null,
+      "game_id_status": "UNKNOWN",
+      "name": "Nhiệm vụ Gia nhập Môn phái",
+      "category": "sect",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Nhiệm vụ Gia nhập Môn phái",
+          "status": "STATIC_ONLY",
+          "evidence": {
+            "evidence_id": "EV_Q_SECT_STATIC",
+            "artifact_path": "lib/arm64-v8a/libMyGame.so",
+            "artifact_sha256": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+            "observed_at": "2026-11-26T10:43:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "ELF_Symbol_Analysis",
+            "confidence": 1.0,
+            "raw_evidence_reference": "Symbol:KUiTaskNote"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN"
+        },
+        "level_requirement": {
+          "value": 10,
+          "status": "HYPOTHESIS",
+          "is_production_executable": false
+        }
+      },
+      "overall_record_status": "STATIC_ONLY_WITH_HYPOTHESIS"
+    }
+  ]
+}

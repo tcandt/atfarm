@@ -1,0 +1,103 @@
+{
+  "update_s.pak": {
+    "status": 200,
+    "size_bytes": 77624034,
+    "last_modified": "Mon, 23 Nov 2026 02:58:00 GMT",
+    "etag": "\"lg7CR4kiNZxetkLqnZyikzV2eGA0\"",
+    "url": "https://dl.3cgame.vn/vhtk2/update_s.pak",
+    "exists": true
+  },
+  "maps_c.pak": {
+    "status": 200,
+    "size_bytes": 74237302,
+    "last_modified": "Thu, 25 Sep 2025 11:49:39 GMT",
+    "etag": "\"lo9FgUGO4sZuGC8vh7qMnMZHi36S\"",
+    "url": "https://dl.3cgame.vn/vhtk2/maps_c.pak",
+    "exists": true
+  },
+  "update_c.pak": {
+    "status": 200,
+    "size_bytes": 1236723511,
+    "last_modified": "Thu, 25 Sep 2025 11:56:51 GMT",
+    "etag": "\"lvkdgGgzofc6_gkf0nEMsAwMjEPP\"",
+    "url": "https://dl.3cgame.vn/vhtk2/update_c.pak",
+    "exists": true
+  },
+  "resource.pak": {
+    "status": 200,
+    "size_bytes": 309810037,
+    "last_modified": "Thu, 25 Sep 2025 11:52:21 GMT",
+    "etag": "\"lvhyldWg2_M_MM1KDYYdQ8PRZ8WR\"",
+    "url": "https://dl.3cgame.vn/vhtk2/resource.pak",
+    "exists": true
+  },
+  "image.pak": {
+    "status": 200,
+    "size_bytes": 1048615358,
+    "last_modified": "Thu, 25 Sep 2025 11:55:57 GMT",
+    "etag": "\"lsFPt6a8_nsyrpvffkR45jvwnpsd\"",
+    "url": "https://dl.3cgame.vn/vhtk2/image.pak",
+    "exists": true
+  },
+  "uimage.pak": {
+    "status": 200,
+    "size_bytes": 35962861,
+    "last_modified": "Thu, 25 Sep 2025 11:49:11 GMT",
+    "etag": "\"lnQ5WFctm0RnbRjxlwREN20ehXXY\"",
+    "url": "https://dl.3cgame.vn/vhtk2/uimage.pak",
+    "exists": true
+  },
+  "spr.pak": {
+    "status": 200,
+    "size_bytes": 953763,
+    "last_modified": "Thu, 25 Sep 2025 11:48:48 GMT",
+    "etag": "\"Fh37wlm1LXQXE_UtHCADgRUIGJ76\"",
+    "url": "https://dl.3cgame.vn/vhtk2/spr.pak",
+    "exists": true
+  },
+  "font.pak": {
+    "status": 200,
+    "size_bytes": 9835,
+    "last_modified": "Fri, 12 Sep 2025 05:33:43 GMT",
+    "etag": "\"FkDeP1MidufTb7zN_SBT57Zf9gK5\"",
+    "url": "https://dl.3cgame.vn/vhtk2/font.pak",
+    "exists": true
+  },
+  "settings.pak": {
+    "status": 404,
+    "exists": false,
+    "url": "https://dl.3cgame.vn/vhtk2/settings.pak"
+  },
+  "update_cn.pak": {
+    "status": 200,
+    "size_bytes": 459584960,
+    "last_modified": "Sun, 16 Nov 2025 13:07:45 GMT",
+    "etag": "\"lpBPIafKB3TxC6PAzIpAiqaFHb6x\"",
+    "url": "https://dl.3cgame.vn/vhtk2/update_cn.pak",
+    "exists": true
+  },
+  "update_horse.pak": {
+    "status": 200,
+    "size_bytes": 267888260,
+    "last_modified": "Sun, 22 Nov 2026 13:21:12 GMT",
+    "etag": "\"ljRfaQS4zjbuxm3k9enMEFtKdzmk\"",
+    "url": "https://dl.3cgame.vn/vhtk2/update_horse.pak",
+    "exists": true
+  },
+  "data.zip": {
+    "status": 200,
+    "size_bytes": 224800,
+    "last_modified": "Sun, 22 Nov 2026 12:56:53 GMT",
+    "etag": "\"FixLZU9t0y2KHQEwiOmr6vrsoLoW\"",
+    "url": "https://dl.3cgame.vn/vhtk2/data.zip",
+    "exists": true
+  },
+  "filelist.ini": {
+    "status": 200,
+    "size_bytes": 183,
+    "last_modified": "Sun, 22 Nov 2026 12:54:55 GMT",
+    "etag": "\"FpTmVOgaZfUGze9ShyZDFXweV291\"",
+    "url": "https://dl.3cgame.vn/vhtk2/filelist.ini",
+    "exists": true
+  }
+}

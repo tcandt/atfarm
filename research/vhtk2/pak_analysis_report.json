@@ -1,0 +1,124 @@
+{
+  "data.zip": {
+    "name": "data.zip",
+    "size_bytes": 224800,
+    "format": "Standard_ZIP",
+    "magic": "PK"
+  },
+  "filelist.ini": {
+    "name": "filelist.ini",
+    "size_bytes": 183,
+    "format": "INI_Text",
+    "magic": "TEXT"
+  },
+  "font.pak": {
+    "name": "font.pak",
+    "size_bytes": 9835,
+    "format": "Kingsoft_PACK_v3",
+    "magic": "PACK",
+    "version": 3,
+    "index_offset": 9787,
+    "header_size": 32,
+    "entry_count": 3,
+    "index_size_bytes": 48
+  },
+  "image.pak": {
+    "name": "image.pak",
+    "size_bytes": 1048615358,
+    "format": "Kingsoft_PACK_v3",
+    "magic": "PACK",
+    "version": 27245,
+    "index_offset": 1048179438,
+    "header_size": 32,
+    "entry_count": 27245,
+    "index_size_bytes": 435920
+  },
+  "maps_c.pak": {
+    "name": "maps_c.pak",
+    "size_bytes": 74237302,
+    "format": "Kingsoft_PACK_v3",
+    "magic": "PACK",
+    "version": 60518,
+    "index_offset": 73269014,
+    "header_size": 32,
+    "entry_count": 60518,
+    "index_size_bytes": 968288
+  },
+  "resource.pak": {
+    "name": "resource.pak",
+    "size_bytes": 309810037,
+    "format": "Kingsoft_PACK_v3",
+    "magic": "PACK",
+    "version": 2686,
+    "index_offset": 309767061,
+    "header_size": 32,
+    "entry_count": 2686,
+    "index_size_bytes": 42976
+  },
+  "spr.pak": {
+    "name": "spr.pak",
+    "size_bytes": 953763,
+    "format": "Kingsoft_PACK_v3",
+    "magic": "PACK",
+    "version": 211,
+    "index_offset": 950387,
+    "header_size": 32,
+    "entry_count": 211,
+    "index_size_bytes": 3376
+  },
+  "uimage.pak": {
+    "name": "uimage.pak",
+    "size_bytes": 35962861,
+    "format": "Kingsoft_PACK_v3",
+    "magic": "PACK",
+    "version": 3257,
+    "index_offset": 35910749,
+    "header_size": 32,
+    "entry_count": 3257,
+    "index_size_bytes": 52112
+  },
+  "update_c.pak": {
+    "name": "update_c.pak",
+    "size_bytes": 1236723511,
+    "format": "Kingsoft_PACK_v3",
+    "magic": "PACK",
+    "version": 14072,
+    "index_offset": 1236498359,
+    "header_size": 32,
+    "entry_count": 14072,
+    "index_size_bytes": 225152
+  },
+  "update_cn.pak": {
+    "name": "update_cn.pak",
+    "size_bytes": 459584960,
+    "format": "Kingsoft_PACK_v3",
+    "magic": "PACK",
+    "version": 10736,
+    "index_offset": 459413184,
+    "header_size": 32,
+    "entry_count": 10736,
+    "index_size_bytes": 171776
+  },
+  "update_horse.pak": {
+    "name": "update_horse.pak",
+    "size_bytes": 267888260,
+    "format": "Kingsoft_PACK_v3",
+    "magic": "PACK",
+    "version": 4828,
+    "index_offset": 267811012,
+    "header_size": 32,
+    "entry_count": 4828,
+    "index_size_bytes": 77248
+  },
+  "update_s.pak": {
+    "name": "update_s.pak",
+    "size_bytes": 77624034,
+    "format": "Kingsoft_PACK_v3",
+    "magic": "PACK",
+    "version": 9273,
+    "index_offset": 77475666,
+    "header_size": 32,
+    "entry_count": 9273,
+    "index_size_bytes": 148368
+  }
+}

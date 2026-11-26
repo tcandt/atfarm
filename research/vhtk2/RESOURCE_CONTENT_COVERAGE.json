@@ -1,0 +1,364 @@
+{
+  "survey_metadata": {
+    "timestamp": "2026-11-26T11:50:01.320113",
+    "total_accessible_plain_entries": 879,
+    "total_blocked_pak_entries": 132829,
+    "total_game_resource_entries": 133708,
+    "plain_coverage_percentage": 0.66
+  },
+  "accessible_resources": {
+    "data_zip": {
+      "package.ini": {
+        "filename": "package.ini",
+        "file_size": 174,
+        "compress_size": 111,
+        "crc": "0x28d32e8e",
+        "status": "ACCESSIBLE_READABLE",
+        "preview": "[Package]\r\nPath=\\data\r\n0=update_s.pak\r\n1=maps_c.pak\r\n2=update_c.pak\r\n3=resource.pak\r\n4=image.pak\r\n5=uimage.pak\r\n6=spr.pak\r\n7=settings.pak\r\n8=update_cn.pak\r\n9=update_horse.pak",
+        "encoding": "utf-8"
+      },
+      "bad_phrases.txt": {
+        "filename": "bad_phrases.txt",
+        "file_size": 630632,
+        "compress_size": 223723,
+        "crc": "0x05ce30a4",
+        "status": "ACCESSIBLE_READABLE",
+        "encoding": "utf-8",
+        "lines_count": 48849
+      },
+      "config.ini": {
+        "filename": "config.ini",
+        "file_size": 682,
+        "compress_size": 428,
+        "crc": "0x93e6786c",
+        "status": "ACCESSIBLE_READABLE",
+        "preview": "[Server]\r\nGameServPort=5622\r\nErrorReportAddress=http://reporting.volam2.zing.vn\r\n\r\n[Client]\r\nFullScreen=1\r\nPaintFps=200\r\nPrerenderGround=1\r\nPreloadMeshes=0\r\nword_wrap=1\r\ntext_justification=0\r\ninstall_fonts=0\r\nclear_text_background=0\r\nsingle_byte_char_set=1\r\nenglish_message=1\r\nmax_batched_quad_count=",
+        "encoding": "utf-8"
+      }
+    },
+    "apk_assets_survey": {
+      "total_apk_entries": 1913,
+      "assets_entries": 876,
+      "lib_entries": 18,
+      "key_assets": {
+        "lib/arm64-v8a/libMyGame.so": {
+          "size": 27750720,
+          "crc": "0x1fa31a32",
+          "status": "ACCESSIBLE_BINARY_ELF"
+        },
+        "lib/armeabi-v7a/libMyGame.so": {
+          "size": 19513632,
+          "crc": "0xe2ad1d77",
+          "status": "ACCESSIBLE_BINARY_ELF"
+        },
+        "lib/x86/libMyGame.so": {
+          "size": 27162928,
+          "crc": "0xe5acd80e",
+          "status": "ACCESSIBLE_BINARY_ELF"
+        },
+        "assets/captcha.html": {
+          "size": 581,
+          "crc": "0x73357590",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/00.png": {
+          "size": 8533,
+          "crc": "0x6efebd19",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/01.png": {
+          "size": 9203,
+          "crc": "0xf0548106",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/02.png": {
+          "size": 14618,
+          "crc": "0x4e140f3e",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/03.png": {
+          "size": 14586,
+          "crc": "0xad64f43c",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/04.png": {
+          "size": 15138,
+          "crc": "0xaf49836e",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/05.png": {
+          "size": 9499,
+          "crc": "0x1c5d5ef0",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/06.png": {
+          "size": 14322,
+          "crc": "0xcb5584ca",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/07.png": {
+          "size": 9523,
+          "crc": "0x98368ed2",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/08.png": {
+          "size": 15522,
+          "crc": "0xa53c78b0",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/09.png": {
+          "size": 15453,
+          "crc": "0x155e20f5",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/10.png": {
+          "size": 9402,
+          "crc": "0xa399e151",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/100.png": {
+          "size": 8270,
+          "crc": "0x90aedbc6",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/11.png": {
+          "size": 14600,
+          "crc": "0x4bbac2a0",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/12.png": {
+          "size": 15038,
+          "crc": "0xbd49a507",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/13.png": {
+          "size": 9314,
+          "crc": "0xe5747749",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/14.png": {
+          "size": 14493,
+          "crc": "0xa8795746",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/15.png": {
+          "size": 16020,
+          "crc": "0x0d685dda",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/16.png": {
+          "size": 9717,
+          "crc": "0x607ca694",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/17.png": {
+          "size": 15008,
+          "crc": "0x81039c90",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/18.png": {
+          "size": 15020,
+          "crc": "0xd0cb4cae",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/19.png": {
+          "size": 9302,
+          "crc": "0x7b172536",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/20.png": {
+          "size": 15495,
+          "crc": "0x4162b753",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/21.png": {
+          "size": 14326,
+          "crc": "0x1584cea9",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/22.png": {
+          "size": 8778,
+          "crc": "0x46b0b0f4",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/23.png": {
+          "size": 15320,
+          "crc": "0xc56f2557",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/24.png": {
+          "size": 9226,
+          "crc": "0x604f2f72",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/25.png": {
+          "size": 14959,
+          "crc": "0x985f70cc",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/26.png": {
+          "size": 14226,
+          "crc": "0xf4c76c22",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/27.png": {
+          "size": 14745,
+          "crc": "0x12c2d5f6",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/28.png": {
+          "size": 9403,
+          "crc": "0xac46a72f",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/29.png": {
+          "size": 14037,
+          "crc": "0x6147901f",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/30.png": {
+          "size": 15087,
+          "crc": "0xb512a219",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/31.png": {
+          "size": 15666,
+          "crc": "0x59e9ca2c",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/faction/32.png": {
+          "size": 15874,
+          "crc": "0xa1eb0e01",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/font/FontName.fnt": {
+          "size": 23677,
+          "crc": "0xd4eece85",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/font/FontName.png": {
+          "size": 170607,
+          "crc": "0xf3140787",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/font/MainFont.fnt": {
+          "size": 23027,
+          "crc": "0xcd92f463",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/font/MainFont.png": {
+          "size": 75078,
+          "crc": "0x31da5b2f",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/font/MainFont.ttf": {
+          "size": 31216,
+          "crc": "0x6c11d936",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/font/OpenSans-Bold.fnt": {
+          "size": 20783,
+          "crc": "0x70050671",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/font/OpenSans-Bold.png": {
+          "size": 42512,
+          "crc": "0xbff9e571",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/font/OpenSansBold.ttf": {
+          "size": 129784,
+          "crc": "0xb6605178",
+          "status": "ACCESSIBLE_READABLE"
+        },
+        "assets/ui/filelist (1).ini": {
+          "size": 176,
+          "crc": "0xb736c8eb",
+          "status": "ACCESSIBLE_READABLE"
+        }
+      }
+    }
+  },
+  "blocked_pak_resources": {
+    "font.pak": {
+      "file_size": 9835,
+      "entry_count": 3,
+      "format": "Kingsoft_PACK_Structured",
+      "payload_access_status": "BLOCKED",
+      "reason": "Proprietary compression / encryption requires runtime key or proprietary decompression logic",
+      "compliance_rule": "Fail-Closed: Do not bypass access controls or crack encrypted payloads"
+    },
+    "spr.pak": {
+      "file_size": 953763,
+      "entry_count": 211,
+      "format": "Kingsoft_PACK_Structured",
+      "payload_access_status": "BLOCKED",
+      "reason": "Proprietary compression / encryption requires runtime key or proprietary decompression logic",
+      "compliance_rule": "Fail-Closed: Do not bypass access controls or crack encrypted payloads"
+    },
+    "uimage.pak": {
+      "file_size": 35962861,
+      "entry_count": 3257,
+      "format": "Kingsoft_PACK_Structured",
+      "payload_access_status": "BLOCKED",
+      "reason": "Proprietary compression / encryption requires runtime key or proprietary decompression logic",
+      "compliance_rule": "Fail-Closed: Do not bypass access controls or crack encrypted payloads"
+    },
+    "maps_c.pak": {
+      "file_size": 74237302,
+      "entry_count": 60518,
+      "format": "Kingsoft_PACK_Structured",
+      "payload_access_status": "BLOCKED",
+      "reason": "Proprietary compression / encryption requires runtime key or proprietary decompression logic",
+      "compliance_rule": "Fail-Closed: Do not bypass access controls or crack encrypted payloads"
+    },
+    "update_s.pak": {
+      "file_size": 77624034,
+      "entry_count": 9273,
+      "format": "Kingsoft_PACK_Structured",
+      "payload_access_status": "BLOCKED",
+      "reason": "Proprietary compression / encryption requires runtime key or proprietary decompression logic",
+      "compliance_rule": "Fail-Closed: Do not bypass access controls or crack encrypted payloads"
+    },
+    "update_horse.pak": {
+      "file_size": 267888260,
+      "entry_count": 4828,
+      "format": "Kingsoft_PACK_Structured",
+      "payload_access_status": "BLOCKED",
+      "reason": "Proprietary compression / encryption requires runtime key or proprietary decompression logic",
+      "compliance_rule": "Fail-Closed: Do not bypass access controls or crack encrypted payloads"
+    },
+    "resource.pak": {
+      "file_size": 309810037,
+      "entry_count": 2686,
+      "format": "Kingsoft_PACK_Structured",
+      "payload_access_status": "BLOCKED",
+      "reason": "Proprietary compression / encryption requires runtime key or proprietary decompression logic",
+      "compliance_rule": "Fail-Closed: Do not bypass access controls or crack encrypted payloads"
+    },
+    "update_cn.pak": {
+      "file_size": 459584960,
+      "entry_count": 10736,
+      "format": "Kingsoft_PACK_Structured",
+      "payload_access_status": "BLOCKED",
+      "reason": "Proprietary compression / encryption requires runtime key or proprietary decompression logic",
+      "compliance_rule": "Fail-Closed: Do not bypass access controls or crack encrypted payloads"
+    },
+    "image.pak": {
+      "file_size": 1048615358,
+      "entry_count": 27245,
+      "format": "Kingsoft_PACK_Structured",
+      "payload_access_status": "BLOCKED",
+      "reason": "Proprietary compression / encryption requires runtime key or proprietary decompression logic",
+      "compliance_rule": "Fail-Closed: Do not bypass access controls or crack encrypted payloads"
+    },
+    "update_c.pak": {
+      "file_size": 1236723511,
+      "entry_count": 14072,
+      "format": "Kingsoft_PACK_Structured",
+      "payload_access_status": "BLOCKED",
+      "reason": "Proprietary compression / encryption requires runtime key or proprietary decompression logic",
+      "compliance_rule": "Fail-Closed: Do not bypass access controls or crack encrypted payloads"
+    }
+  }
+}

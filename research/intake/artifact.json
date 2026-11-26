@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "artifact": {
+    "filename": "vhtk2.v.1.0.32-release.apk",
+    "localPath": "vhtk2.v.1.0.32-release.apk",
+    "sizeBytes": 209220485,
+    "sha256": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+    "format": "apk",
+    "receivedAt": "2026-11-26T08:41:24+07:00",
+    "readOnly": true,
+    "gitIsolated": true
+  },
+  "signing": {
+    "v1Present": true,
+    "v2Present": true,
+    "v3Present": false,
+    "v3_1Present": false,
+    "strongestScheme": "v2",
+    "selfConsistent": true,
+    "certificateSha256": "339258df0e9aa706ecf1fcf42eaba184c298259a04f3c43f8d0d4dad1881b3ac",
+    "signatureVerification": "not_performed"
+  },
+  "tools": [
+    {
+      "name": "rea-agents",
+      "version": "6.10.1",
+      "operations": [
+        "inspect_apk_signature",
+        "open_binary",
+        "inspect_artifact",
+        "inspect_android_package"
+      ],
+      "evidenceIds": [
+        "ev_f920db2b39671045270e0a91962f1db9e84509dfa71058c419b3901d52eb9341",
+        "ev_632c6cc067ab731b1000c7401e4e27ec77d4743f475babadb50ce68fbe448711",
+        "ev_5d524fd9dd9d425bc29633211aa5b21796bf7ad4b0268c9b4c126a7d905889a4"
+      ]
+    },
+    {
+      "name": "jadx-headless-mcp",
+      "version": "0.7.1",
+      "artifactSha256": "6e5eacf500b64292bfb73c49797c1958f6ee44646e43e868039ae7feb573ff75"
+    },
+    {
+      "name": "android-apk-pentester",
+      "script": "scripts/analyze_apk.py",
+      "lane": "static-only"
+    }
+  ],
+  "scopeApproval": {
+    "permittedLane": "static-inventory-and-resource-metadata-only",
+    "prohibitedLanes": [
+      "apk-patching",
+      "frida-hooking",
+      "mitmproxy-interception",
+      "memory-reading",
+      "emulator-disguise",
+      "captcha-bypass"
+    ],
+    "status": "APPROVED_STATIC_ONLY"
+  }
+}

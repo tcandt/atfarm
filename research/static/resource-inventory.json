@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "sourceArtifactSha256": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+  "evidenceId": "ev_632c6cc067ab731b1000c7401e4e27ec77d4743f475babadb50ce68fbe448711",
+  "containerSummary": {
+    "nodeCount": 1848,
+    "occurrenceCount": 1914,
+    "edgeCount": 1913,
+    "integrityContradictions": 0
+  },
+  "assetCategories": [
+    {
+      "prefix": "assets/background/",
+      "count": 5,
+      "examples": [
+        "assets/background/background_init.png",
+        "assets/background/background_loading.png",
+        "assets/background/bg_loadingbar.png"
+      ],
+      "permittedUse": "reference-metadata-only",
+      "notes": "Loading and initialization background textures; not bundled into ATFarm."
+    },
+    {
+      "prefix": "assets/font/ & assets/fonts/",
+      "count": 11,
+      "examples": [
+        "assets/font/MainFont.fnt",
+        "assets/font/MainFont.ttf",
+        "assets/font/OpenSans-Bold.fnt",
+        "assets/fonts/Oswald-Medium.ttf",
+        "assets/fonts/arial.ttf"
+      ],
+      "permittedUse": "ocr-typography-understanding-only",
+      "notes": "Confirms bitmap font (.fnt) and TTF rendering in HUD; OCR must be calibrated on real captured frames rather than static font files."
+    },
+    {
+      "prefix": "assets/faction/",
+      "count": 34,
+      "examples": [
+        "assets/faction/00.png",
+        "assets/faction/01.png",
+        "assets/faction/10.png",
+        "assets/faction/32.png"
+      ],
+      "permittedUse": "reference-metadata-only",
+      "notes": "Static icon files numbered 00..32 and 100; does not establish sect names, paths, or runtime coordinates."
+    },
+    {
+      "prefix": "assets/ui/",
+      "count": 37,
+      "examples": [
+        "assets/ui/10phai1.png",
+        "assets/ui/10phai2.png",
+        "assets/ui/7phai1.png",
+        "assets/ui/7phai2.png",
+        "assets/ui/btn_confirm.png",
+        "assets/ui/btn_notice_dongy.png",
+        "assets/ui/bg_joystick.png",
+        "assets/ui/lock_target.png",
+        "assets/ui/walk_control.png"
+      ],
+      "permittedUse": "reference-metadata-only",
+      "notes": "Static UI sprite names only; runtime layout and coordinates depend on resolution and Cocos2d-x scene graph."
+    },
+    {
+      "prefix": "assets/captcha.html",
+      "count": 1,
+      "examples": [
+        "assets/captcha.html"
+      ],
+      "permittedUse": "safety-blocker-detection-only",
+      "notes": "Presence of captcha.html indicates the game may display human verification challenges. ATFarm MUST NOT bypass or solve CAPTCHAs; runtime must enter Blocked state for operator intervention."
+    }
+  ]
+}

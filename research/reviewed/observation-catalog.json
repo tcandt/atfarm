@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.blackhole.jx2mobile",
+  "packageVersion": "1.0.32",
+  "records": [
+    {
+      "field": "foreground_package",
+      "source_location": "AndroidManifest.xml (package=\"com.blackhole.jx2mobile\", activity=\"org.cocos2dx.cpp.AppActivity\")",
+      "version": "1.0.32 (versionCode 67)",
+      "hash": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+      "confidence_basis": "verified_static_manifest",
+      "permitted_use": "ADB foreground activity verification before any task preflight or action dispatch",
+      "unknown_reason": null
+    },
+    {
+      "field": "level",
+      "source_location": "runtime_screen_hud_ocr",
+      "version": "1.0.32",
+      "hash": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+      "confidence_basis": "screen_observation_required",
+      "permitted_use": "Display verified character level and evaluate tutorial goalLevel >= 10 predicate",
+      "unknown_reason": "Cocos2d-x renders HUD in OpenGL surface; exact crop coordinates and OCR accuracy require live S7 frame fixtures."
+    },
+    {
+      "field": "gold",
+      "source_location": "runtime_screen_inventory_or_hud_ocr",
+      "version": "1.0.32",
+      "hash": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+      "confidence_basis": "screen_observation_required",
+      "permitted_use": "Display canonical decimal gold string per device and aggregate online verified total",
+      "unknown_reason": "Currency icon/label and digit crop coordinates are not derivable from static APK assets; defaults to Unknown (—) until verified frame observation."
+    },
+    {
+      "field": "exp",
+      "source_location": "runtime_screen_hud_ocr",
+      "version": "1.0.32",
+      "hash": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+      "confidence_basis": "screen_observation_required",
+      "permitted_use": "Display in Thông tin tab when numeric or percentage value is visible",
+      "unknown_reason": "Requires live frame fixtures; if progress bar only without numeric scale, remains Unknown."
+    },
+    {
+      "field": "hp",
+      "source_location": "runtime_screen_hud_ocr",
+      "version": "1.0.32",
+      "hash": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+      "confidence_basis": "screen_observation_required",
+      "permitted_use": "Display character HP in Thông tin tab",
+      "unknown_reason": "Requires live frame fixtures; never substitute stale value as current when obscured."
+    },
+    {
+      "field": "quest_da_tau_state",
+      "source_location": "runtime_screen_quest_tracker_ocr",
+      "version": "1.0.32",
+      "hash": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+      "confidence_basis": "screen_observation_required",
+      "permitted_use": "Evaluate Dã Tẩu branch transitions and dual completion gate with Level >= 10",
+      "unknown_reason": "Quest steps, NPC dialogs, and completion text are not stored in plain Android XML resources; requires human discovery ledger."
+    }
+  ]
+}

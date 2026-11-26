@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "reportTitle": "ATFarm Resource Package Manifest",
+  "generatedAt": "2026-11-26T11:15:00+07:00",
+  "targetDevice": {
+    "serial": "192.168.1.168:5555",
+    "model": "SM-G930F",
+    "brand": "samsung",
+    "androidVersion": "10",
+    "sdkLevel": 29,
+    "architecture": "arm64-v8a"
+  },
+  "packageMetadata": {
+    "packageName": "com.blackhole.jx2mobile",
+    "versionName": "1.0.32",
+    "versionCode": 67,
+    "minSdk": 21,
+    "targetSdk": 35,
+    "engine": "Cocos2d-x v3.17.2",
+    "gameCodeName": "Jx2Vn",
+    "realVersion": 338,
+    "internalVersion": 1
+  },
+  "overallExportStatus": {
+    "apk": "APK_EXPORT_COMPLETE",
+    "onDeviceLocalData": "RESOURCE_ACCESS_BLOCKED",
+    "officialCdnResources": "RESOURCE_EXPORT_PARTIAL"
+  },
+  "apkArtifact": {
+    "fileName": "base.apk",
+    "sourcePathOnDevice": "/data/app/com.blackhole.jx2mobile-k7BWijxAbp4qM4qbJv-52Q==/base.apk",
+    "localExportPath": "research/vhtk2/pulled_apk/base.apk",
+    "sizeBytes": 209220485,
+    "sha256": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+    "zipEntriesCount": 1913,
+    "zipCrcCheck": "PASS",
+    "signature": {
+      "schemeV1": true,
+      "schemeV2": true,
+      "certificateSha256": "339258df0e9aa706ecf1fcf42eaba184c298259a04f3c43f8d0d4dad1881b3ac"
+    }
+  },
+  "resourcePackages": [
+    {
+      "pakName": "update_s.pak",
+      "status": "EXISTS_ON_CDN",
+      "officialCdnUrl": "https://dl.3cgame.vn/vhtk2/update_s.pak",
+      "expectedLocalPath": "/data/user/0/com.blackhole.jx2mobile/files/data/update_s.pak",
+      "sizeBytes": 77624034,
+      "lastModified": "Mon, 23 Nov 2026 02:58:00 GMT",
+      "etag": "\"84379e43685e137f8f9026bebc55b41d\"",
+      "exportStatus": "METADATA_VERIFIED",
+      "accessState": "RESOURCE_ACCESS_BLOCKED_ON_DEVICE"
+    },
+    {
+      "pakName": "maps_c.pak",
+      "status": "EXISTS_ON_CDN",
+      "officialCdnUrl": "https://dl.3cgame.vn/vhtk2/maps_c.pak",
+      "expectedLocalPath": "/data/user/0/com.blackhole.jx2mobile/files/data/maps_c.pak",
+      "sizeBytes": 74237302,
+      "lastModified": "Thu, 25 Sep 2025 11:49:39 GMT",
+      "etag": "\"8c9c0b165b42d744ec4a8ec9ec5d36e2\"",
+      "exportStatus": "METADATA_VERIFIED",
+      "accessState": "RESOURCE_ACCESS_BLOCKED_ON_DEVICE"
+    },
+    {
+      "pakName": "update_c.pak",
+      "status": "EXISTS_ON_CDN",
+      "officialCdnUrl": "https://dl.3cgame.vn/vhtk2/update_c.pak",
+      "expectedLocalPath": "/data/user/0/com.blackhole.jx2mobile/files/data/update_c.pak",
+      "sizeBytes": 1236723511,
+      "lastModified": "Thu, 25 Sep 2025 11:56:51 GMT",
+      "etag": "\"6a91d1e443ce10eb5355152fe1b8702c\"",
+      "exportStatus": "METADATA_VERIFIED",
+      "accessState": "RESOURCE_ACCESS_BLOCKED_ON_DEVICE"
+    },
+    {
+      "pakName": "resource.pak",
+      "status": "EXISTS_ON_CDN",
+      "officialCdnUrl": "https://dl.3cgame.vn/vhtk2/resource.pak",
+      "expectedLocalPath": "/data/user/0/com.blackhole.jx2mobile/files/data/resource.pak",
+      "sizeBytes": 309810037,
+      "lastModified": "Thu, 25 Sep 2025 11:52:21 GMT",
+      "etag": "\"0e82c5950d8b746811d7318ecfe3b154\"",
+      "exportStatus": "METADATA_VERIFIED",
+      "accessState": "RESOURCE_ACCESS_BLOCKED_ON_DEVICE"
+    },
+    {
+      "pakName": "image.pak",
+      "status": "EXISTS_ON_CDN",
+      "officialCdnUrl": "https://dl.3cgame.vn/vhtk2/image.pak",
+      "expectedLocalPath": "/data/user/0/com.blackhole.jx2mobile/files/data/image.pak",
+      "sizeBytes": 1048615358,
+      "lastModified": "Thu, 25 Sep 2025 11:55:57 GMT",
+      "etag": "\"f32997c4155b938f3810165b597b830e\"",
+      "exportStatus": "METADATA_VERIFIED",
+      "accessState": "RESOURCE_ACCESS_BLOCKED_ON_DEVICE"
+    },
+    {
+      "pakName": "uimage.pak",
+      "status": "EXISTS_ON_CDN",
+      "officialCdnUrl": "https://dl.3cgame.vn/vhtk2/uimage.pak",
+      "expectedLocalPath": "/data/user/0/com.blackhole.jx2mobile/files/data/uimage.pak",
+      "sizeBytes": 35962861,
+      "lastModified": "Thu, 25 Sep 2025 11:49:11 GMT",
+      "etag": "\"40212f46cf617651a2e7c10b503dcf39\"",
+      "exportStatus": "METADATA_VERIFIED",
+      "accessState": "RESOURCE_ACCESS_BLOCKED_ON_DEVICE"
+    },
+    {
+      "pakName": "spr.pak",
+      "status": "EXISTS_ON_CDN",
+      "officialCdnUrl": "https://dl.3cgame.vn/vhtk2/spr.pak",
+      "expectedLocalPath": "/data/user/0/com.blackhole.jx2mobile/files/data/spr.pak",
+      "sizeBytes": 953763,
+      "lastModified": "Thu, 25 Sep 2025 11:48:48 GMT",
+      "etag": "\"4d60237583ee3eb6c3aa309fa49aa5cf\"",
+      "exportStatus": "METADATA_VERIFIED",
+      "accessState": "RESOURCE_ACCESS_BLOCKED_ON_DEVICE"
+    },
+    {
+      "pakName": "font.pak",
+      "status": "EXPORTED_LOCALLY",
+      "officialCdnUrl": "https://dl.3cgame.vn/vhtk2/font.pak",
+      "localExportPath": "research/vhtk2/official_cdn/font.pak",
+      "sizeBytes": 9835,
+      "sha256": "c88d9ba553dbf87dc079ac96f7b78b1b1b7066818173a6126bcb968d481d9f8d",
+      "lastModified": "Fri, 12 Sep 2025 05:33:43 GMT",
+      "etag": "\"38e78f9f7470fcf147a275f042e6f477\"",
+      "exportStatus": "RESOURCE_EXPORT_COMPLETE",
+      "accessState": "ACCESSIBLE_VIA_CDN"
+    },
+    {
+      "pakName": "settings.pak",
+      "status": "REPLACED_ON_SERVER",
+      "officialCdnUrl": "https://dl.3cgame.vn/vhtk2/settings.pak",
+      "httpStatus": 404,
+      "notes": "Merged into data.zip, update_cn.pak, and update_horse.pak in live release",
+      "exportStatus": "SUPERSEDED",
+      "accessState": "UNKNOWN"
+    },
+    {
+      "pakName": "data.zip",
+      "status": "EXPORTED_LOCALLY",
+      "officialCdnUrl": "https://dl.3cgame.vn/vhtk2/data.zip",
+      "localExportPath": "research/vhtk2/official_cdn/data.zip",
+      "sizeBytes": 224800,
+      "sha256": "683d571b678d3e2eae4f161f2475da2f8a157203bdbdba7d2362c2b1fa09742a",
+      "lastModified": "Sun, 22 Nov 2026 12:56:53 GMT",
+      "etag": "\"e9eb0ebfc05494191d842fcb0253f938\"",
+      "containedFiles": ["package.ini", "config.ini", "bad_phrases.txt"],
+      "exportStatus": "RESOURCE_EXPORT_COMPLETE",
+      "accessState": "ACCESSIBLE_VIA_CDN"
+    },
+    {
+      "pakName": "update_cn.pak",
+      "status": "EXISTS_ON_CDN",
+      "officialCdnUrl": "https://dl.3cgame.vn/vhtk2/update_cn.pak",
+      "sizeBytes": 459584960,
+      "lastModified": "Sun, 16 Nov 2025 13:07:45 GMT",
+      "etag": "\"1b69733c706d3fcacdf3e215f79590e8\"",
+      "exportStatus": "METADATA_VERIFIED",
+      "accessState": "RESOURCE_ACCESS_BLOCKED_ON_DEVICE"
+    },
+    {
+      "pakName": "update_horse.pak",
+      "status": "EXISTS_ON_CDN",
+      "officialCdnUrl": "https://dl.3cgame.vn/vhtk2/update_horse.pak",
+      "sizeBytes": 267888260,
+      "lastModified": "Sun, 22 Nov 2026 13:21:12 GMT",
+      "etag": "\"028dfb5f137ebdc451ba240e4e262176\"",
+      "exportStatus": "METADATA_VERIFIED",
+      "accessState": "RESOURCE_ACCESS_BLOCKED_ON_DEVICE"
+    }
+  ],
+  "totals": {
+    "apkSizeBytes": 209220485,
+    "onDeviceAppEstimatedBytes": 1400066949,
+    "officialCdnTotalPackagesBytes": 3511634721
+  }
+}

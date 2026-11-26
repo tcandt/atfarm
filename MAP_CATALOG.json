@@ -1,0 +1,199 @@
+{
+  "catalog_type": "MAP",
+  "version": "1.1",
+  "total_records": 5,
+  "records": [
+    {
+      "atfarm_id": "map_chengdu",
+      "game_id": null,
+      "name": "Thành Đô",
+      "category": "city",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Thành Đô",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_MAP_NAME_CD",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_MiniMap",
+            "confidence": 0.99,
+            "raw_evidence_reference": "MiniMap_Header_Label"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN"
+        },
+        "observed_tile_coords": {
+          "value": "(204/221)",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_MAP_COORDS_CD",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_MiniMap",
+            "confidence": 0.99,
+            "raw_evidence_reference": "MiniMap_Coordinate_Display"
+          }
+        },
+        "pak_package": {
+          "value": "maps_c.pak",
+          "status": "STATIC_ONLY",
+          "evidence": {
+            "evidence_id": "EV_MAP_PAK",
+            "artifact_path": "data.zip/package.ini",
+            "artifact_sha256": "683d571b678d3e2eae4f161f2475da2f8a157203bdbdba7d2362c2b1fa09742a",
+            "observed_at": "2026-11-26T10:43:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "INI_Config_Read",
+            "confidence": 1.0,
+            "raw_evidence_reference": "package.ini:1=maps_c.pak"
+          }
+        },
+        "gateways": {
+          "value": [
+            "Bắc môn",
+            "Tây môn",
+            "Đông môn",
+            "Nam môn"
+          ],
+          "status": "HYPOTHESIS",
+          "is_production_executable": false
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED_WITH_HYPOTHESIS"
+    },
+    {
+      "atfarm_id": "map_bien_kinh",
+      "game_id": null,
+      "name": "Biện Kinh",
+      "category": "city",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Biện Kinh",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_MAP_NAME_BK",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Dialog_Option",
+            "confidence": 0.97,
+            "raw_evidence_reference": "XaPhu_Option_List"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN"
+        }
+      },
+      "overall_record_status": "OBSERVED_NAME_ONLY"
+    },
+    {
+      "atfarm_id": "map_tuong_duong",
+      "game_id": null,
+      "name": "Tương Dương",
+      "category": "city",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Tương Dương",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_MAP_NAME_TD",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Dialog_Option",
+            "confidence": 0.97,
+            "raw_evidence_reference": "XaPhu_Option_List"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN"
+        }
+      },
+      "overall_record_status": "OBSERVED_NAME_ONLY"
+    },
+    {
+      "atfarm_id": "map_phuong_tuong",
+      "game_id": null,
+      "name": "Phượng Tường",
+      "category": "city",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Phượng Tường",
+          "status": "STATIC_ONLY",
+          "evidence": {
+            "evidence_id": "EV_MAP_NAME_PT",
+            "artifact_path": "lib/arm64-v8a/libMyGame.so",
+            "artifact_sha256": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+            "observed_at": "2026-11-26T10:43:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "ELF_String_Analysis",
+            "confidence": 1.0,
+            "raw_evidence_reference": "rodata_string:Phượng Tường"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN"
+        }
+      },
+      "overall_record_status": "STATIC_ONLY"
+    },
+    {
+      "atfarm_id": "map_dai_ly",
+      "game_id": null,
+      "name": "Đại Lý",
+      "category": "city",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Đại Lý",
+          "status": "STATIC_ONLY",
+          "evidence": {
+            "evidence_id": "EV_MAP_NAME_DL",
+            "artifact_path": "lib/arm64-v8a/libMyGame.so",
+            "artifact_sha256": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+            "observed_at": "2026-11-26T10:43:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "ELF_String_Analysis",
+            "confidence": 1.0,
+            "raw_evidence_reference": "rodata_string:Đại Lý"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN"
+        }
+      },
+      "overall_record_status": "STATIC_ONLY"
+    }
+  ]
+}

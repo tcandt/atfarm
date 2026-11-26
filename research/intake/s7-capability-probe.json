@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "probedAt": "2026-11-26T08:47:42+07:00",
+  "endpoint": "192.168.1.168:5555",
+  "adbVersion": {
+    "bridgeVersion": "1.0.41",
+    "packageVersion": "37.0.0-14910828"
+  },
+  "adbEnumeration": {
+    "targetSerial": "192.168.1.168:5555",
+    "targetState": "device",
+    "transportId": 2,
+    "otherAttachedDevicesIgnored": [
+      {
+        "serial": "emulator-5556",
+        "state": "device",
+        "policy": "IGNORED_OUT_OF_SCOPE_MVP"
+      }
+    ]
+  },
+  "deviceProperties": {
+    "model": "SM-G930F",
+    "brand": "samsung",
+    "device": "herolte",
+    "sdkLevel": 29,
+    "androidRelease": "10",
+    "abiList": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "armeabi"
+    ]
+  },
+  "display": {
+    "physicalSize": "1440x2560",
+    "overrideSize": "540x960",
+    "physicalDensity": 560,
+    "overrideDensity": 240,
+    "landscapeCaptureDimensions": {
+      "width": 960,
+      "height": 540,
+      "format": "PNG",
+      "colorMode": "RGBA"
+    }
+  },
+  "foregroundPackage": {
+    "packageName": "com.blackhole.jx2mobile",
+    "resumedActivity": "com.blackhole.jx2mobile/org.cocos2dx.cpp.AppActivity",
+    "versionName": "1.0.32",
+    "versionCode": 67,
+    "minSdk": 21,
+    "targetSdk": 35
+  },
+  "baselineCapture": {
+    "method": "adb -s 192.168.1.168:5555 exec-out screencap -p",
+    "bytes": 1182914,
+    "width": 960,
+    "height": 540,
+    "observedHudElements": {
+      "levelBadge": "1",
+      "expBar": "0(0.00%)/10",
+      "hpBar": "100/100",
+      "mpBar": "15/15",
+      "staminaBar": "100/100",
+      "pkState": "Luyện công",
+      "serverName": "S9:Hàng Long(Mới)",
+      "mapName": "Thành Đô",
+      "mapCoords": "204/221",
+      "questTrackerHeader": "Nhiệm vụ hướng dẫn Tân Thủ",
+      "questTrackerObjective": "*Bái kiến Dã Tẩu",
+      "activeSystemModal": "Hệ Thống (Tủ áo Thiên Biến Tiếu - Biết rồi!)",
+      "footerVersion": "v1.0.32"
+    },
+    "liveActionPolicy": "READ_ONLY_OBSERVATION_ONLY_NO_CLICK_DISPATCHED"
+  }
+}

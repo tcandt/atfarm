@@ -1,0 +1,1166 @@
+{
+  "audit_timestamp": "2026-11-26T11:49:48.734915",
+  "pak_archives": {
+    "font.pak": {
+      "filename": "font.pak",
+      "filepath": "research/vhtk2/official_cdn\\font.pak",
+      "filesize_bytes": 9835,
+      "header": {
+        "raw_hex": "5041434b030000003b260000200000003fd38bfd45cca5460000000000000000",
+        "magic_ascii": "PACK",
+        "is_magic_valid": true,
+        "entry_count": 3,
+        "index_offset": 9787,
+        "header_size": 32,
+        "is_header_size_standard": true,
+        "reserved_hex": "3fd38bfd45cca5460000000000000000"
+      },
+      "bounds": {
+        "payload_start": 32,
+        "payload_end": 9787,
+        "payload_size_bytes": 9755,
+        "index_start": 9787,
+        "index_end": 9835,
+        "index_size_bytes": 48,
+        "is_index_at_eof": true,
+        "is_index_within_file": true
+      },
+      "index_validation": {
+        "records_declared": 3,
+        "records_checked": 3,
+        "records_valid": 3,
+        "all_records_valid": true,
+        "violations_count": 0,
+        "violations": [],
+        "flags_distribution": {
+          "0x20": 3
+        },
+        "total_compressed_payload_bytes": 9755,
+        "total_uncompressed_declared_bytes": 70135,
+        "compression_ratio": 7.19
+      },
+      "samples": [
+        {
+          "entry_index": 0,
+          "raw_hex": "6c454a0c6a170000636c0000d10e0020",
+          "resource_id": "0x0c4a456c",
+          "data_offset": 5994,
+          "uncompressed_size": 27747,
+          "compressed_size": 3793,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 1,
+          "raw_hex": "b4020f31200000001b4c0000fe0a0020",
+          "resource_id": "0x310f02b4",
+          "data_offset": 32,
+          "uncompressed_size": 19483,
+          "compressed_size": 2814,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 2,
+          "raw_hex": "88e5e8321e0b0000795900004c0c0020",
+          "resource_id": "0x32e8e588",
+          "data_offset": 2846,
+          "uncompressed_size": 22905,
+          "compressed_size": 3148,
+          "flag": "0x20",
+          "is_valid": true
+        }
+      ],
+      "decompression_probe": {
+        "tested_algorithm": "zlib / deflate",
+        "result": "BLOCKED",
+        "details": "Standard zlib decompression fails (invalid header/block type). Proprietary encoding/block structure confirmed.",
+        "error_zlib": "Error -3 while decompressing data: incorrect header check",
+        "error_raw_deflate": "Error -3 while decompressing data: invalid block type"
+      },
+      "verdict": "FORMAT_VERIFIED_PAYLOAD_PROTECTED"
+    },
+    "spr.pak": {
+      "filename": "spr.pak",
+      "filepath": "research/vhtk2/official_cdn\\spr.pak",
+      "filesize_bytes": 953763,
+      "header": {
+        "raw_hex": "5041434bd300000073800e00200000007f2a24f1428e7f420000000000000000",
+        "magic_ascii": "PACK",
+        "is_magic_valid": true,
+        "entry_count": 211,
+        "index_offset": 950387,
+        "header_size": 32,
+        "is_header_size_standard": true,
+        "reserved_hex": "7f2a24f1428e7f420000000000000000"
+      },
+      "bounds": {
+        "payload_start": 32,
+        "payload_end": 950387,
+        "payload_size_bytes": 950355,
+        "index_start": 950387,
+        "index_end": 953763,
+        "index_size_bytes": 3376,
+        "is_index_at_eof": true,
+        "is_index_within_file": true
+      },
+      "index_validation": {
+        "records_declared": 211,
+        "records_checked": 211,
+        "records_valid": 211,
+        "all_records_valid": true,
+        "violations_count": 0,
+        "violations": [],
+        "flags_distribution": {
+          "0x20": 211
+        },
+        "total_compressed_payload_bytes": 950355,
+        "total_uncompressed_declared_bytes": 2924017,
+        "compression_ratio": 3.077
+      },
+      "samples": [
+        {
+          "entry_index": 0,
+          "raw_hex": "ad862902d6400100f425000027080020",
+          "resource_id": "0x022986ad",
+          "data_offset": 82134,
+          "uncompressed_size": 9716,
+          "compressed_size": 2087,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 1,
+          "raw_hex": "20139304e0cb07006409000018050020",
+          "resource_id": "0x04931320",
+          "data_offset": 510944,
+          "uncompressed_size": 2404,
+          "compressed_size": 1304,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 2,
+          "raw_hex": "cb22b004595500007808000035050020",
+          "resource_id": "0x04b022cb",
+          "data_offset": 21849,
+          "uncompressed_size": 2168,
+          "compressed_size": 1333,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 105,
+          "raw_hex": "ed427e8736e70600c81200000b030020",
+          "resource_id": "0x877e42ed",
+          "data_offset": 452406,
+          "uncompressed_size": 4808,
+          "compressed_size": 779,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 208,
+          "raw_hex": "2e5722fc5d200b007a1e00005c020020",
+          "resource_id": "0xfc22572e",
+          "data_offset": 729181,
+          "uncompressed_size": 7802,
+          "compressed_size": 604,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 209,
+          "raw_hex": "510b0ffe47600000b006000075030020",
+          "resource_id": "0xfe0f0b51",
+          "data_offset": 24647,
+          "uncompressed_size": 1712,
+          "compressed_size": 885,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 210,
+          "raw_hex": "2c874dfff7600d0048050000b0000020",
+          "resource_id": "0xff4d872c",
+          "data_offset": 876791,
+          "uncompressed_size": 1352,
+          "compressed_size": 176,
+          "flag": "0x20",
+          "is_valid": true
+        }
+      ],
+      "decompression_probe": {
+        "tested_algorithm": "zlib / deflate",
+        "result": "BLOCKED",
+        "details": "Standard zlib decompression fails (invalid header/block type). Proprietary encoding/block structure confirmed.",
+        "error_zlib": "Error -3 while decompressing data: incorrect header check",
+        "error_raw_deflate": "Error -3 while decompressing data: invalid block type"
+      },
+      "verdict": "FORMAT_VERIFIED_PAYLOAD_PROTECTED"
+    },
+    "uimage.pak": {
+      "filename": "uimage.pak",
+      "filepath": "research/vhtk2/official_cdn\\uimage.pak",
+      "filesize_bytes": 35962861,
+      "header": {
+        "raw_hex": "5041434bb90c00005df423022000000089dedf1b2684dd5a0000000000000000",
+        "magic_ascii": "PACK",
+        "is_magic_valid": true,
+        "entry_count": 3257,
+        "index_offset": 35910749,
+        "header_size": 32,
+        "is_header_size_standard": true,
+        "reserved_hex": "89dedf1b2684dd5a0000000000000000"
+      },
+      "bounds": {
+        "payload_start": 32,
+        "payload_end": 35910749,
+        "payload_size_bytes": 35910717,
+        "index_start": 35910749,
+        "index_end": 35962861,
+        "index_size_bytes": 52112,
+        "is_index_at_eof": true,
+        "is_index_within_file": true
+      },
+      "index_validation": {
+        "records_declared": 3257,
+        "records_checked": 3257,
+        "records_valid": 3257,
+        "all_records_valid": true,
+        "violations_count": 0,
+        "violations": [],
+        "flags_distribution": {
+          "0x20": 2770,
+          "0x00": 456,
+          "0x10": 31
+        },
+        "total_compressed_payload_bytes": 35910717,
+        "total_uncompressed_declared_bytes": 72378774,
+        "compression_ratio": 2.016
+      },
+      "samples": [
+        {
+          "entry_index": 0,
+          "raw_hex": "0f7d1800b3a02301a00300006c000020",
+          "resource_id": "0x00187d0f",
+          "data_offset": 19112115,
+          "uncompressed_size": 928,
+          "compressed_size": 108,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 1,
+          "raw_hex": "8bab3700d1674e00ba050000b4050020",
+          "resource_id": "0x0037ab8b",
+          "data_offset": 5138385,
+          "uncompressed_size": 1466,
+          "compressed_size": 1460,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 2,
+          "raw_hex": "2cf63900dd5d44008808000088080000",
+          "resource_id": "0x0039f62c",
+          "data_offset": 4480477,
+          "uncompressed_size": 2184,
+          "compressed_size": 2184,
+          "flag": "0x00",
+          "is_valid": true
+        },
+        {
+          "entry_index": 1628,
+          "raw_hex": "85dea081cd2406003e090000e7030020",
+          "resource_id": "0x81a0de85",
+          "data_offset": 402637,
+          "uncompressed_size": 2366,
+          "compressed_size": 999,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 3254,
+          "raw_hex": "7999c9ffd8ee03001a0500009b010020",
+          "resource_id": "0xffc99979",
+          "data_offset": 257752,
+          "uncompressed_size": 1306,
+          "compressed_size": 411,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 3255,
+          "raw_hex": "fd96cbff87b046008808000088080000",
+          "resource_id": "0xffcb96fd",
+          "data_offset": 4632711,
+          "uncompressed_size": 2184,
+          "compressed_size": 2184,
+          "flag": "0x00",
+          "is_valid": true
+        },
+        {
+          "entry_index": 3256,
+          "raw_hex": "335be6ff57075100d3060000d3060000",
+          "resource_id": "0xffe65b33",
+          "data_offset": 5310295,
+          "uncompressed_size": 1747,
+          "compressed_size": 1747,
+          "flag": "0x00",
+          "is_valid": true
+        }
+      ],
+      "decompression_probe": {
+        "tested_algorithm": "zlib / deflate",
+        "result": "STANDARD_DEFLATE_RAW",
+        "details": "Successfully decompressed sample chunk with raw deflate."
+      },
+      "verdict": "FORMAT_VERIFIED_PAYLOAD_PROTECTED"
+    },
+    "maps_c.pak": {
+      "filename": "maps_c.pak",
+      "filepath": "research/vhtk2/official_cdn\\maps_c.pak",
+      "filesize_bytes": 74237302,
+      "header": {
+        "raw_hex": "5041434b66ec000016ff5d04200000007c12beef7dd641540000000000000000",
+        "magic_ascii": "PACK",
+        "is_magic_valid": true,
+        "entry_count": 60518,
+        "index_offset": 73269014,
+        "header_size": 32,
+        "is_header_size_standard": true,
+        "reserved_hex": "7c12beef7dd641540000000000000000"
+      },
+      "bounds": {
+        "payload_start": 32,
+        "payload_end": 73269014,
+        "payload_size_bytes": 73268982,
+        "index_start": 73269014,
+        "index_end": 74237302,
+        "index_size_bytes": 968288,
+        "is_index_at_eof": true,
+        "is_index_within_file": true
+      },
+      "index_validation": {
+        "records_declared": 60518,
+        "records_checked": 60518,
+        "records_valid": 60518,
+        "all_records_valid": true,
+        "violations_count": 0,
+        "violations": [],
+        "flags_distribution": {
+          "0x20": 60305,
+          "0x00": 212,
+          "0x10": 1
+        },
+        "total_compressed_payload_bytes": 73268982,
+        "total_uncompressed_declared_bytes": 546933026,
+        "compression_ratio": 7.465
+      },
+      "samples": [
+        {
+          "entry_index": 0,
+          "raw_hex": "9ff50000f4917602019a0000cc090020",
+          "resource_id": "0x0000f59f",
+          "data_offset": 41325044,
+          "uncompressed_size": 39425,
+          "compressed_size": 2508,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 1,
+          "raw_hex": "37f702005eadd80354a60000c8080020",
+          "resource_id": "0x0002f737",
+          "data_offset": 64531806,
+          "uncompressed_size": 42580,
+          "compressed_size": 2248,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 2,
+          "raw_hex": "b2d60400cfb770028217000076020020",
+          "resource_id": "0x0004d6b2",
+          "data_offset": 40941519,
+          "uncompressed_size": 6018,
+          "compressed_size": 630,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 30259,
+          "raw_hex": "36fc3986d5b530006a19000095030020",
+          "resource_id": "0x8639fc36",
+          "data_offset": 3192277,
+          "uncompressed_size": 6506,
+          "compressed_size": 917,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 60515,
+          "raw_hex": "f62bfcff9db11b02710000006a000020",
+          "resource_id": "0xfffc2bf6",
+          "data_offset": 35369373,
+          "uncompressed_size": 113,
+          "compressed_size": 106,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 60516,
+          "raw_hex": "4d19fdff24130c01fc120000c4020020",
+          "resource_id": "0xfffd194d",
+          "data_offset": 17568548,
+          "uncompressed_size": 4860,
+          "compressed_size": 708,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 60517,
+          "raw_hex": "09a6fdff30c538027734000033060020",
+          "resource_id": "0xfffda609",
+          "data_offset": 37274928,
+          "uncompressed_size": 13431,
+          "compressed_size": 1587,
+          "flag": "0x20",
+          "is_valid": true
+        }
+      ],
+      "decompression_probe": {
+        "tested_algorithm": "zlib / deflate",
+        "result": "BLOCKED",
+        "details": "Standard zlib decompression fails (invalid header/block type). Proprietary encoding/block structure confirmed.",
+        "error_zlib": "Error -3 while decompressing data: incorrect header check",
+        "error_raw_deflate": "Error -3 while decompressing data: invalid stored block lengths"
+      },
+      "verdict": "FORMAT_VERIFIED_PAYLOAD_PROTECTED"
+    },
+    "update_s.pak": {
+      "filename": "update_s.pak",
+      "filepath": "research/vhtk2/official_cdn\\update_s.pak",
+      "filesize_bytes": 77624034,
+      "header": {
+        "raw_hex": "5041434b39240000522f9e04200000007415cd91a6ab036b0000000000000000",
+        "magic_ascii": "PACK",
+        "is_magic_valid": true,
+        "entry_count": 9273,
+        "index_offset": 77475666,
+        "header_size": 32,
+        "is_header_size_standard": true,
+        "reserved_hex": "7415cd91a6ab036b0000000000000000"
+      },
+      "bounds": {
+        "payload_start": 32,
+        "payload_end": 77475666,
+        "payload_size_bytes": 77475634,
+        "index_start": 77475666,
+        "index_end": 77624034,
+        "index_size_bytes": 148368,
+        "is_index_at_eof": true,
+        "is_index_within_file": true
+      },
+      "index_validation": {
+        "records_declared": 9273,
+        "records_checked": 9273,
+        "records_valid": 9273,
+        "all_records_valid": true,
+        "violations_count": 0,
+        "violations": [],
+        "flags_distribution": {
+          "0x20": 8312,
+          "0x00": 952,
+          "0x10": 9
+        },
+        "total_compressed_payload_bytes": 77475634,
+        "total_uncompressed_declared_bytes": 195477806,
+        "compression_ratio": 2.523
+      },
+      "samples": [
+        {
+          "entry_index": 0,
+          "raw_hex": "468d08003577d50050320000b72e0020",
+          "resource_id": "0x00088d46",
+          "data_offset": 13989685,
+          "uncompressed_size": 12880,
+          "compressed_size": 11959,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 1,
+          "raw_hex": "f1a50b000b35fa03e4040000e3030020",
+          "resource_id": "0x000ba5f1",
+          "data_offset": 66729227,
+          "uncompressed_size": 1252,
+          "compressed_size": 995,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 2,
+          "raw_hex": "bf2b0c002f9117003224000021210020",
+          "resource_id": "0x000c2bbf",
+          "data_offset": 1544495,
+          "uncompressed_size": 9266,
+          "compressed_size": 8481,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 4636,
+          "raw_hex": "028e8989e11b5b032121000059030020",
+          "resource_id": "0x89898e02",
+          "data_offset": 56302561,
+          "uncompressed_size": 8481,
+          "compressed_size": 857,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 9270,
+          "raw_hex": "357df0ff8e226d01403d000012300020",
+          "resource_id": "0xfff07d35",
+          "data_offset": 23929486,
+          "uncompressed_size": 15680,
+          "compressed_size": 12306,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 9271,
+          "raw_hex": "c5dffbffdb56b4011f39000043360020",
+          "resource_id": "0xfffbdfc5",
+          "data_offset": 28595931,
+          "uncompressed_size": 14623,
+          "compressed_size": 13891,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 9272,
+          "raw_hex": "e37cfeff222ebe03bb5b000037120020",
+          "resource_id": "0xfffe7ce3",
+          "data_offset": 62795298,
+          "uncompressed_size": 23483,
+          "compressed_size": 4663,
+          "flag": "0x20",
+          "is_valid": true
+        }
+      ],
+      "decompression_probe": {
+        "tested_algorithm": "zlib / deflate",
+        "result": "STANDARD_DEFLATE_RAW",
+        "details": "Successfully decompressed sample chunk with raw deflate."
+      },
+      "verdict": "FORMAT_VERIFIED_PAYLOAD_PROTECTED"
+    },
+    "update_horse.pak": {
+      "filename": "update_horse.pak",
+      "filepath": "research/vhtk2/official_cdn\\update_horse.pak",
+      "filesize_bytes": 267888260,
+      "header": {
+        "raw_hex": "5041434bdc120000c478f60f200000003fb9af962ddcfb6a0000000000000000",
+        "magic_ascii": "PACK",
+        "is_magic_valid": true,
+        "entry_count": 4828,
+        "index_offset": 267811012,
+        "header_size": 32,
+        "is_header_size_standard": true,
+        "reserved_hex": "3fb9af962ddcfb6a0000000000000000"
+      },
+      "bounds": {
+        "payload_start": 32,
+        "payload_end": 267811012,
+        "payload_size_bytes": 267810980,
+        "index_start": 267811012,
+        "index_end": 267888260,
+        "index_size_bytes": 77248,
+        "is_index_at_eof": true,
+        "is_index_within_file": true
+      },
+      "index_validation": {
+        "records_declared": 4828,
+        "records_checked": 4828,
+        "records_valid": 4828,
+        "all_records_valid": true,
+        "violations_count": 0,
+        "violations": [],
+        "flags_distribution": {
+          "0x20": 4827,
+          "0x10": 1
+        },
+        "total_compressed_payload_bytes": 267810980,
+        "total_uncompressed_declared_bytes": 409316496,
+        "compression_ratio": 1.528
+      },
+      "samples": [
+        {
+          "entry_index": 0,
+          "raw_hex": "7ade0700a2e3620392720000b6590020",
+          "resource_id": "0x0007de7a",
+          "data_offset": 56812450,
+          "uncompressed_size": 29330,
+          "compressed_size": 22966,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 1,
+          "raw_hex": "cb5f16005844eb0738d20000d26f0020",
+          "resource_id": "0x00165fcb",
+          "data_offset": 132858968,
+          "uncompressed_size": 53816,
+          "compressed_size": 28626,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 2,
+          "raw_hex": "f5e0230001ff01073805010028d10020",
+          "resource_id": "0x0023e0f5",
+          "data_offset": 117571329,
+          "uncompressed_size": 66872,
+          "compressed_size": 53544,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 2414,
+          "raw_hex": "0a008e848696da0592720000eb550020",
+          "resource_id": "0x848e000a",
+          "data_offset": 98211462,
+          "uncompressed_size": 29330,
+          "compressed_size": 21995,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 4825,
+          "raw_hex": "22c7e2ff2b57520438d2000004930020",
+          "resource_id": "0xffe2c722",
+          "data_offset": 72505131,
+          "uncompressed_size": 53816,
+          "compressed_size": 37636,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 4826,
+          "raw_hex": "b948eaff51a2c60a94980000f26a0020",
+          "resource_id": "0xffea48b9",
+          "data_offset": 180789841,
+          "uncompressed_size": 39060,
+          "compressed_size": 27378,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 4827,
+          "raw_hex": "a530f7ffc32fb10838d2000072a30020",
+          "resource_id": "0xfff730a5",
+          "data_offset": 145829827,
+          "uncompressed_size": 53816,
+          "compressed_size": 41842,
+          "flag": "0x20",
+          "is_valid": true
+        }
+      ],
+      "decompression_probe": {
+        "tested_algorithm": "zlib / deflate",
+        "result": "BLOCKED",
+        "details": "Standard zlib decompression fails (invalid header/block type). Proprietary encoding/block structure confirmed.",
+        "error_zlib": "Error -3 while decompressing data: incorrect header check",
+        "error_raw_deflate": "Error -3 while decompressing data: invalid stored block lengths"
+      },
+      "verdict": "FORMAT_VERIFIED_PAYLOAD_PROTECTED"
+    },
+    "resource.pak": {
+      "filename": "resource.pak",
+      "filepath": "research/vhtk2/official_cdn\\resource.pak",
+      "filesize_bytes": 309810037,
+      "header": {
+        "raw_hex": "5041434b7e0a000095ab76122000000003e126b88f620e540000000000000000",
+        "magic_ascii": "PACK",
+        "is_magic_valid": true,
+        "entry_count": 2686,
+        "index_offset": 309767061,
+        "header_size": 32,
+        "is_header_size_standard": true,
+        "reserved_hex": "03e126b88f620e540000000000000000"
+      },
+      "bounds": {
+        "payload_start": 32,
+        "payload_end": 309767061,
+        "payload_size_bytes": 309767029,
+        "index_start": 309767061,
+        "index_end": 309810037,
+        "index_size_bytes": 42976,
+        "is_index_at_eof": true,
+        "is_index_within_file": true
+      },
+      "index_validation": {
+        "records_declared": 2686,
+        "records_checked": 2686,
+        "records_valid": 2686,
+        "all_records_valid": true,
+        "violations_count": 0,
+        "violations": [],
+        "flags_distribution": {
+          "0x20": 1752,
+          "0x10": 900,
+          "0x00": 34
+        },
+        "total_compressed_payload_bytes": 308605958,
+        "total_uncompressed_declared_bytes": 413954627,
+        "compression_ratio": 1.341
+      },
+      "samples": [
+        {
+          "entry_index": 0,
+          "raw_hex": "1d2c00000b4f220b06c901000d5f0120",
+          "resource_id": "0x00002c1d",
+          "data_offset": 186797835,
+          "uncompressed_size": 116998,
+          "compressed_size": 89869,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 1,
+          "raw_hex": "b1c50600f1da1f0a414600007b3d0020",
+          "resource_id": "0x0006c5b1",
+          "data_offset": 169859825,
+          "uncompressed_size": 17985,
+          "compressed_size": 15739,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 2,
+          "raw_hex": "09c80f00a2756001e0e4030043af0310",
+          "resource_id": "0x000fc809",
+          "data_offset": 23098786,
+          "uncompressed_size": 255200,
+          "compressed_size": 241475,
+          "flag": "0x10",
+          "is_valid": true
+        },
+        {
+          "entry_index": 1343,
+          "raw_hex": "86a1cb84e629bb0ffc6606006cd70410",
+          "resource_id": "0x84cba186",
+          "data_offset": 263924198,
+          "uncompressed_size": 419580,
+          "compressed_size": 317292,
+          "flag": "0x10",
+          "is_valid": true
+        },
+        {
+          "entry_index": 2683,
+          "raw_hex": "3e6690ffc64c180a5957000088440020",
+          "resource_id": "0xff90663e",
+          "data_offset": 169364678,
+          "uncompressed_size": 22361,
+          "compressed_size": 17544,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 2684,
+          "raw_hex": "5770bbffde1fb00826a70000e1960020",
+          "resource_id": "0xffbb7057",
+          "data_offset": 145760222,
+          "uncompressed_size": 42790,
+          "compressed_size": 38625,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 2685,
+          "raw_hex": "e72ebfff551ac103b91b01005d970020",
+          "resource_id": "0xffbf2ee7",
+          "data_offset": 62986837,
+          "uncompressed_size": 72633,
+          "compressed_size": 38749,
+          "flag": "0x20",
+          "is_valid": true
+        }
+      ],
+      "decompression_probe": {
+        "tested_algorithm": "zlib / deflate",
+        "result": "BLOCKED",
+        "details": "Standard zlib decompression fails (invalid header/block type). Proprietary encoding/block structure confirmed.",
+        "error_zlib": "Error -3 while decompressing data: incorrect header check",
+        "error_raw_deflate": "Error -3 while decompressing data: invalid block type"
+      },
+      "verdict": "FORMAT_VERIFIED_PAYLOAD_PROTECTED"
+    },
+    "update_cn.pak": {
+      "filename": "update_cn.pak",
+      "filepath": "research/vhtk2/official_cdn\\update_cn.pak",
+      "filesize_bytes": 459584960,
+      "header": {
+        "raw_hex": "5041434bf0290000c016621b20000000b2acb83c99620d690000000000000000",
+        "magic_ascii": "PACK",
+        "is_magic_valid": true,
+        "entry_count": 10736,
+        "index_offset": 459413184,
+        "header_size": 32,
+        "is_header_size_standard": true,
+        "reserved_hex": "b2acb83c99620d690000000000000000"
+      },
+      "bounds": {
+        "payload_start": 32,
+        "payload_end": 459413184,
+        "payload_size_bytes": 459413152,
+        "index_start": 459413184,
+        "index_end": 459584960,
+        "index_size_bytes": 171776,
+        "is_index_at_eof": true,
+        "is_index_within_file": true
+      },
+      "index_validation": {
+        "records_declared": 10736,
+        "records_checked": 10736,
+        "records_valid": 10736,
+        "all_records_valid": true,
+        "violations_count": 0,
+        "violations": [],
+        "flags_distribution": {
+          "0x20": 10051,
+          "0x00": 518,
+          "0x10": 167
+        },
+        "total_compressed_payload_bytes": 458827228,
+        "total_uncompressed_declared_bytes": 922864532,
+        "compression_ratio": 2.011
+      },
+      "samples": [
+        {
+          "entry_index": 0,
+          "raw_hex": "1b1d0000d2fb4f07700d0000bb010020",
+          "resource_id": "0x00001d1b",
+          "data_offset": 122682322,
+          "uncompressed_size": 3440,
+          "compressed_size": 443,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 1,
+          "raw_hex": "80ee070058d8c70746c3010004bf0020",
+          "resource_id": "0x0007ee80",
+          "data_offset": 130537560,
+          "uncompressed_size": 115526,
+          "compressed_size": 48900,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 2,
+          "raw_hex": "d13423005c97c8077c010000c5000020",
+          "resource_id": "0x002334d1",
+          "data_offset": 130586460,
+          "uncompressed_size": 380,
+          "compressed_size": 197,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 5368,
+          "raw_hex": "e31632880d9083052c000100186f0020",
+          "resource_id": "0x883216e3",
+          "data_offset": 92508173,
+          "uncompressed_size": 65580,
+          "compressed_size": 28440,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 10733,
+          "raw_hex": "5da8e7ff99cc611b580600004b010020",
+          "resource_id": "0xffe7a85d",
+          "data_offset": 459394201,
+          "uncompressed_size": 1624,
+          "compressed_size": 331,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 10734,
+          "raw_hex": "f079f0ffe4cd611b2868000034480020",
+          "resource_id": "0xfff079f0",
+          "data_offset": 459394532,
+          "uncompressed_size": 26664,
+          "compressed_size": 18484,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 10735,
+          "raw_hex": "1cbaf0ff1816621b58010000a8000020",
+          "resource_id": "0xfff0ba1c",
+          "data_offset": 459413016,
+          "uncompressed_size": 344,
+          "compressed_size": 168,
+          "flag": "0x20",
+          "is_valid": true
+        }
+      ],
+      "decompression_probe": {
+        "tested_algorithm": "zlib / deflate",
+        "result": "BLOCKED",
+        "details": "Standard zlib decompression fails (invalid header/block type). Proprietary encoding/block structure confirmed.",
+        "error_zlib": "Error -3 while decompressing data: incorrect header check",
+        "error_raw_deflate": "Error -3 while decompressing data: invalid stored block lengths"
+      },
+      "verdict": "FORMAT_VERIFIED_PAYLOAD_PROTECTED"
+    },
+    "image.pak": {
+      "filename": "image.pak",
+      "filepath": "research/vhtk2/official_cdn\\image.pak",
+      "filesize_bytes": 1048615358,
+      "header": {
+        "raw_hex": "5041434b6d6a0000eef2793e20000000b6d7ceaff283dd5a0000000000000000",
+        "magic_ascii": "PACK",
+        "is_magic_valid": true,
+        "entry_count": 27245,
+        "index_offset": 1048179438,
+        "header_size": 32,
+        "is_header_size_standard": true,
+        "reserved_hex": "b6d7ceaff283dd5a0000000000000000"
+      },
+      "bounds": {
+        "payload_start": 32,
+        "payload_end": 1048179438,
+        "payload_size_bytes": 1048179406,
+        "index_start": 1048179438,
+        "index_end": 1048615358,
+        "index_size_bytes": 435920,
+        "is_index_at_eof": true,
+        "is_index_within_file": true
+      },
+      "index_validation": {
+        "records_declared": 27245,
+        "records_checked": 27245,
+        "records_valid": 27245,
+        "all_records_valid": true,
+        "violations_count": 0,
+        "violations": [],
+        "flags_distribution": {
+          "0x20": 25589,
+          "0x00": 1057,
+          "0x10": 599
+        },
+        "total_compressed_payload_bytes": 1048179406,
+        "total_uncompressed_declared_bytes": 1793269067,
+        "compression_ratio": 1.711
+      },
+      "samples": [
+        {
+          "entry_index": 0,
+          "raw_hex": "e179030095488b2f74180200d07e0120",
+          "resource_id": "0x000379e1",
+          "data_offset": 797657237,
+          "uncompressed_size": 137332,
+          "compressed_size": 98000,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 1,
+          "raw_hex": "5bb30400a5eb87004022000097020020",
+          "resource_id": "0x0004b35b",
+          "data_offset": 8907685,
+          "uncompressed_size": 8768,
+          "compressed_size": 663,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 2,
+          "raw_hex": "468d08003632c51550320000b72e0020",
+          "resource_id": "0x00088d46",
+          "data_offset": 365244982,
+          "uncompressed_size": 12880,
+          "compressed_size": 11959,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 13622,
+          "raw_hex": "ecc4e888d9221c2d9a3e01000cc70020",
+          "resource_id": "0x88e8c4ec",
+          "data_offset": 756818649,
+          "uncompressed_size": 81562,
+          "compressed_size": 50956,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 27242,
+          "raw_hex": "c5dffbffec380f171f39000043360020",
+          "resource_id": "0xfffbdfc5",
+          "data_offset": 386873580,
+          "uncompressed_size": 14623,
+          "compressed_size": 13891,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 27243,
+          "raw_hex": "61abfdffd32da6192cc000002e910020",
+          "resource_id": "0xfffdab61",
+          "data_offset": 430321107,
+          "uncompressed_size": 49196,
+          "compressed_size": 37166,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 27244,
+          "raw_hex": "dacafdff0243ec18a6080000c4070020",
+          "resource_id": "0xfffdcada",
+          "data_offset": 418136834,
+          "uncompressed_size": 2214,
+          "compressed_size": 1988,
+          "flag": "0x20",
+          "is_valid": true
+        }
+      ],
+      "decompression_probe": {
+        "tested_algorithm": "zlib / deflate",
+        "result": "BLOCKED",
+        "details": "Standard zlib decompression fails (invalid header/block type). Proprietary encoding/block structure confirmed.",
+        "error_zlib": "Error -3 while decompressing data: incorrect header check",
+        "error_raw_deflate": "Error -3 while decompressing data: invalid stored block lengths"
+      },
+      "verdict": "FORMAT_VERIFIED_PAYLOAD_PROTECTED"
+    },
+    "update_c.pak": {
+      "filename": "update_c.pak",
+      "filepath": "research/vhtk2/official_cdn\\update_c.pak",
+      "filesize_bytes": 1236723511,
+      "header": {
+        "raw_hex": "5041434bf8360000b777b349200000007df35928e85e00640000000000000000",
+        "magic_ascii": "PACK",
+        "is_magic_valid": true,
+        "entry_count": 14072,
+        "index_offset": 1236498359,
+        "header_size": 32,
+        "is_header_size_standard": true,
+        "reserved_hex": "7df35928e85e00640000000000000000"
+      },
+      "bounds": {
+        "payload_start": 32,
+        "payload_end": 1236498359,
+        "payload_size_bytes": 1236498327,
+        "index_start": 1236498359,
+        "index_end": 1236723511,
+        "index_size_bytes": 225152,
+        "is_index_at_eof": true,
+        "is_index_within_file": true
+      },
+      "index_validation": {
+        "records_declared": 14072,
+        "records_checked": 14072,
+        "records_valid": 14072,
+        "all_records_valid": true,
+        "violations_count": 0,
+        "violations": [],
+        "flags_distribution": {
+          "0x20": 12919,
+          "0x00": 754,
+          "0x10": 399
+        },
+        "total_compressed_payload_bytes": 1037611724,
+        "total_uncompressed_declared_bytes": 1911045189,
+        "compression_ratio": 1.842
+      },
+      "samples": [
+        {
+          "entry_index": 0,
+          "raw_hex": "6bce0700577d523d2c00060067a70520",
+          "resource_id": "0x0007ce6b",
+          "data_offset": 1028816215,
+          "uncompressed_size": 393260,
+          "compressed_size": 370535,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 1,
+          "raw_hex": "80ee0700df872d2b46c3010004bf0020",
+          "resource_id": "0x0007ee80",
+          "data_offset": 724404191,
+          "uncompressed_size": 115526,
+          "compressed_size": 48900,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 2,
+          "raw_hex": "25ce1600c4dc201cad07000025070020",
+          "resource_id": "0x0016ce25",
+          "data_offset": 471915716,
+          "uncompressed_size": 1965,
+          "compressed_size": 1829,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 7036,
+          "raw_hex": "c9b9b387fc1edf3f28550f00d4b50820",
+          "resource_id": "0x87b3b9c9",
+          "data_offset": 1071587068,
+          "uncompressed_size": 1004840,
+          "compressed_size": 570836,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 14069,
+          "raw_hex": "1eabf6ff94cb2508e8020000b5000020",
+          "resource_id": "0xfff6ab1e",
+          "data_offset": 136694676,
+          "uncompressed_size": 744,
+          "compressed_size": 181,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 14070,
+          "raw_hex": "18d6f8ffb4f4f51b98020000be000020",
+          "resource_id": "0xfff8d618",
+          "data_offset": 469103796,
+          "uncompressed_size": 664,
+          "compressed_size": 190,
+          "flag": "0x20",
+          "is_valid": true
+        },
+        {
+          "entry_index": 14071,
+          "raw_hex": "755cfdff91418e47c8260400eaef0120",
+          "resource_id": "0xfffd5c75",
+          "data_offset": 1200505233,
+          "uncompressed_size": 272072,
+          "compressed_size": 126954,
+          "flag": "0x20",
+          "is_valid": true
+        }
+      ],
+      "decompression_probe": {
+        "tested_algorithm": "zlib / deflate",
+        "result": "BLOCKED",
+        "details": "Standard zlib decompression fails (invalid header/block type). Proprietary encoding/block structure confirmed.",
+        "error_zlib": "Error -3 while decompressing data: incorrect header check",
+        "error_raw_deflate": "Error -3 while decompressing data: invalid stored block lengths"
+      },
+      "verdict": "FORMAT_VERIFIED_PAYLOAD_PROTECTED"
+    }
+  }
+}

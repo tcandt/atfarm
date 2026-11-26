@@ -1,0 +1,168 @@
+{
+  "audit_metadata": {
+    "execution_start": "2026-11-26T11:49:22.272024",
+    "execution_end": "2026-11-26T11:49:28.899112",
+    "duration_seconds": 6.627,
+    "tool_version": "independent_audit_v3.0",
+    "host_environment": "win32",
+    "part_residue_check": "CLEAN",
+    "total_files": 13,
+    "total_bytes": 3720855389,
+    "overall_outcome": "ALL_VERIFIED_PASS"
+  },
+  "artifacts": {
+    "filelist.ini": {
+      "name": "filelist.ini",
+      "file_path": "research/vhtk2/official_cdn\\filelist.ini",
+      "exists": true,
+      "actual_size_bytes": 183,
+      "expected_size_bytes": 183,
+      "size_match": true,
+      "sha256": "d84e20db350cfde77f4ca65dd9c73d7c1640631ebbba13f46c64f40fefd54fca",
+      "hash_calculation_duration_sec": 0.001,
+      "status": "VERIFIED"
+    },
+    "data.zip": {
+      "name": "data.zip",
+      "file_path": "research/vhtk2/official_cdn\\data.zip",
+      "exists": true,
+      "actual_size_bytes": 224800,
+      "expected_size_bytes": 224800,
+      "size_match": true,
+      "sha256": "683d571b678d3e2eae4f161f2475da2f8a157203bdbdba7d2362c2b1fa09742a",
+      "hash_calculation_duration_sec": 0.001,
+      "zip_verification": {
+        "status": "PASS",
+        "entries": 3,
+        "crc_error": null
+      },
+      "status": "VERIFIED"
+    },
+    "font.pak": {
+      "name": "font.pak",
+      "file_path": "research/vhtk2/official_cdn\\font.pak",
+      "exists": true,
+      "actual_size_bytes": 9835,
+      "expected_size_bytes": 9835,
+      "size_match": true,
+      "sha256": "c88d9ba553dbf87dc079ac96f7b78b1b1b7066818173a6126bcb968d481d9f8d",
+      "hash_calculation_duration_sec": 0.001,
+      "status": "VERIFIED"
+    },
+    "spr.pak": {
+      "name": "spr.pak",
+      "file_path": "research/vhtk2/official_cdn\\spr.pak",
+      "exists": true,
+      "actual_size_bytes": 953763,
+      "expected_size_bytes": 953763,
+      "size_match": true,
+      "sha256": "c661a2b9013d3d4deafcebec84e656137d90333df0e9b57819d9aead90e130da",
+      "hash_calculation_duration_sec": 0.002,
+      "status": "VERIFIED"
+    },
+    "uimage.pak": {
+      "name": "uimage.pak",
+      "file_path": "research/vhtk2/official_cdn\\uimage.pak",
+      "exists": true,
+      "actual_size_bytes": 35962861,
+      "expected_size_bytes": 35962861,
+      "size_match": true,
+      "sha256": "6f5f8f41b04ee0e142c6079166f86fa6eeef55e3bf816f8f36f41a64f37af379",
+      "hash_calculation_duration_sec": 0.061,
+      "status": "VERIFIED"
+    },
+    "maps_c.pak": {
+      "name": "maps_c.pak",
+      "file_path": "research/vhtk2/official_cdn\\maps_c.pak",
+      "exists": true,
+      "actual_size_bytes": 74237302,
+      "expected_size_bytes": 74237302,
+      "size_match": true,
+      "sha256": "dceabf2f1728cb59718284a8ea714f6b049e1dd84b2fe8d0b765ab9203f1635c",
+      "hash_calculation_duration_sec": 0.118,
+      "status": "VERIFIED"
+    },
+    "update_s.pak": {
+      "name": "update_s.pak",
+      "file_path": "research/vhtk2/official_cdn\\update_s.pak",
+      "exists": true,
+      "actual_size_bytes": 77624034,
+      "expected_size_bytes": 77624034,
+      "size_match": true,
+      "sha256": "8c2862f933687d8e9869e90de333fb90c4f468f437082fb8e65ba53853c15cc2",
+      "hash_calculation_duration_sec": 0.113,
+      "status": "VERIFIED"
+    },
+    "update_horse.pak": {
+      "name": "update_horse.pak",
+      "file_path": "research/vhtk2/official_cdn\\update_horse.pak",
+      "exists": true,
+      "actual_size_bytes": 267888260,
+      "expected_size_bytes": 267888260,
+      "size_match": true,
+      "sha256": "39bcd3180502bc02a923268e2f311b03d98aa8f67572d05a0ffa6c733e751433",
+      "hash_calculation_duration_sec": 0.424,
+      "status": "VERIFIED"
+    },
+    "resource.pak": {
+      "name": "resource.pak",
+      "file_path": "research/vhtk2/official_cdn\\resource.pak",
+      "exists": true,
+      "actual_size_bytes": 309810037,
+      "expected_size_bytes": 309810037,
+      "size_match": true,
+      "sha256": "96b4fe695401786a5f0723ab2e2ef6dc7b92cd658056b3d73a558225ca30ef05",
+      "hash_calculation_duration_sec": 0.495,
+      "status": "VERIFIED"
+    },
+    "update_cn.pak": {
+      "name": "update_cn.pak",
+      "file_path": "research/vhtk2/official_cdn\\update_cn.pak",
+      "exists": true,
+      "actual_size_bytes": 459584960,
+      "expected_size_bytes": 459584960,
+      "size_match": true,
+      "sha256": "b2445b64847b279276963aba8e35b62e8aef188a97f892d1117d1580e9fbb633",
+      "hash_calculation_duration_sec": 0.717,
+      "status": "VERIFIED"
+    },
+    "image.pak": {
+      "name": "image.pak",
+      "file_path": "research/vhtk2/official_cdn\\image.pak",
+      "exists": true,
+      "actual_size_bytes": 1048615358,
+      "expected_size_bytes": 1048615358,
+      "size_match": true,
+      "sha256": "0efe0f6c3d8bd265f16065a6de776667439af7229e92ca96be66d98728dc2fe5",
+      "hash_calculation_duration_sec": 1.634,
+      "status": "VERIFIED"
+    },
+    "update_c.pak": {
+      "name": "update_c.pak",
+      "file_path": "research/vhtk2/official_cdn\\update_c.pak",
+      "exists": true,
+      "actual_size_bytes": 1236723511,
+      "expected_size_bytes": 1236723511,
+      "size_match": true,
+      "sha256": "53e364235e3c6303be9b9715753a7e53540a3d7595067b28353e8a10cdc0bc8f",
+      "hash_calculation_duration_sec": 1.904,
+      "status": "VERIFIED"
+    },
+    "base.apk": {
+      "name": "base.apk",
+      "file_path": "research/vhtk2/pulled_apk/base.apk",
+      "exists": true,
+      "actual_size_bytes": 209220485,
+      "expected_size_bytes": 209220485,
+      "size_match": true,
+      "sha256": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+      "hash_calculation_duration_sec": 0.324,
+      "zip_verification": {
+        "status": "PASS",
+        "entries": 1913,
+        "crc_error": null
+      },
+      "status": "VERIFIED"
+    }
+  }
+}

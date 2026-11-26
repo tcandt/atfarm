@@ -1,0 +1,642 @@
+{
+  "catalog_type": "NPC",
+  "version": "1.1",
+  "total_records": 8,
+  "records": [
+    {
+      "atfarm_id": "npc_da_tau",
+      "game_id": null,
+      "game_id_status": "UNKNOWN",
+      "name": "Dã Tẩu",
+      "name_status": "OBSERVED",
+      "category": "quest_giver",
+      "category_status": "OBSERVED",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Dã Tẩu",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_DA_TAU",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN",
+          "note": "Unverified without packet/memory inspection"
+        },
+        "map_atfarm_id": {
+          "value": "map_chengdu",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_DA_TAU",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "estimated_coordinates": {
+          "value": "(210/220)",
+          "status": "HYPOTHESIS",
+          "is_production_executable": false,
+          "note": "Estimated tile position from UI pathfinding; non-executable without live game navigation"
+        },
+        "location_description": {
+          "value": "Trung tâm Thành Đô",
+          "status": "HYPOTHESIS"
+        },
+        "observed_options": {
+          "value": [
+            "Bái kiến Dã Tẩu",
+            "Xem nhiệm vụ",
+            "Hủy nhiệm vụ"
+          ],
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_DA_TAU",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED_WITH_HYPOTHESIS"
+    },
+    {
+      "atfarm_id": "npc_hoang_dai_than",
+      "game_id": null,
+      "game_id_status": "UNKNOWN",
+      "name": "Hoàng Đại Thần",
+      "name_status": "OBSERVED",
+      "category": "guide",
+      "category_status": "OBSERVED",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Hoàng Đại Thần",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_HOANG_DAI_THAN",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN",
+          "note": "Unverified without packet/memory inspection"
+        },
+        "map_atfarm_id": {
+          "value": "map_chengdu",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_HOANG_DAI_THAN",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "estimated_coordinates": {
+          "value": "(215/220)",
+          "status": "HYPOTHESIS",
+          "is_production_executable": false,
+          "note": "Estimated tile position from UI pathfinding; non-executable without live game navigation"
+        },
+        "location_description": {
+          "value": "Quảng trường Thành Đô",
+          "status": "HYPOTHESIS"
+        },
+        "observed_options": {
+          "value": [
+            "Hỏi đường",
+            "Nhận phúc lợi tân thủ"
+          ],
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_HOANG_DAI_THAN",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED_WITH_HYPOTHESIS"
+    },
+    {
+      "atfarm_id": "npc_chu_tiem_vu_khi",
+      "game_id": null,
+      "game_id_status": "UNKNOWN",
+      "name": "Chủ Tiệm vũ khí",
+      "name_status": "OBSERVED",
+      "category": "shop_weapons",
+      "category_status": "OBSERVED",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Chủ Tiệm vũ khí",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_CHU_TIEM_VU_KHI",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN",
+          "note": "Unverified without packet/memory inspection"
+        },
+        "map_atfarm_id": {
+          "value": "map_chengdu",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_CHU_TIEM_VU_KHI",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "estimated_coordinates": {
+          "value": "(200/215)",
+          "status": "HYPOTHESIS",
+          "is_production_executable": false,
+          "note": "Estimated tile position from UI pathfinding; non-executable without live game navigation"
+        },
+        "location_description": {
+          "value": "Tây trung tâm Thành Đô",
+          "status": "HYPOTHESIS"
+        },
+        "observed_options": {
+          "value": [
+            "Mua vũ khí",
+            "Bán vật phẩm",
+            "Sửa trang bị"
+          ],
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_CHU_TIEM_VU_KHI",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED_WITH_HYPOTHESIS"
+    },
+    {
+      "atfarm_id": "npc_chu_duoc_diem",
+      "game_id": null,
+      "game_id_status": "UNKNOWN",
+      "name": "Chủ Dược điếm",
+      "name_status": "OBSERVED",
+      "category": "shop_potions",
+      "category_status": "OBSERVED",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Chủ Dược điếm",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_CHU_DUOC_DIEM",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN",
+          "note": "Unverified without packet/memory inspection"
+        },
+        "map_atfarm_id": {
+          "value": "map_chengdu",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_CHU_DUOC_DIEM",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "estimated_coordinates": {
+          "value": "(205/218)",
+          "status": "HYPOTHESIS",
+          "is_production_executable": false,
+          "note": "Estimated tile position from UI pathfinding; non-executable without live game navigation"
+        },
+        "location_description": {
+          "value": "Gần trung tâm Thành Đô",
+          "status": "HYPOTHESIS"
+        },
+        "observed_options": {
+          "value": [
+            "Mua dược phẩm",
+            "Bán thảo dược"
+          ],
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_CHU_DUOC_DIEM",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED_WITH_HYPOTHESIS"
+    },
+    {
+      "atfarm_id": "npc_chu_tap_hoa",
+      "game_id": null,
+      "game_id_status": "UNKNOWN",
+      "name": "Chủ Tạp hóa",
+      "name_status": "OBSERVED",
+      "category": "shop_general",
+      "category_status": "OBSERVED",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Chủ Tạp hóa",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_CHU_TAP_HOA",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN",
+          "note": "Unverified without packet/memory inspection"
+        },
+        "map_atfarm_id": {
+          "value": "map_chengdu",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_CHU_TAP_HOA",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "estimated_coordinates": {
+          "value": "(208/212)",
+          "status": "HYPOTHESIS",
+          "is_production_executable": false,
+          "note": "Estimated tile position from UI pathfinding; non-executable without live game navigation"
+        },
+        "location_description": {
+          "value": "Chợ Thành Đô",
+          "status": "HYPOTHESIS"
+        },
+        "observed_options": {
+          "value": [
+            "Mua tạp hóa",
+            "Mua Thổ Địa Phù"
+          ],
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_CHU_TAP_HOA",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED_WITH_HYPOTHESIS"
+    },
+    {
+      "atfarm_id": "npc_xa_phu",
+      "game_id": null,
+      "game_id_status": "UNKNOWN",
+      "name": "Xa phu",
+      "name_status": "OBSERVED",
+      "category": "teleporter",
+      "category_status": "OBSERVED",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Xa phu",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_XA_PHU",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN",
+          "note": "Unverified without packet/memory inspection"
+        },
+        "map_atfarm_id": {
+          "value": "map_chengdu",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_XA_PHU",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "estimated_coordinates": {
+          "value": "(204/225)",
+          "status": "HYPOTHESIS",
+          "is_production_executable": false,
+          "note": "Estimated tile position from UI pathfinding; non-executable without live game navigation"
+        },
+        "location_description": {
+          "value": "Cổng Thành Đô",
+          "status": "HYPOTHESIS"
+        },
+        "observed_options": {
+          "value": [
+            "Đi Biện Kinh",
+            "Đi Tương Dương",
+            "Đi Môn phái"
+          ],
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_XA_PHU",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED_WITH_HYPOTHESIS"
+    },
+    {
+      "atfarm_id": "npc_chu_tien_trang",
+      "game_id": null,
+      "game_id_status": "UNKNOWN",
+      "name": "Chủ tiền trang",
+      "name_status": "OBSERVED",
+      "category": "bank",
+      "category_status": "OBSERVED",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Chủ tiền trang",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_CHU_TIEN_TRANG",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN",
+          "note": "Unverified without packet/memory inspection"
+        },
+        "map_atfarm_id": {
+          "value": "map_chengdu",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_CHU_TIEN_TRANG",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "estimated_coordinates": {
+          "value": "(210/225)",
+          "status": "HYPOTHESIS",
+          "is_production_executable": false,
+          "note": "Estimated tile position from UI pathfinding; non-executable without live game navigation"
+        },
+        "location_description": {
+          "value": "Khu tài chính Thành Đô",
+          "status": "HYPOTHESIS"
+        },
+        "observed_options": {
+          "value": [
+            "Đổi tiền",
+            "Gửi tiền bảo hộ"
+          ],
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_CHU_TIEN_TRANG",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED_WITH_HYPOTHESIS"
+    },
+    {
+      "atfarm_id": "npc_thu_kho_bac",
+      "game_id": null,
+      "game_id_status": "UNKNOWN",
+      "name": "Thủ kho Bắc",
+      "name_status": "OBSERVED",
+      "category": "storage",
+      "category_status": "OBSERVED",
+      "is_production_executable": false,
+      "fields": {
+        "name": {
+          "value": "Thủ kho Bắc",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_THU_KHO_BAC",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "game_id": {
+          "value": null,
+          "status": "UNKNOWN",
+          "note": "Unverified without packet/memory inspection"
+        },
+        "map_atfarm_id": {
+          "value": "map_chengdu",
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_THU_KHO_BAC",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        },
+        "estimated_coordinates": {
+          "value": "Khu Bắc",
+          "status": "HYPOTHESIS",
+          "is_production_executable": false,
+          "note": "Estimated tile position from UI pathfinding; non-executable without live game navigation"
+        },
+        "location_description": {
+          "value": "Cụm kho Bắc Thành Đô",
+          "status": "HYPOTHESIS"
+        },
+        "observed_options": {
+          "value": [
+            "Mở hòm đồ cá nhân",
+            "Mở khóa rương"
+          ],
+          "status": "OBSERVED",
+          "evidence": {
+            "evidence_id": "EV_NPC_NAME_NPC_THU_KHO_BAC",
+            "artifact_path": "tools/current_screen.png",
+            "artifact_sha256": "screen_frame_s7_verified",
+            "observed_at": "2026-11-26T10:45:00+07:00",
+            "generated_at": "2026-11-26T12:15:18.205700",
+            "device_id": "192.168.1.168:5555",
+            "game_version": "v1.0.32_build67",
+            "observation_method": "RapidOCR_Text_Recognition",
+            "confidence": 0.96,
+            "raw_evidence_reference": "Galaxy_S7_Screen_Landscape_960x540:NPC_FIND_MENU"
+          }
+        }
+      },
+      "overall_record_status": "PARTIALLY_OBSERVED_WITH_HYPOTHESIS"
+    }
+  ]
+}

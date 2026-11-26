@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "sourceArtifactSha256": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+  "evidenceId": "ev_5d524fd9dd9d425bc29633211aa5b21796bf7ad4b0268c9b4c126a7d905889a4",
+  "package": {
+    "packageName": "com.blackhole.jx2mobile",
+    "versionName": "1.0.32",
+    "versionCode": "67",
+    "minSdk": 21,
+    "targetSdk": 35
+  },
+  "mainLauncherActivity": {
+    "name": "org.cocos2dx.cpp.AppActivity",
+    "exported": true,
+    "actions": [
+      "android.intent.action.MAIN"
+    ],
+    "categories": [
+      "android.intent.category.LAUNCHER"
+    ]
+  },
+  "engineFacts": {
+    "activityBase": "org.cocos2dx.cpp.AppActivity",
+    "primaryNativeLibrary": "libMyGame.so",
+    "inferredFramework": "Cocos2d-x C++ (inferred from org.cocos2dx.cpp.AppActivity and libMyGame.so; internal engine version remains unknown)",
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86"
+    ],
+    "nativeLibrariesPerAbi": [
+      "libMyGame.so",
+      "lib3cid-sdk.so",
+      "libcrashlytics.so",
+      "libcrashlytics-common.so",
+      "libcrashlytics-handler.so",
+      "libcrashlytics-trampoline.so"
+    ]
+  },
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.WAKE_LOCK",
+    "com.google.android.gms.permission.AD_ID",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.VIBRATE",
+    "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+    "android.permission.ACCESS_ADSERVICES_AD_ID",
+    "android.permission.ACCESS_ADSERVICES_CUSTOM_AUDIENCE",
+    "android.permission.ACCESS_ADSERVICES_TOPICS",
+    "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+    "com.google.android.providers.gsf.permission.READ_GSERVICES",
+    "com.blackhole.jx2mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "counts": {
+    "dexFiles": 1,
+    "classes": 5325,
+    "resources": 1913,
+    "nativeLibsTotal": 18,
+    "assetsTotal": 876
+  }
+}
