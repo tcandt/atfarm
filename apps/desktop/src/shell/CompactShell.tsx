@@ -233,6 +233,43 @@ export const CompactShell: React.FC = () => {
     });
   };
 
+  const handleReorderTasks = (sourceTaskId: string, targetTaskId: string) => {
+    setSnapshot((prev) => {
+      const prefs = [...prev.taskPreferences].sort(
+        (a, b) => a.priority - b.priority
+      );
+      const sourceIdx = prefs.findIndex((p) => p.taskId === sourceTaskId);
+      const targetIdx = prefs.findIndex((p) => p.taskId === targetTaskId);
+      if (sourceIdx < 0 || targetIdx < 0 || sourceIdx === targetIdx) return prev;
+
+      const [removed] = prefs.splice(sourceIdx, 1);
+      prefs.splice(targetIdx, 0, removed);
+
+      const updatedPrefs = prefs.map((p, idx) => ({
+        ...p,
+        priority: idx + 1,
+      }));
+
+      const sortedIds = updatedPrefs.map((p) => p.taskId);
+      const tutPos = sortedIds.indexOf("tutorial");
+      for (const t of prev.tasks) {
+        if (t.dependencies.includes("tutorial")) {
+          const depPos = sortedIds.indexOf(t.id);
+          if (depPos >= 0 && tutPos > depPos) {
+            return appendEvent(
+              prev,
+              "task.order_rejected",
+              `Từ chối đổi thứ tự: '${t.title}' phụ thuộc vào '[NV] Tân Thủ'.`,
+              focusedDeviceId
+            );
+          }
+        }
+      }
+
+      return { ...prev, taskPreferences: updatedPrefs };
+    });
+  };
+
   const handleRefreshProbe = (targetId?: string) => {
     const devId = targetId ?? focusedDeviceId;
     setSnapshot((prev) => {
@@ -686,6 +723,7 @@ export const CompactShell: React.FC = () => {
             tutorialConfigRevision={tutorialConfigRevision}
             onToggleTaskEnabled={handleToggleTaskEnabled}
             onMoveTaskOrder={handleMoveTaskOrder}
+            onReorderTasks={handleReorderTasks}
             onSaveTutorialConfig={handleSaveTutorialConfig}
           />
         )}

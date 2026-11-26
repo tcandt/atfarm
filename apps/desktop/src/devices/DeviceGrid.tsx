@@ -267,7 +267,7 @@ export const DeviceGrid: React.FC<DeviceGridProps> = ({
               >
                 Vàng {sortField === "gold" ? (sortDirection === "asc" ? "▲" : "▼") : ""}
               </th>
-              <th style={{ width: "86px" }}>Việc</th>
+              <th style={{ width: "100px" }}>Hoạt động</th>
               <th style={{ width: "40px", textAlign: "center" }}>⋯</th>
             </tr>
           </thead>
@@ -297,11 +297,16 @@ export const DeviceGrid: React.FC<DeviceGridProps> = ({
                     ? formatGoldViVn(snap.gold.value)
                     : "—";
 
-                const workLabel = run
-                  ? runStatusLabelVi(run.status)
-                  : dev.armed
-                  ? "Chờ NV"
-                  : "Tắt";
+                const workLabel =
+                  dev.status === "offline"
+                    ? "Chờ kết nối"
+                    : run
+                    ? (run.isMock || run.taskId?.includes("mock")
+                        ? "Đang chạy (Mock)"
+                        : runStatusLabelVi(run.status))
+                    : dev.armed
+                    ? "Chờ NV"
+                    : "Tắt";
 
                 return (
                   <tr

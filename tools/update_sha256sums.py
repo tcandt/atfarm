@@ -39,6 +39,7 @@ TARGETS = [
     "research/vhtk2/PHASE_3_ACCEPTANCE_REPORT.md",
     "research/vhtk2/PHASE_4_ACCEPTANCE_REPORT.md",
     "research/vhtk2/PHASE_4_1_ACCEPTANCE_REPORT.md",
+    "research/vhtk2/PHASE_4_2_ACCEPTANCE_REPORT.md",
     "research/vhtk2/S7_CONNECTION_REPORT.md",
     "research/vhtk2/BENCHMARK_RAW_RESULTS.json",
     "research/vhtk2/BENCHMARK_REPORT.md",

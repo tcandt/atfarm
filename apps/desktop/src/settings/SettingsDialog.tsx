@@ -65,17 +65,18 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
             onChange={(e) =>
               setDraft((p) => ({
                 ...p,
-                theme: e.target.value === "dark" ? "dark" : "light",
+                theme: e.target.value as "light" | "dark" | "system",
               }))
             }
           >
-            <option value="light">Light (#F7F8FA)</option>
-            <option value="dark">Dark (#151A22)</option>
+            <option value="light">Sáng</option>
+            <option value="dark">Tối</option>
+            <option value="system">Hệ thống</option>
           </select>
         </label>
 
         <label style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <span>Thời hạn tươi của Vàng/Level (TTL giây):</span>
+          <span>Thời hạn tươi của Vàng (TTL giây):</span>
           <input
             type="number"
             min={5}
@@ -87,6 +88,24 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
               setDraft((p) => ({
                 ...p,
                 goldTtlSeconds: Math.max(5, Number(e.target.value)),
+              }))
+            }
+          />
+        </label>
+
+        <label style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <span>Thời hạn tươi của Level (TTL giây):</span>
+          <input
+            type="number"
+            min={5}
+            max={600}
+            className="atf-input-compact"
+            style={{ width: "80px" }}
+            value={draft.levelTtlSeconds}
+            onChange={(e) =>
+              setDraft((p) => ({
+                ...p,
+                levelTtlSeconds: Math.max(5, Number(e.target.value)),
               }))
             }
           />

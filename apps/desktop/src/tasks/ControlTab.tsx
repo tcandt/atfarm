@@ -16,6 +16,7 @@ interface ControlTabProps {
   tutorialConfigRevision: number;
   onToggleTaskEnabled: (taskId: string, enabled: boolean) => void;
   onMoveTaskOrder: (taskId: string, direction: "up" | "down") => void;
+  onReorderTasks?: (sourceTaskId: string, targetTaskId: string) => void;
   onSaveTutorialConfig: (nextConfig: TutorialTaskConfig) => string | null;
 }
 
@@ -31,6 +32,7 @@ export const ControlTab: React.FC<ControlTabProps> = ({
   tutorialConfigRevision,
   onToggleTaskEnabled,
   onMoveTaskOrder,
+  onReorderTasks,
   onSaveTutorialConfig,
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -40,6 +42,8 @@ export const ControlTab: React.FC<ControlTabProps> = ({
   const [isDirty, setIsDirty] = useState(false);
   const [showUnsavedPrompt, setShowUnsavedPrompt] = useState(false);
   const [configNotice, setConfigNotice] = useState<string | null>(null);
+  const [draggingTaskId, setDraggingTaskId] = useState<string | null>(null);
+  const [dragOverTaskId, setDragOverTaskId] = useState<string | null>(null);
 
   React.useEffect(() => {
     const applyAction = (type: string) => {
@@ -416,9 +420,11 @@ export const ControlTab: React.FC<ControlTabProps> = ({
               const isTaskRunning =
                 activeRun && activeRun.taskId === manifest.id;
               const statusText = isTaskRunning
-                ? `${runStatusLabelVi(activeRun.status)}${
-                    activeRun.branchId ? ` · ${activeRun.branchId}` : ""
-                  }`
+                ? (activeRun.isMock || activeRun.taskId.includes("mock")
+                    ? "Đang chạy (Mock)"
+                    : `${runStatusLabelVi(activeRun.status)}${
+                        activeRun.branchId ? ` · ${activeRun.branchId}` : ""
+                      }`)
                 : isReleased
                 ? "Chưa chạy"
                 : manifest.sensitiveScope
@@ -426,7 +432,59 @@ export const ControlTab: React.FC<ControlTabProps> = ({
                 : "Chưa hỗ trợ";
 
               return (
-                <tr key={manifest.id} style={{ height: "30px" }}>
+                <tr
+                  key={manifest.id}
+                  style={{ height: "30px" }}
+                  draggable={isReleased}
+                  onDragStart={(e) => {
+                    e.dataTransfer.setData("text/plain", manifest.id);
+                    e.dataTransfer.effectAllowed = "move";
+                    setDraggingTaskId(manifest.id);
+                  }}
+                  onDragEnd={() => {
+                    setDraggingTaskId(null);
+                    setDragOverTaskId(null);
+                  }}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = "move";
+                    if (dragOverTaskId !== manifest.id) {
+                      setDragOverTaskId(manifest.id);
+                    }
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    const sourceId =
+                      e.dataTransfer.getData("text/plain") || draggingTaskId;
+                    setDraggingTaskId(null);
+                    setDragOverTaskId(null);
+                    if (!sourceId || sourceId === manifest.id) return;
+                    if (onReorderTasks) {
+                      onReorderTasks(sourceId, manifest.id);
+                    } else {
+                      const sourceIdx = orderedRows.findIndex(
+                        (r) => r.manifest.id === sourceId
+                      );
+                      const targetIdx = orderedRows.findIndex(
+                        (r) => r.manifest.id === manifest.id
+                      );
+                      if (sourceIdx >= 0 && targetIdx >= 0) {
+                        onMoveTaskOrder(
+                          sourceId,
+                          sourceIdx < targetIdx ? "down" : "up"
+                        );
+                      }
+                    }
+                  }}
+                  className={`${
+                    draggingTaskId === manifest.id ? "atf-row-dragging" : ""
+                  } ${
+                    dragOverTaskId === manifest.id &&
+                    draggingTaskId !== manifest.id
+                      ? "atf-row-drag-over"
+                      : ""
+                  }`}
+                >
                   <td style={{ textAlign: "center" }}>
                     <input
                       type="checkbox"
@@ -466,28 +524,17 @@ export const ControlTab: React.FC<ControlTabProps> = ({
                       {statusText}
                     </span>
                   </td>
-                  <td className="atf-num-center">
-                    <span style={{ marginRight: "4px" }}>
-                      {String(pref.priority).padStart(2, "0")}
-                    </span>
-                    <button
-                      type="button"
-                      className="atf-btn-icon"
-                      style={{ height: "18px", padding: "0 3px" }}
-                      title="Tăng ưu tiên"
-                      onClick={() => onMoveTaskOrder(manifest.id, "up")}
-                    >
-                      ↑
-                    </button>
-                    <button
-                      type="button"
-                      className="atf-btn-icon"
-                      style={{ height: "18px", padding: "0 3px" }}
-                      title="Giảm ưu tiên"
-                      onClick={() => onMoveTaskOrder(manifest.id, "down")}
-                    >
-                      ↓
-                    </button>
+                  <td
+                    className="atf-num-center"
+                    style={{ cursor: isReleased ? "grab" : "default" }}
+                    title={
+                      isReleased
+                        ? "Kéo thả để thay đổi mức ưu tiên nhiệm vụ"
+                        : "Nhiệm vụ chưa phát hành"
+                    }
+                  >
+                    <span className="atf-drag-handle">☰</span>
+                    <span>{String(pref.priority).padStart(2, "0")}</span>
                   </td>
                   <td style={{ textAlign: "center" }}>
                     <button

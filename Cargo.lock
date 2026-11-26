@@ -99,6 +99,7 @@ dependencies = [
  "atfarm-task-registry",
  "atfarm-vision-client",
  "chrono",
+ "rusqlite",
  "serde",
  "serde_json",
  "tauri",

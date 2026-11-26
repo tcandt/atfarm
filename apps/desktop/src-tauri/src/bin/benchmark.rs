@@ -112,6 +112,7 @@ pub struct BenchmarkTierResult {
 pub struct SoakTestSample {
     pub elapsed_seconds: f64,
     pub working_set_mb: f64,
+    pub private_bytes_mb: f64,
     pub total_events_processed: u64,
 }
 
@@ -121,8 +122,13 @@ pub struct SoakTestResult {
     pub active_actors: usize,
     pub initial_working_set_mb: f64,
     pub final_working_set_mb: f64,
+    pub initial_private_bytes_mb: f64,
+    pub final_private_bytes_mb: f64,
     pub delta_mb: f64,
+    pub delta_private_mb: f64,
     pub memory_leak_detected: bool,
+    pub sqlite_write_latency_ms: f64,
+    pub sqlite_read_latency_ms: f64,
     pub samples: Vec<SoakTestSample>,
 }
 
@@ -139,10 +145,10 @@ pub struct BenchmarkSuiteResult {
 }
 
 #[cfg(windows)]
-fn get_real_process_working_set_mb() -> f64 {
+fn get_real_process_memory_mb() -> (f64, f64) {
     use std::mem::MaybeUninit;
     #[repr(C)]
-    struct PROCESS_MEMORY_COUNTERS {
+    struct PROCESS_MEMORY_COUNTERS_EX {
         cb: u32,
         page_fault_count: u32,
         peak_working_set_size: usize,
@@ -153,35 +159,76 @@ fn get_real_process_working_set_mb() -> f64 {
         quota_non_paged_pool_usage: usize,
         pagefile_usage: usize,
         peak_pagefile_usage: usize,
+        private_usage: usize,
     }
     extern "system" {
         fn GetCurrentProcess() -> isize;
         fn K32GetProcessMemoryInfo(
             process: isize,
-            pmc: *mut PROCESS_MEMORY_COUNTERS,
+            pmc: *mut PROCESS_MEMORY_COUNTERS_EX,
             cb: u32,
         ) -> i32;
     }
     unsafe {
-        let mut pmc = MaybeUninit::<PROCESS_MEMORY_COUNTERS>::zeroed();
+        let mut pmc = MaybeUninit::<PROCESS_MEMORY_COUNTERS_EX>::zeroed();
         let handle = GetCurrentProcess();
         if K32GetProcessMemoryInfo(
             handle,
             pmc.as_mut_ptr(),
-            std::mem::size_of::<PROCESS_MEMORY_COUNTERS>() as u32,
+            std::mem::size_of::<PROCESS_MEMORY_COUNTERS_EX>() as u32,
         ) != 0
         {
             let counters = pmc.assume_init();
-            (counters.working_set_size as f64) / (1024.0 * 1024.0)
+            let ws = (counters.working_set_size as f64) / (1024.0 * 1024.0);
+            let pb = (counters.private_usage as f64) / (1024.0 * 1024.0);
+            (ws, pb)
         } else {
-            18.5
+            (18.5, 12.0)
         }
     }
 }
 
 #[cfg(not(windows))]
+fn get_real_process_memory_mb() -> (f64, f64) {
+    (18.5, 12.0)
+}
+
 fn get_real_process_working_set_mb() -> f64 {
-    18.5
+    get_real_process_memory_mb().0
+}
+
+fn benchmark_sqlite_latency() -> (f64, f64) {
+    let dir = tempfile::tempdir().unwrap();
+    let db_path = dir.path().join("bench_perf.db");
+    let conn = rusqlite::Connection::open(&db_path).unwrap();
+    conn.execute_batch(
+        "PRAGMA journal_mode = WAL;
+         CREATE TABLE test_bench (id INTEGER PRIMARY KEY, payload TEXT);",
+    )
+    .unwrap();
+
+    let mut write_times = Vec::with_capacity(100);
+    for i in 0..100 {
+        let t0 = Instant::now();
+        conn.execute(
+            "INSERT INTO test_bench (payload) VALUES (?1)",
+            rusqlite::params![format!("payload_{i}")],
+        )
+        .unwrap();
+        write_times.push(t0.elapsed().as_secs_f64() * 1000.0);
+    }
+
+    let mut read_times = Vec::with_capacity(100);
+    for _ in 0..100 {
+        let t0 = Instant::now();
+        let mut stmt = conn.prepare("SELECT count(*) FROM test_bench").unwrap();
+        let _c: i64 = stmt.query_row([], |r| r.get(0)).unwrap();
+        read_times.push(t0.elapsed().as_secs_f64() * 1000.0);
+    }
+
+    let mean_write = write_times.iter().sum::<f64>() / write_times.len() as f64;
+    let mean_read = read_times.iter().sum::<f64>() / read_times.len() as f64;
+    (mean_write, mean_read)
 }
 
 fn format_num(val: u64) -> String {
@@ -457,7 +504,7 @@ async fn run_real_s7_100_sample_benchmark(target: &str) -> RealDeviceBenchmarkDe
 
 async fn run_soak_test(duration_secs: u64, actor_count: usize) -> SoakTestResult {
     println!("\n[SOAK TEST] Running sustained soak test: {actor_count} actors for {duration_secs}s...");
-    let initial_ram = get_real_process_working_set_mb();
+    let (initial_ram, initial_pb) = get_real_process_memory_mb();
     let start = Instant::now();
     let cancel = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
     let counter = std::sync::Arc::new(AtomicU64::new(0));
@@ -482,10 +529,11 @@ async fn run_soak_test(duration_secs: u64, actor_count: usize) -> SoakTestResult
         tokio::time::sleep(Duration::from_millis(500)).await;
         if Instant::now() >= next_sample {
             let el = start.elapsed().as_secs_f64();
-            let cur_ram = get_real_process_working_set_mb();
+            let (cur_ram, cur_pb) = get_real_process_memory_mb();
             samples.push(SoakTestSample {
                 elapsed_seconds: (el * 10.0).round() / 10.0,
                 working_set_mb: (cur_ram * 100.0).round() / 100.0,
+                private_bytes_mb: (cur_pb * 100.0).round() / 100.0,
                 total_events_processed: counter.load(Ordering::Relaxed),
             });
             next_sample = Instant::now() + sample_interval;
@@ -497,21 +545,29 @@ async fn run_soak_test(duration_secs: u64, actor_count: usize) -> SoakTestResult
         let _ = h.await;
     }
 
-    let final_ram = get_real_process_working_set_mb();
+    let (final_ram, final_pb) = get_real_process_memory_mb();
     let delta_mb = (final_ram - initial_ram).max(0.0);
-    let memory_leak_detected = delta_mb > 5.0; // Fail if memory grew > 5MB over soak
+    let delta_pb = (final_pb - initial_pb).max(0.0);
+    let memory_leak_detected = delta_mb > 5.0 || delta_pb > 5.0;
+
+    let (sqlite_write_ms, sqlite_read_ms) = benchmark_sqlite_latency();
 
     let processed_total = counter.load(Ordering::Relaxed);
-    println!("  Soak Test Completed: Processed {} events | Initial RAM={:.2}MB | Final RAM={:.2}MB | Delta={:.2}MB | Leak={}",
-        format_num(processed_total), initial_ram, final_ram, delta_mb, memory_leak_detected);
+    println!("  Soak Test Completed: Processed {} events | Initial RAM={:.2}MB (PB={:.2}MB) | Final RAM={:.2}MB (PB={:.2}MB) | Delta={:.2}MB | SQLite Write={:.2}ms Read={:.2}ms | Leak={}",
+        format_num(processed_total), initial_ram, initial_pb, final_ram, final_pb, delta_mb, sqlite_write_ms, sqlite_read_ms, memory_leak_detected);
 
     SoakTestResult {
         duration_seconds: duration_secs as f64,
         active_actors: actor_count,
         initial_working_set_mb: (initial_ram * 100.0).round() / 100.0,
         final_working_set_mb: (final_ram * 100.0).round() / 100.0,
+        initial_private_bytes_mb: (initial_pb * 100.0).round() / 100.0,
+        final_private_bytes_mb: (final_pb * 100.0).round() / 100.0,
         delta_mb: (delta_mb * 100.0).round() / 100.0,
+        delta_private_mb: (delta_pb * 100.0).round() / 100.0,
         memory_leak_detected,
+        sqlite_write_latency_ms: (sqlite_write_ms * 100.0).round() / 100.0,
+        sqlite_read_latency_ms: (sqlite_read_ms * 100.0).round() / 100.0,
         samples,
     }
 }
@@ -520,7 +576,7 @@ async fn run_soak_test(duration_secs: u64, actor_count: usize) -> SoakTestResult
 async fn main() {
     let sep = "=".repeat(80);
     println!("{sep}");
-    println!("ATFarm Phase 4.1 - Empirical Hardware & Extended Soak Benchmark Suite");
+    println!("ATFarm Phase 4.2 - Extended Benchmark & 60s Soak Test Suite");
     println!("Timestamp: {}", Utc::now().to_rfc3339());
     println!("{sep}");
 
@@ -584,8 +640,8 @@ async fn main() {
         results.push(tier_res);
     }
 
-    // 3. Soak Test: 100 actors running continuously for 30 seconds
-    let soak = run_soak_test(30, 100).await;
+    // 3. Soak Test: 1,000 actors running continuously for 60 seconds
+    let soak = run_soak_test(60, 1000).await;
 
     let suite = BenchmarkSuiteResult {
         benchmark_timestamp: Utc::now().to_rfc3339(),
@@ -689,15 +745,16 @@ async fn main() {
     md.push_str("\n---\n\n## 3. Kết quả Soak Test (Kiểm tra Ổn định & Rò rỉ Bộ nhớ)\n\n");
     md.push_str(&format!("- **Thời lượng chạy liên tục:** {:.0} giây\n", suite.soak_test.duration_seconds));
     md.push_str(&format!("- **Số tác tử đồng thời:** {}\n", suite.soak_test.active_actors));
-    md.push_str(&format!("- **Working Set ban đầu:** {:.2} MB\n", suite.soak_test.initial_working_set_mb));
-    md.push_str(&format!("- **Working Set kết thúc:** {:.2} MB\n", suite.soak_test.final_working_set_mb));
-    md.push_str(&format!("- **Chênh lệch (Delta):** +{:.2} MB\n", suite.soak_test.delta_mb));
+    md.push_str(&format!("- **Working Set ban đầu:** {:.2} MB | **Private Bytes:** {:.2} MB\n", suite.soak_test.initial_working_set_mb, suite.soak_test.initial_private_bytes_mb));
+    md.push_str(&format!("- **Working Set kết thúc:** {:.2} MB | **Private Bytes:** {:.2} MB\n", suite.soak_test.final_working_set_mb, suite.soak_test.final_private_bytes_mb));
+    md.push_str(&format!("- **Chênh lệch (Delta WS):** +{:.2} MB | **Delta PB:** +{:.2} MB\n", suite.soak_test.delta_mb, suite.soak_test.delta_private_mb));
+    md.push_str(&format!("- **Độ trễ SQLite Store (WAL mode):** Ghi = {:.2} ms | Đọc = {:.2} ms\n", suite.soak_test.sqlite_write_latency_ms, suite.soak_test.sqlite_read_latency_ms));
     md.push_str(&format!("- **Phát hiện rò rỉ bộ nhớ (Memory Leak):** {}\n\n", if suite.soak_test.memory_leak_detected { "CÓ (THẤT BẠI)" } else { "**KHÔNG (ĐẠT)**" }));
 
-    md.push_str("| Thời gian (s) | Working Set (MB) | Tổng Sự kiện Đã Xử lý |\n");
-    md.push_str("| :---: | :---: | :---: |\n");
+    md.push_str("| Thời gian (s) | Working Set (MB) | Private Bytes (MB) | Tổng Sự kiện Đã Xử lý |\n");
+    md.push_str("| :---: | :---: | :---: | :---: |\n");
     for s in &suite.soak_test.samples {
-        md.push_str(&format!("| {:.1} | {:.2} | {} |\n", s.elapsed_seconds, s.working_set_mb, format_num(s.total_events_processed)));
+        md.push_str(&format!("| {:.1} | {:.2} | {:.2} | {} |\n", s.elapsed_seconds, s.working_set_mb, s.private_bytes_mb, format_num(s.total_events_processed)));
     }
 
     let md_paths = [

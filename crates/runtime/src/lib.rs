@@ -1,3 +1,5 @@
+pub mod providers;
+
 use atfarm_capture::{decode_and_verify_png, CapturePipeline, CapturedFrame};
 use atfarm_contracts::{
     AppSettings, CharacterSnapshot, DeviceRecord, DeviceStatus, EventEnvelope,
@@ -211,6 +213,21 @@ impl AtfarmRuntimeService {
         correlation_id: &str,
     ) {
         state.seq += 1;
+        let severity = if event_type.contains("error")
+            || event_type.contains("failed")
+            || event_type.contains("rejected")
+        {
+            Some("error".to_string())
+        } else if event_type.contains("blocked") || event_type.contains("warn") {
+            Some("warn".to_string())
+        } else if event_type.contains("ready")
+            || event_type.contains("completed")
+            || event_type.contains("started")
+        {
+            Some("success".to_string())
+        } else {
+            Some("info".to_string())
+        };
         let raw = EventEnvelope {
             schema_version: 1,
             seq: state.seq,
@@ -220,6 +237,7 @@ impl AtfarmRuntimeService {
             run_id,
             timestamp: timestamp.to_string(),
             payload,
+            severity,
         };
         if let Ok(clean) = validate_and_sanitize_event(raw, correlation_id) {
             state.recent_events.push(clean);
@@ -451,7 +469,8 @@ impl AtfarmRuntimeService {
         let updated_dev = guard.devices[dev_idx].clone();
         let _ = self.store.upsert_device(&updated_dev, correlation_id);
 
-        let ttl = guard.settings.gold_ttl_seconds;
+        let gold_ttl = guard.settings.gold_ttl_seconds;
+        let level_ttl = guard.settings.level_ttl_seconds;
         if let Some(snap) = guard.characters.get_mut(device_id) {
             let now_ts = chrono::Utc::now().timestamp();
             expire_character_snapshot_if_needed(
@@ -459,7 +478,8 @@ impl AtfarmRuntimeService {
                 updated_dev.generation,
                 updated_dev.status,
                 now_ts,
-                ttl,
+                gold_ttl,
+                level_ttl,
             );
         }
 
@@ -532,14 +552,16 @@ impl AtfarmRuntimeService {
         let updated_dev = guard.devices[dev_idx].clone();
         let _ = self.store.upsert_device(&updated_dev, correlation_id);
 
-        let ttl = guard.settings.gold_ttl_seconds;
+        let gold_ttl = guard.settings.gold_ttl_seconds;
+        let level_ttl = guard.settings.level_ttl_seconds;
         if let Some(snap) = guard.characters.get_mut(device_id) {
             expire_character_snapshot_if_needed(
                 snap,
                 updated_dev.generation,
                 DeviceStatus::Offline,
                 chrono::Utc::now().timestamp(),
-                ttl,
+                gold_ttl,
+                level_ttl,
             );
         }
 
@@ -1412,7 +1434,8 @@ impl AtfarmRuntimeService {
     pub fn runtime_snapshot(&self) -> RuntimeSnapshot {
         let mut guard = self.inner.lock().unwrap();
         let now_ts = chrono::Utc::now().timestamp();
-        let ttl = guard.settings.gold_ttl_seconds;
+        let gold_ttl = guard.settings.gold_ttl_seconds;
+        let level_ttl = guard.settings.level_ttl_seconds;
 
         let dev_clone = guard.devices.clone();
         for dev in &dev_clone {
@@ -1422,13 +1445,14 @@ impl AtfarmRuntimeService {
                     dev.generation,
                     dev.status,
                     now_ts,
-                    ttl,
+                    gold_ttl,
+                    level_ttl,
                 );
             }
         }
 
         let gold_aggregate =
-            aggregate_online_gold(&guard.devices, &guard.characters, now_ts, ttl);
+            aggregate_online_gold(&guard.devices, &guard.characters, now_ts, gold_ttl);
 
         let focused = guard
             .focused_device_id

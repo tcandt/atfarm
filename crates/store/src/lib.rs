@@ -803,6 +803,7 @@ impl SqliteStore {
                     started_at: row.get(9)?,
                     ended_at: row.get(10)?,
                     error_code: row.get(11)?,
+                    is_mock: false,
                 })
             })
             .map_err(|e| {
@@ -1330,6 +1331,7 @@ mod tests {
                 error_code: None,
                 started_at: "2026-11-26T08:05:00Z".to_string(),
                 ended_at: None,
+                is_mock: false,
             };
             store.save_run(&run, "corr-1").unwrap();
         }
@@ -1412,6 +1414,7 @@ mod tests {
             error_code: None,
             started_at: "2026-11-26T08:00:00Z".to_string(),
             ended_at: None,
+            is_mock: false,
         };
         store.save_run(&run, "corr-1").unwrap();
 
@@ -1433,6 +1436,7 @@ mod tests {
             run_id: Some("run-1".to_string()),
             timestamp: "2026-11-26T08:00:01Z".to_string(),
             payload: serde_json::json!({"sequence": 1}),
+            severity: None,
         };
 
         let dup1 = store.commit_checkpoint_with_event(&cp, &ev, "corr-1").unwrap();

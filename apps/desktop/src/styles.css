@@ -499,3 +499,60 @@ body,
 .atf-badge-danger {
   color: var(--atf-danger);
 }
+
+/* Slim 6px Scrollbar (Compact V5) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--atf-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--atf-text-muted);
+}
+
+/* Activity Log Severity Classes */
+.atf-log-item {
+  display: flex;
+  gap: 4px;
+  align-items: baseline;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.atf-log-info {
+  color: var(--atf-text);
+}
+.atf-log-warn {
+  color: var(--atf-warn);
+}
+.atf-log-error {
+  color: var(--atf-danger);
+  font-weight: 600;
+}
+.atf-log-success {
+  color: var(--atf-online);
+}
+
+/* Drag Handle and Task Reordering */
+.atf-drag-handle {
+  cursor: grab;
+  user-select: none;
+  font-size: 13px;
+  color: var(--atf-text-muted);
+  padding: 0 4px;
+}
+.atf-drag-handle:active {
+  cursor: grabbing;
+}
+.atf-row-dragging {
+  opacity: 0.45;
+  background: var(--atf-row-focus);
+}
+.atf-row-drag-over {
+  border-top: 2px solid var(--atf-primary) !important;
+}

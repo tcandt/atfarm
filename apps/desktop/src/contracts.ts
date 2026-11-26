@@ -71,8 +71,15 @@ export interface CharacterSnapshot {
   gold: Observation<string>;
   hp: Observation<number>;
   maxHp?: number;
+  mp?: Observation<number>;
+  maxMp?: number;
   exp: Observation<string>;
   name: Observation<string>;
+  silver?: Observation<string>;
+  map?: Observation<string>;
+  currentQuest?: Observation<string>;
+  questProgress?: Observation<string>;
+  inventorySummary?: Observation<string>;
   currencyKind?: string;
   characterKey?: string;
   sessionGeneration: number;
@@ -152,6 +159,7 @@ export interface TaskRun {
   errorCode?: string;
   startedAt?: string;
   endedAt?: string;
+  isMock?: boolean;
 }
 
 export interface EventEnvelope {
@@ -163,6 +171,7 @@ export interface EventEnvelope {
   runId?: string;
   timestamp: string;
   payload: unknown;
+  severity?: "info" | "warn" | "error" | "success";
 }
 
 export interface UtilitySettings {
@@ -177,7 +186,7 @@ export interface UtilitySettings {
 }
 
 export interface AppSettings {
-  theme: "light" | "dark";
+  theme: "light" | "dark" | "system";
   splitterHeightDip: number;
   logHeightDip?: number;
   windowWidthDip: number;
@@ -185,6 +194,7 @@ export interface AppSettings {
   windowX?: number;
   windowY?: number;
   goldTtlSeconds: number;
+  levelTtlSeconds: number;
   retentionFailureImageDays: number;
   retentionLogDays: number;
   storageQuotaMb: number;
@@ -446,8 +456,14 @@ export function createInitialRuntimeSnapshot(): RuntimeSnapshot {
       level: { value: null, quality: "unknown", source: "screen", observedAt: now, reason: "Chưa đọc màn hình", evidenceIds: [] },
       gold: { value: null, quality: "unknown", source: "screen", observedAt: now, reason: "Chưa đọc số vàng", evidenceIds: [] },
       hp: { value: null, quality: "unknown", source: "screen", observedAt: now, reason: "Chưa đọc HP", evidenceIds: [] },
+      mp: { value: null, quality: "unknown", source: "screen", observedAt: now, reason: "Chưa đọc MP", evidenceIds: [] },
       exp: { value: null, quality: "unknown", source: "screen", observedAt: now, reason: "Chưa đọc EXP", evidenceIds: [] },
       name: { value: null, quality: "unknown", source: "screen", observedAt: now, reason: "Chưa đọc tên nhân vật", evidenceIds: [] },
+      silver: { value: null, quality: "unknown", source: "screen", observedAt: now, reason: "Chưa đọc ngân phiếu", evidenceIds: [] },
+      map: { value: null, quality: "unknown", source: "screen", observedAt: now, reason: "Chưa đọc bản đồ", evidenceIds: [] },
+      currentQuest: { value: null, quality: "unknown", source: "screen", observedAt: now, reason: "Chưa đọc nhiệm vụ", evidenceIds: [] },
+      questProgress: { value: null, quality: "unknown", source: "screen", observedAt: now, reason: "Chưa đọc tiến độ nhiệm vụ", evidenceIds: [] },
+      inventorySummary: { value: null, quality: "unknown", source: "screen", observedAt: now, reason: "Chưa kiểm kê túi đồ", evidenceIds: [] },
       sessionGeneration: 0,
     },
   };
@@ -477,6 +493,7 @@ export function createInitialRuntimeSnapshot(): RuntimeSnapshot {
       windowWidthDip: 660,
       windowHeightDip: 720,
       goldTtlSeconds: 30,
+      levelTtlSeconds: 60,
       retentionFailureImageDays: 7,
       retentionLogDays: 30,
       storageQuotaMb: 500,

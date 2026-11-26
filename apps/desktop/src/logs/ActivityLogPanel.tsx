@@ -98,8 +98,25 @@ export const ActivityLogPanel: React.FC<ActivityLogPanelProps> = ({
                 ? payloadObj.message
                 : JSON.stringify(payloadObj);
 
+            const sev =
+              ev.severity ||
+              (ev.type.includes("error") ||
+              ev.type.includes("failed") ||
+              ev.type.includes("rejected")
+                ? "error"
+                : ev.type.includes("blocked") || ev.type.includes("warn")
+                ? "warn"
+                : ev.type.includes("ready") ||
+                  ev.type.includes("completed") ||
+                  ev.type.includes("started")
+                ? "success"
+                : "info");
+
             return (
-              <div key={`${ev.seq}-${ev.correlationId}`}>
+              <div
+                key={`${ev.seq}-${ev.correlationId}`}
+                className={`atf-log-item atf-log-${sev}`}
+              >
                 <span style={{ color: "var(--atf-text-muted)" }}>
                   [{timePart} #{ev.seq}]
                 </span>{" "}

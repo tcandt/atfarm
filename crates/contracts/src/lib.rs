@@ -5,6 +5,8 @@ pub const APPROVED_MVP_ENDPOINT: &str = "192.168.1.168:5555";
 pub const APPROVED_GAME_PACKAGE: &str = "com.blackhole.jx2mobile";
 pub const APPROVED_GAME_VERSION: &str = "1.0.32";
 pub const DEFAULT_GOLD_TTL_SECONDS: u64 = 30;
+pub const DEFAULT_LEVEL_TTL_SECONDS: u64 = 60;
+pub const TELEMETRY_UNAVAILABLE: &str = "TELEMETRY_UNAVAILABLE";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -189,8 +191,15 @@ pub struct CharacterSnapshot {
     pub gold: Observation<String>,
     pub hp: Observation<u32>,
     pub max_hp: Option<u32>,
+    pub mp: Option<Observation<u32>>,
+    pub max_mp: Option<u32>,
     pub exp: Observation<String>,
     pub name: Observation<String>,
+    pub silver: Option<Observation<String>>,
+    pub map: Option<Observation<String>>,
+    pub current_quest: Option<Observation<String>>,
+    pub quest_progress: Option<Observation<String>>,
+    pub inventory_summary: Option<Observation<String>>,
     pub currency_kind: Option<String>,
     pub character_key: Option<String>,
     pub session_generation: u64,
@@ -203,8 +212,15 @@ impl CharacterSnapshot {
             gold: Observation::unknown("Chưa quan sát số vàng hợp lệ", timestamp),
             hp: Observation::unknown("Chưa quan sát HP", timestamp),
             max_hp: None,
+            mp: Some(Observation::unknown("Chưa quan sát MP", timestamp)),
+            max_mp: None,
             exp: Observation::unknown("Chưa quan sát EXP", timestamp),
             name: Observation::unknown("Chưa quan sát tên nhân vật", timestamp),
+            silver: Some(Observation::unknown("Chưa quan sát ngân phiếu", timestamp)),
+            map: Some(Observation::unknown("Chưa quan sát bản đồ", timestamp)),
+            current_quest: Some(Observation::unknown("Chưa quan sát nhiệm vụ hiện tại", timestamp)),
+            quest_progress: Some(Observation::unknown("Chưa quan sát tiến độ nhiệm vụ", timestamp)),
+            inventory_summary: Some(Observation::unknown("Chưa kiểm kê túi đồ", timestamp)),
             currency_kind: None,
             character_key: None,
             session_generation: generation,
@@ -339,6 +355,8 @@ pub struct TaskRun {
     pub error_code: Option<String>,
     pub started_at: String,
     pub ended_at: Option<String>,
+    #[serde(default)]
+    pub is_mock: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -364,6 +382,8 @@ pub struct EventEnvelope {
     pub run_id: Option<String>,
     pub timestamp: String,
     pub payload: serde_json::Value,
+    #[serde(default)]
+    pub severity: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, thiserror::Error)]
@@ -468,6 +488,10 @@ fn default_log_height_dip() -> u32 {
     88
 }
 
+fn default_level_ttl_seconds() -> u64 {
+    DEFAULT_LEVEL_TTL_SECONDS
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AppSettings {
@@ -480,6 +504,8 @@ pub struct AppSettings {
     pub window_x: Option<i32>,
     pub window_y: Option<i32>,
     pub gold_ttl_seconds: u64,
+    #[serde(default = "default_level_ttl_seconds")]
+    pub level_ttl_seconds: u64,
     pub retention_failure_image_days: u32,
     pub retention_log_days: u32,
     pub storage_quota_mb: u64,
@@ -497,6 +523,7 @@ impl Default for AppSettings {
             window_x: None,
             window_y: None,
             gold_ttl_seconds: DEFAULT_GOLD_TTL_SECONDS,
+            level_ttl_seconds: DEFAULT_LEVEL_TTL_SECONDS,
             retention_failure_image_days: 7,
             retention_log_days: 30,
             storage_quota_mb: 500,

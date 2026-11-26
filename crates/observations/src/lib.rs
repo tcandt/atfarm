@@ -486,39 +486,89 @@ pub fn resolve_unique_selector(
     Ok(qualified[0].clone())
 }
 
-/// Marks a CharacterSnapshot stale if session generation changed or observation age > max_age_sec (ATF-12-05, ATF-13-04, ATF-V5-06).
+/// Marks a CharacterSnapshot stale if session generation changed or observation age > respective TTL seconds (ATF-12-05, ATF-13-04, ATF-V5-06).
 pub fn expire_character_snapshot_if_needed(
     snap: &mut CharacterSnapshot,
     active_generation: u64,
     device_status: DeviceStatus,
     now_epoch_sec: i64,
-    ttl_seconds: u64,
+    gold_ttl_seconds: u64,
+    level_ttl_seconds: u64,
 ) {
     let is_offline_or_old_gen =
         device_status != DeviceStatus::Online || snap.session_generation != active_generation;
 
-    let check_expired = |observed_at: &str| -> bool {
+    let check_expired = |observed_at: &str, ttl: u64| -> bool {
         if is_offline_or_old_gen {
             return true;
         }
         if let Ok(dt) = chrono::DateTime::parse_from_rfc3339(observed_at) {
-            return now_epoch_sec.saturating_sub(dt.timestamp()) > ttl_seconds as i64;
+            return now_epoch_sec.saturating_sub(dt.timestamp()) > ttl as i64;
         }
         false
     };
 
-    if snap.level.quality == ObservationQuality::Verified && check_expired(&snap.level.observed_at)
+    if snap.level.quality == ObservationQuality::Verified
+        && check_expired(&snap.level.observed_at, level_ttl_seconds)
     {
         snap.level.quality = ObservationQuality::Stale;
     }
-    if snap.gold.quality == ObservationQuality::Verified && check_expired(&snap.gold.observed_at) {
+    if snap.gold.quality == ObservationQuality::Verified
+        && check_expired(&snap.gold.observed_at, gold_ttl_seconds)
+    {
         snap.gold.quality = ObservationQuality::Stale;
     }
-    if snap.hp.quality == ObservationQuality::Verified && check_expired(&snap.hp.observed_at) {
+    if snap.hp.quality == ObservationQuality::Verified
+        && check_expired(&snap.hp.observed_at, level_ttl_seconds)
+    {
         snap.hp.quality = ObservationQuality::Stale;
     }
-    if snap.exp.quality == ObservationQuality::Verified && check_expired(&snap.exp.observed_at) {
+    if let Some(ref mut mp) = snap.mp {
+        if mp.quality == ObservationQuality::Verified
+            && check_expired(&mp.observed_at, level_ttl_seconds)
+        {
+            mp.quality = ObservationQuality::Stale;
+        }
+    }
+    if snap.exp.quality == ObservationQuality::Verified
+        && check_expired(&snap.exp.observed_at, level_ttl_seconds)
+    {
         snap.exp.quality = ObservationQuality::Stale;
+    }
+    if let Some(ref mut silver) = snap.silver {
+        if silver.quality == ObservationQuality::Verified
+            && check_expired(&silver.observed_at, gold_ttl_seconds)
+        {
+            silver.quality = ObservationQuality::Stale;
+        }
+    }
+    if let Some(ref mut map) = snap.map {
+        if map.quality == ObservationQuality::Verified
+            && check_expired(&map.observed_at, level_ttl_seconds)
+        {
+            map.quality = ObservationQuality::Stale;
+        }
+    }
+    if let Some(ref mut cq) = snap.current_quest {
+        if cq.quality == ObservationQuality::Verified
+            && check_expired(&cq.observed_at, level_ttl_seconds)
+        {
+            cq.quality = ObservationQuality::Stale;
+        }
+    }
+    if let Some(ref mut qp) = snap.quest_progress {
+        if qp.quality == ObservationQuality::Verified
+            && check_expired(&qp.observed_at, level_ttl_seconds)
+        {
+            qp.quality = ObservationQuality::Stale;
+        }
+    }
+    if let Some(ref mut inv) = snap.inventory_summary {
+        if inv.quality == ObservationQuality::Verified
+            && check_expired(&inv.observed_at, level_ttl_seconds)
+        {
+            inv.quality = ObservationQuality::Stale;
+        }
     }
 }
 

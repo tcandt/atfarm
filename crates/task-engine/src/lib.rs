@@ -1,16 +1,29 @@
-use atfarm_contracts::{
-    CharacterSnapshot, DeviceRecord, DeviceStatus, ObservationQuality, RunStatus, ServiceError,
-    TaskManifest, TaskRun, TutorialTaskConfig, APPROVED_GAME_PACKAGE, APPROVED_GAME_VERSION,
-    APPROVED_MVP_ENDPOINT,
-};
-use serde::{Deserialize, Serialize};
-use std::sync::{Arc, Mutex};
+pub mod checkpoint;
+pub mod completion_verification;
+pub mod da_tau;
+pub mod observation;
+pub mod quest_state;
+pub mod tutorial;
 
-pub const TUTORIAL_BRANCH_PREFLIGHT: &str = "tutorial.preflight";
-pub const TUTORIAL_BRANCH_OBSERVE: &str = "tutorial.observe";
-pub const TUTORIAL_BRANCH_DA_TAU: &str = "tutorial.da_tau";
-pub const TUTORIAL_BRANCH_VERIFY_LEVEL: &str = "tutorial.verify_level";
-pub const TUTORIAL_BRANCH_FINISH: &str = "tutorial.finish";
+pub use checkpoint::CheckpointManager;
+pub use completion_verification::{evaluate_tutorial_goal_predicate, TutorialGoalProofInput};
+pub use da_tau::DaTauQuestOutcome;
+pub use observation::TaskObservationContext;
+pub use quest_state::QuestStateTracker;
+pub use tutorial::{
+    evaluate_preflight_eligibility, TUTORIAL_BRANCH_DA_TAU, TUTORIAL_BRANCH_FINISH,
+    TUTORIAL_BRANCH_OBSERVE, TUTORIAL_BRANCH_PREFLIGHT, TUTORIAL_BRANCH_VERIFY_LEVEL,
+};
+
+#[cfg(test)]
+use atfarm_contracts::{
+    APPROVED_GAME_PACKAGE, APPROVED_GAME_VERSION, APPROVED_MVP_ENDPOINT, DeviceStatus,
+};
+use atfarm_contracts::{
+    CharacterSnapshot, DeviceRecord, ObservationQuality, RunStatus, ServiceError, TaskManifest,
+    TaskRun, TutorialTaskConfig,
+};
+use std::sync::{Arc, Mutex};
 
 /// Deterministic Clock trait for timeout/deadline testing without wall-clock flakiness (ATF-18-04, ATF-23-03).
 pub trait MonotonicClock: Send + Sync {
@@ -68,163 +81,6 @@ impl MonotonicClock for FakeClock {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct TutorialGoalProofInput {
-    pub observed_level: Option<u32>,
-    pub level_quality: ObservationQuality,
-    pub da_tau_completed_verified: bool,
-    pub started_at_goal_level_without_quest_proof: bool,
-    pub evidence_integrity_verified: bool,
-    pub goal_level: u32,
-}
-
-/// Evaluates the dual completion predicate for Tân thủ / Dã Tẩu (Section 08, ATF-17-05, E2E-008, E2E-009, E2E-025).
-/// Requires BOTH verified `level >= goal_level (10)` AND verified Dã Tẩu completion AND valid evidence digest.
-pub fn evaluate_tutorial_goal_predicate(
-    input: &TutorialGoalProofInput,
-    correlation_id: &str,
-) -> Result<bool, ServiceError> {
-    if !input.evidence_integrity_verified {
-        return Err(ServiceError::new(
-            "EVIDENCE_INTEGRITY_INVALID",
-            "Bằng chứng ảnh chụp bị thiếu hoặc sai mã băm SHA-256, chặn hoàn tất nhiệm vụ",
-            false,
-            correlation_id,
-        ));
-    }
-
-    if input.started_at_goal_level_without_quest_proof && !input.da_tau_completed_verified {
-        return Err(ServiceError::new(
-            "QUEST_STATE_UNVERIFIED_AT_GOAL_LEVEL",
-            "Nhân vật đã ở cấp 10 nhưng chưa xác minh được trạng thái hoàn thành Dã Tẩu",
-            false,
-            correlation_id,
-        ));
-    }
-
-    if input.level_quality != ObservationQuality::Verified {
-        return Ok(false);
-    }
-
-    let Some(lv) = input.observed_level else {
-        return Ok(false);
-    };
-
-    if lv >= input.goal_level && !input.da_tau_completed_verified {
-        return Err(ServiceError::new(
-            "DA_TAU_INCOMPLETE_AT_GOAL_LEVEL",
-            format!("Đã đạt cấp {lv} nhưng nhiệm vụ Dã Tẩu chưa hoàn thành hoặc chưa có bằng chứng"),
-            false,
-            correlation_id,
-        ));
-    }
-
-    if input.da_tau_completed_verified && lv < input.goal_level {
-        // E2E-009: Dã Tẩu complete below Lv10 -> not yet complete, no false success claim
-        return Ok(false);
-    }
-
-    Ok(lv >= input.goal_level && input.da_tau_completed_verified)
-}
-
-/// Validates all preflight gates before transitioning a run from `Preflight` to `Running`
-/// (Section 08.2.1, ATF-05-01, ATF-18-01, E2E-002, E2E-004, E2E-005).
-pub fn evaluate_preflight_eligibility(
-    device: &DeviceRecord,
-    task: &TaskManifest,
-    _config: &TutorialTaskConfig,
-    correlation_id: &str,
-) -> Result<(), ServiceError> {
-    if !device.armed {
-        return Err(ServiceError::new(
-            "DEVICE_NOT_ARMED",
-            "Thiết bị chưa được tích chọn (unarmed)",
-            false,
-            correlation_id,
-        ));
-    }
-    if !device.approved || device.endpoint != APPROVED_MVP_ENDPOINT {
-        return Err(ServiceError::new(
-            "DEVICE_NOT_APPROVED",
-            format!("Thiết bị '{}' không nằm trong allowlist MVP", device.endpoint),
-            false,
-            correlation_id,
-        ));
-    }
-    match device.status {
-        DeviceStatus::Online => {}
-        DeviceStatus::Unauthorized => {
-            return Err(ServiceError::new(
-                "DEVICE_UNAUTHORIZED",
-                "Thiết bị chưa chấp nhận ủy quyền RSA ADB trên màn hình điện thoại",
-                true,
-                correlation_id,
-            ));
-        }
-        other => {
-            return Err(ServiceError::new(
-                "DEVICE_NOT_ONLINE",
-                format!("Thiết bị đang ở trạng thái '{}', không thể chạy", other.label_vi()),
-                true,
-                correlation_id,
-            ));
-        }
-    }
-    if device.generation == 0 {
-        return Err(ServiceError::new(
-            "DEVICE_GENERATION_UNVERIFIED",
-            "Chưa xác minh phiên kết nối (generation = 0)",
-            true,
-            correlation_id,
-        ));
-    }
-
-    let Some(ref caps) = device.capabilities else {
-        return Err(ServiceError::new(
-            "DEVICE_CAPABILITIES_MISSING",
-            "Chưa khảo sát thông số thiết bị và foreground app",
-            true,
-            correlation_id,
-        ));
-    };
-
-    if caps.foreground_package.as_deref() != Some(APPROVED_GAME_PACKAGE) {
-        return Err(ServiceError::new(
-            "WRONG_FOREGROUND_APP",
-            format!(
-                "Game Võ Hiệp Truyền Kỳ II ({APPROVED_GAME_PACKAGE}) không ở foreground (hiện tại: {:?})",
-                caps.foreground_package
-            ),
-            true,
-            correlation_id,
-        ));
-    }
-
-    if caps.game_version.as_deref() != Some(APPROVED_GAME_VERSION) {
-        return Err(ServiceError::new(
-            "GAME_VERSION_MISMATCH",
-            format!(
-                "Phiên bản game ({:?}) không khớp bản đã review ({APPROVED_GAME_VERSION})",
-                caps.game_version
-            ),
-            false,
-            correlation_id,
-        ));
-    }
-
-    if task.availability != atfarm_contracts::TaskAvailability::Released {
-        return Err(ServiceError::new(
-            "TASK_NOT_RELEASED",
-            format!("Nhiệm vụ '{}' chưa được phát hành", task.title),
-            false,
-            correlation_id,
-        ));
-    }
-
-    Ok(())
-}
-
 /// Manages a single TaskRun's state machine transitions, bounded retries, and branch deadlines (ATF-18-01..18-05, ATF-19-01..19-05).
 #[derive(Debug, Clone)]
 pub struct TaskEngineRunner {
@@ -262,6 +118,7 @@ impl TaskEngineRunner {
                 error_code: None,
                 started_at: now_rfc3339.into(),
                 ended_at: None,
+                is_mock: false,
             },
             max_retries: 3,
             retry_count: 0,

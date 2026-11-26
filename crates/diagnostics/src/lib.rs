@@ -283,6 +283,7 @@ mod tests {
                 "authToken": "Bearer secret_abc",
                 "nestedUnknown": { "private": "12345" }
             }),
+            severity: None,
         };
 
         let clean = validate_and_sanitize_event(ev, "c1").unwrap();
