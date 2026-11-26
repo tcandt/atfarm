@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "description": "Deterministic device fixtures for offline UI and scale tests (ATF-V5-02, ATF-V5-07, ATF-V5-22)",
+  "devices": [
+    {
+      "id": "dev-s7",
+      "endpoint": "192.168.1.168:5555",
+      "label": "Galaxy S7",
+      "status": "online",
+      "approved": true,
+      "armed": false,
+      "intentRevision": 1,
+      "generation": 1,
+      "level": 1,
+      "goldDecimal": null,
+      "goldQuality": "unknown"
+    },
+    {
+      "id": "dev-mock-2",
+      "endpoint": "192.168.1.169:5555",
+      "label": "Mock S7 #2 (Fixture)",
+      "status": "online",
+      "approved": false,
+      "armed": false,
+      "intentRevision": 1,
+      "generation": 1,
+      "level": 9,
+      "goldDecimal": "12580",
+      "goldQuality": "verified"
+    },
+    {
+      "id": "dev-mock-3",
+      "endpoint": "192.168.1.170:5555",
+      "label": "Mock S7 #3 (Fixture)",
+      "status": "online",
+      "approved": false,
+      "armed": false,
+      "intentRevision": 1,
+      "generation": 1,
+      "level": 100,
+      "goldDecimal": "45320",
+      "goldQuality": "verified"
+    },
+    {
+      "id": "dev-mock-4",
+      "endpoint": "192.168.1.171:5555",
+      "label": "Mock S7 #4 Offline Stale Gold (Fixture)",
+      "status": "offline",
+      "approved": false,
+      "armed": false,
+      "intentRevision": 1,
+      "generation": 1,
+      "level": 1000,
+      "goldDecimal": "128650",
+      "goldQuality": "stale"
+    }
+  ]
+}

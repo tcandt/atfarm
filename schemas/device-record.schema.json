@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DeviceRecord",
+  "type": "object",
+  "required": [
+    "enabledPreference",
+    "armed",
+    "intentRevision",
+    "id",
+    "endpoint",
+    "label",
+    "status",
+    "generation",
+    "firstSeenAt",
+    "approved"
+  ],
+  "properties": {
+    "enabledPreference": { "type": "boolean" },
+    "armed": { "type": "boolean" },
+    "intentRevision": { "type": "integer", "minimum": 1 },
+    "id": { "type": "string" },
+    "endpoint": { "type": "string" },
+    "label": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["unknown", "connecting", "online", "offline", "unauthorized", "error"]
+    },
+    "generation": { "type": "integer", "minimum": 0 },
+    "firstSeenAt": { "type": "string" },
+    "lastSeenAt": { "type": ["string", "null"] },
+    "identityFingerprint": { "type": ["string", "null"] },
+    "approved": { "type": "boolean" }
+  }
+}

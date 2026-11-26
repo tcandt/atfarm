@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "samples": [
+    {
+      "sampleId": "hud-lv1-baseline",
+      "field": "level",
+      "rawOcr": "1",
+      "fromBadgeCrop": true,
+      "confidence": 0.99,
+      "expectedValue": 1,
+      "expectedQuality": "verified"
+    },
+    {
+      "sampleId": "hud-lv10-goal",
+      "field": "level",
+      "rawOcr": "Lv.10",
+      "fromBadgeCrop": false,
+      "confidence": 0.97,
+      "expectedValue": 10,
+      "expectedQuality": "verified"
+    },
+    {
+      "sampleId": "hud-lv-ambiguous-glyph",
+      "field": "level",
+      "rawOcr": "Lv.1O",
+      "fromBadgeCrop": false,
+      "confidence": 0.95,
+      "expectedValue": null,
+      "expectedQuality": "unknown"
+    },
+    {
+      "sampleId": "gold-verified-128650",
+      "field": "gold",
+      "rawOcr": "Vàng: 128.650",
+      "confidence": 0.98,
+      "expectedDecimal": "128650",
+      "expectedFormattedViVn": "128.650",
+      "expectedQuality": "verified"
+    },
+    {
+      "sampleId": "gold-large-precision-9007199254740993",
+      "field": "gold",
+      "rawOcr": "Vàng: 9.007.199.254.740.993",
+      "confidence": 0.99,
+      "expectedDecimal": "9007199254740993",
+      "expectedFormattedViVn": "9.007.199.254.740.993",
+      "expectedQuality": "verified"
+    }
+  ]
+}

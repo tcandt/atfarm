@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "sequences": [
+    { "seq": 1, "type": "system.ready", "deviceId": null, "status": "idle" },
+    { "seq": 2, "type": "device.status_changed", "deviceId": "dev-s7", "status": "online", "generation": 1 },
+    { "seq": 3, "type": "run.started", "deviceId": "dev-s7", "runId": "run-1", "status": "running" },
+    { "seq": 4, "type": "run.cancelled_by_device_uncheck", "deviceId": "dev-s7", "runId": "run-1", "status": "cancelled" }
+  ]
+}
