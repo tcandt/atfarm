@@ -416,7 +416,7 @@ impl AdbTransport for RealAdbTransport {
         let dumpsys_act = self
             .run_scoped_shell(
                 &canonical,
-                "dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity'",
+                "dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'; dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity'",
                 correlation_id,
             )
             .unwrap_or_default();
@@ -428,7 +428,24 @@ impl AdbTransport for RealAdbTransport {
             )
             .unwrap_or_default();
 
-        let (width, height) = parse_wm_size(&wm_size);
+        let wm_details = parse_wm_size_details(&wm_size);
+        // Effective dimensions in landscape game orientation (e.g. 960x540 on S7)
+        let (eff_w, eff_h) = if let (Some(ow), Some(oh)) = (wm_details.override_w, wm_details.override_h) {
+            if ow < oh {
+                (Some(oh), Some(ow))
+            } else {
+                (Some(ow), Some(oh))
+            }
+        } else if let (Some(pw), Some(ph)) = (wm_details.physical_w, wm_details.physical_h) {
+            if pw < ph {
+                (Some(ph), Some(pw))
+            } else {
+                (Some(pw), Some(ph))
+            }
+        } else {
+            (None, None)
+        };
+
         let foreground_package = if dumpsys_act.contains("com.blackhole.jx2mobile") {
             Some("com.blackhole.jx2mobile".to_string())
         } else {
@@ -446,8 +463,12 @@ impl AdbTransport for RealAdbTransport {
             identity_fingerprint: format!("{model}:{device_code}"),
             capabilities: DeviceCapabilities {
                 api_level: sdk_str.parse().ok(),
-                width,
-                height,
+                width: eff_w,
+                height: eff_h,
+                physical_width: wm_details.physical_w,
+                physical_height: wm_details.physical_h,
+                override_width: wm_details.override_w,
+                override_height: wm_details.override_h,
                 rotation: Some(1),
                 model: Some(model),
                 abi,
@@ -486,24 +507,40 @@ impl AdbTransport for RealAdbTransport {
     }
 }
 
-fn parse_wm_size(wm_size: &str) -> (Option<u32>, Option<u32>) {
-    // Prefer Override size if present (e.g. Override size: 540x960 on S7)
-    let mut chosen = None;
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct ParsedWmSize {
+    pub physical_w: Option<u32>,
+    pub physical_h: Option<u32>,
+    pub override_w: Option<u32>,
+    pub override_h: Option<u32>,
+}
+
+pub fn parse_wm_size_details(wm_size: &str) -> ParsedWmSize {
+    let mut res = ParsedWmSize::default();
     for line in wm_size.lines() {
-        if let Some(rest) = line.trim().strip_prefix("Override size:") {
-            chosen = Some(rest.trim());
-        } else if chosen.is_none() {
-            if let Some(rest) = line.trim().strip_prefix("Physical size:") {
-                chosen = Some(rest.trim());
+        let trimmed = line.trim();
+        if let Some(rest) = trimmed.strip_prefix("Physical size:") {
+            if let Some((w, h)) = rest.trim().split_once('x') {
+                res.physical_w = w.parse().ok();
+                res.physical_h = h.parse().ok();
+            }
+        } else if let Some(rest) = trimmed.strip_prefix("Override size:") {
+            if let Some((w, h)) = rest.trim().split_once('x') {
+                res.override_w = w.parse().ok();
+                res.override_h = h.parse().ok();
             }
         }
     }
-    if let Some(dim) = chosen {
-        if let Some((w, h)) = dim.split_once('x') {
-            return (w.parse().ok(), h.parse().ok());
-        }
+    res
+}
+
+pub fn parse_wm_size(wm_size: &str) -> (Option<u32>, Option<u32>) {
+    let details = parse_wm_size_details(wm_size);
+    if let (Some(w), Some(h)) = (details.override_w, details.override_h) {
+        (Some(w), Some(h))
+    } else {
+        (details.physical_w, details.physical_h)
     }
-    (None, None)
 }
 
 fn extract_package_from_resumed(line: &str) -> Option<String> {
@@ -547,6 +584,10 @@ impl FakeAdbTransport {
                     api_level: Some(29),
                     width: Some(960),
                     height: Some(540),
+                    physical_width: Some(1440),
+                    physical_height: Some(2560),
+                    override_width: Some(540),
+                    override_height: Some(960),
                     rotation: Some(1),
                     model: Some("SM-G930F".to_string()),
                     abi: Some("arm64-v8a,armeabi-v7a,armeabi".to_string()),

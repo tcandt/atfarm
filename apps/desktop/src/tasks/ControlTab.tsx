@@ -41,6 +41,30 @@ export const ControlTab: React.FC<ControlTabProps> = ({
   const [showUnsavedPrompt, setShowUnsavedPrompt] = useState(false);
   const [configNotice, setConfigNotice] = useState<string | null>(null);
 
+  React.useEffect(() => {
+    const applyAction = (type: string) => {
+      if (type === "tutorial-settings") {
+        setEditingTaskId("tutorial");
+      } else if (type === "control-light" || type === "control-dark") {
+        setEditingTaskId(null);
+      }
+    };
+    const onCustom = (e: any) => {
+      if (e.detail?.type) applyAction(e.detail.type);
+    };
+    const onHash = () => {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (hash) applyAction(hash);
+    };
+    window.addEventListener("atfarm-test-action", onCustom);
+    window.addEventListener("hashchange", onHash);
+    onHash();
+    return () => {
+      window.removeEventListener("atfarm-test-action", onCustom);
+      window.removeEventListener("hashchange", onHash);
+    };
+  }, []);
+
   const orderedRows = useMemo(() => {
     const prefMap = new Map(preferences.map((p) => [p.taskId, p]));
     const combined = tasks.map((manifest, idx) => {

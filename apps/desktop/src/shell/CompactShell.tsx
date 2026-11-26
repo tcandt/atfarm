@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   AppSettings,
   GoldHistoryEntry,
@@ -515,6 +515,68 @@ export const CompactShell: React.FC = () => {
       );
     });
   };
+
+  useEffect(() => {
+    const applyAction = (type: string) => {
+      if (type === "control-light") {
+        setActiveTab("control");
+        document.documentElement.setAttribute("data-theme", "light");
+        setSnapshot((prev) => ({
+          ...prev,
+          settings: { ...prev.settings, theme: "light", splitterHeightDip: 220 },
+        }));
+      } else if (type === "control-dark") {
+        setActiveTab("control");
+        document.documentElement.setAttribute("data-theme", "dark");
+        setSnapshot((prev) => ({
+          ...prev,
+          settings: { ...prev.settings, theme: "dark", splitterHeightDip: 220 },
+        }));
+      } else if (type === "utilities") {
+        setActiveTab("utilities");
+      } else if (type === "info") {
+        setActiveTab("info");
+      } else if (type === "tutorial-settings") {
+        setActiveTab("control");
+        setShowSettings(true);
+      } else if (type === "device-offline") {
+        handleDisconnectDevice("dev-s7");
+      } else if (type === "device-reconnect") {
+        handleRefreshProbe("dev-s7");
+      } else if (type === "task-running") {
+        setActiveTab("control");
+        handleToggleDeviceArmed("dev-s7", true);
+        handleToggleTaskEnabled("tutorial", true);
+      } else if (type === "task-cancelled") {
+        setActiveTab("control");
+        handleToggleDeviceArmed("dev-s7", false);
+      } else if (type === "resize-window") {
+        setActiveTab("control");
+        setSnapshot((prev) => ({
+          ...prev,
+          settings: { ...prev.settings, splitterHeightDip: 280 },
+        }));
+      }
+    };
+
+    const onCustomEvent = (e: any) => {
+      if (e.detail?.type) applyAction(e.detail.type);
+    };
+
+    const onHashChange = () => {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (hash) applyAction(hash);
+    };
+
+    window.addEventListener("atfarm-test-action", onCustomEvent);
+    window.addEventListener("hashchange", onHashChange);
+    onHashChange();
+
+    return () => {
+      window.removeEventListener("atfarm-test-action", onCustomEvent);
+      window.removeEventListener("hashchange", onHashChange);
+    };
+  }, []);
 
   const handleSplitterDrag = (e: React.MouseEvent<HTMLDivElement>) => {
     e.preventDefault();

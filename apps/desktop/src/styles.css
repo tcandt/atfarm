@@ -1,6 +1,9 @@
 /* ATFarm Compact V5 — Design Tokens & Exact DIP Layout (Section 03.1 & Section 17) */
 
 :root,
+:root[data-theme="light"],
+html[data-theme="light"],
+body[data-theme="light"],
 [data-theme="light"] {
   --atf-title-bg: #ffffff;
   --atf-canvas-bg: #f7f8fa;
@@ -20,6 +23,9 @@
   --atf-row-focus: #e0e7ff;
 }
 
+:root[data-theme="dark"],
+html[data-theme="dark"],
+body[data-theme="dark"],
 [data-theme="dark"] {
   --atf-title-bg: #202630;
   --atf-canvas-bg: #151a22;

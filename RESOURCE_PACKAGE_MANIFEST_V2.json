@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "manifestVersion": "2.0.0",
+  "reportTitle": "ATFarm Resource Package Manifest V2",
+  "generatedAt": "2026-11-26T11:30:00+07:00",
+  "targetDevice": {
+    "serial": "192.168.1.168:5555",
+    "model": "SM-G930F",
+    "brand": "samsung",
+    "androidVersion": "10",
+    "sdkLevel": 29,
+    "architecture": "arm64-v8a"
+  },
+  "packageMetadata": {
+    "packageName": "com.blackhole.jx2mobile",
+    "versionName": "1.0.32",
+    "versionCode": 67,
+    "targetSdk": 35,
+    "minSdk": 21,
+    "engine": "Cocos2d-x v3.17.2",
+    "gameCodeName": "Jx2Vn",
+    "realVersion": 338,
+    "internalVersion": 1,
+    "gameServerPort": 5622
+  },
+  "verificationStatusSummary": {
+    "baseApk": "APK_EXPORT_COMPLETE",
+    "cdnFullResources": "CDN_RESOURCE_COMPLETE",
+    "onDeviceSandboxData": "RESOURCE_ACCESS_BLOCKED",
+    "deviceFullExportStatus": "INCOMPLETE_DEVICE_SANDBOX_BLOCKED"
+  },
+  "apkArtifact": {
+    "fileName": "base.apk",
+    "sourcePathOnDevice": "/data/app/com.blackhole.jx2mobile-k7BWijxAbp4qM4qbJv-52Q==/base.apk",
+    "localPath": "research/vhtk2/pulled_apk/base.apk",
+    "sizeBytes": 209220485,
+    "sha256": "056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02",
+    "zipEntriesCount": 1913,
+    "zipCrcCheck": "PASS",
+    "signature": {
+      "schemeV1": true,
+      "schemeV2": true,
+      "certificateSha256": "339258df0e9aa706ecf1fcf42eaba184c298259a04f3c43f8d0d4dad1881b3ac"
+    }
+  },
+  "cdnResourcePackages": [
+    {
+      "name": "filelist.ini",
+      "url": "https://dl.3cgame.vn/vhtk2/filelist.ini",
+      "localPath": "research/vhtk2/official_cdn/filelist.ini",
+      "sizeBytes": 183,
+      "sha256": "d84e20db350cfde77f4ca65dd9c73d7c1640631ebbba13f46c64f40fefd54fca",
+      "format": "INI_Text",
+      "entryCount": null,
+      "status": "CONTENT_VERIFIED"
+    },
+    {
+      "name": "data.zip",
+      "url": "https://dl.3cgame.vn/vhtk2/data.zip",
+      "localPath": "research/vhtk2/official_cdn/data.zip",
+      "sizeBytes": 224800,
+      "sha256": "683d571b678d3e2eae4f161f2475da2f8a157203bdbdba7d2362c2b1fa09742a",
+      "format": "Standard_ZIP",
+      "entryCount": 3,
+      "containedFiles": ["package.ini", "config.ini", "bad_phrases.txt"],
+      "status": "CONTENT_VERIFIED"
+    },
+    {
+      "name": "font.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/font.pak",
+      "localPath": "research/vhtk2/official_cdn/font.pak",
+      "sizeBytes": 9835,
+      "sha256": "c88d9ba553dbf87dc079ac96f7b78b1b1b7066818173a6126bcb968d481d9f8d",
+      "format": "Kingsoft_PACK_v3",
+      "entryCount": 3,
+      "status": "CONTENT_VERIFIED"
+    },
+    {
+      "name": "spr.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/spr.pak",
+      "localPath": "research/vhtk2/official_cdn/spr.pak",
+      "sizeBytes": 953763,
+      "sha256": "c661a2b9013d3d4deafcebec84e656137d90333df0e9b57819d9aead90e130da",
+      "format": "Kingsoft_PACK_v3",
+      "entryCount": 211,
+      "status": "CONTENT_VERIFIED"
+    },
+    {
+      "name": "uimage.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/uimage.pak",
+      "localPath": "research/vhtk2/official_cdn/uimage.pak",
+      "sizeBytes": 35962861,
+      "sha256": "6f5f8f41b04ee0e142c6079166f86fa6eeef55e3bf816f8f36f41a64f37af379",
+      "format": "Kingsoft_PACK_v3",
+      "entryCount": 3257,
+      "status": "CONTENT_VERIFIED"
+    },
+    {
+      "name": "maps_c.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/maps_c.pak",
+      "localPath": "research/vhtk2/official_cdn/maps_c.pak",
+      "sizeBytes": 74237302,
+      "sha256": "dceabf2f1728cb59718284a8ea714f6b049e1dd84b2fe8d0b765ab9203f1635c",
+      "format": "Kingsoft_PACK_v3",
+      "entryCount": 60518,
+      "status": "CONTENT_VERIFIED"
+    },
+    {
+      "name": "update_s.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/update_s.pak",
+      "localPath": "research/vhtk2/official_cdn/update_s.pak",
+      "sizeBytes": 77624034,
+      "sha256": "8c2862f933687d8e9869e90de333fb90c4f468f437082fb8e65ba53853c15cc2",
+      "format": "Kingsoft_PACK_v3",
+      "entryCount": 9273,
+      "status": "CONTENT_VERIFIED"
+    },
+    {
+      "name": "update_horse.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/update_horse.pak",
+      "localPath": "research/vhtk2/official_cdn/update_horse.pak",
+      "sizeBytes": 267888260,
+      "sha256": "39bcd3180502bc02a923268e2f311b03d98aa8f67572d05a0ffa6c733e751433",
+      "format": "Kingsoft_PACK_v3",
+      "entryCount": 4828,
+      "status": "CONTENT_VERIFIED"
+    },
+    {
+      "name": "resource.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/resource.pak",
+      "localPath": "research/vhtk2/official_cdn/resource.pak",
+      "sizeBytes": 309810037,
+      "sha256": "96b4fe695401786a5f0723ab2e2ef6dc7b92cd658056b3d73a558225ca30ef05",
+      "format": "Kingsoft_PACK_v3",
+      "entryCount": 2686,
+      "status": "CONTENT_VERIFIED"
+    },
+    {
+      "name": "update_cn.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/update_cn.pak",
+      "localPath": "research/vhtk2/official_cdn/update_cn.pak",
+      "sizeBytes": 459584960,
+      "sha256": "b2445b64847b279276963aba8e35b62e8aef188a97f892d1117d1580e9fbb633",
+      "format": "Kingsoft_PACK_v3",
+      "entryCount": 10736,
+      "status": "CONTENT_VERIFIED"
+    },
+    {
+      "name": "image.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/image.pak",
+      "localPath": "research/vhtk2/official_cdn/image.pak",
+      "sizeBytes": 1048615358,
+      "sha256": "0efe0f6c3d8bd265f16065a6de776667439af7229e92ca96be66d98728dc2fe5",
+      "format": "Kingsoft_PACK_v3",
+      "entryCount": 27245,
+      "status": "CONTENT_VERIFIED"
+    },
+    {
+      "name": "update_c.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/update_c.pak",
+      "localPath": "research/vhtk2/official_cdn/update_c.pak",
+      "sizeBytes": 1236723511,
+      "sha256": "53e364235e3c6303be9b9715753a7e53540a3d7595067b28353e8a10cdc0bc8f",
+      "format": "Kingsoft_PACK_v3",
+      "entryCount": 14072,
+      "status": "CONTENT_VERIFIED"
+    },
+    {
+      "name": "settings.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/settings.pak",
+      "localPath": null,
+      "sizeBytes": 0,
+      "sha256": null,
+      "format": null,
+      "entryCount": 0,
+      "status": "UNKNOWN_HTTP_404"
+    }
+  ],
+  "totals": {
+    "cdnDownloadedPackagesCount": 12,
+    "cdnTotalDownloadedBytes": 3511634904,
+    "cdnTotalEntriesCount": 132832,
+    "deviceLocalDataStatus": "RESOURCE_ACCESS_BLOCKED"
+  }
+}

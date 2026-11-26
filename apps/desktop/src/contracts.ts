@@ -28,6 +28,10 @@ export interface DeviceCapabilities {
   apiLevel?: number;
   width?: number;
   height?: number;
+  physicalWidth?: number;
+  physicalHeight?: number;
+  overrideWidth?: number;
+  overrideHeight?: number;
   rotation?: number;
   model?: string;
   abi?: string;

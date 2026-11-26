@@ -53,6 +53,30 @@ export const DeviceGrid: React.FC<DeviceGridProps> = ({
     right: number;
   } | null>(null);
 
+  useEffect(() => {
+    const applyAction = (type: string) => {
+      if (type === "device-menu") {
+        setOpenMenu({ deviceId: "dev-s7", top: 45, right: 30 });
+      } else {
+        setOpenMenu(null);
+      }
+    };
+    const onCustom = (e: any) => {
+      if (e.detail?.type) applyAction(e.detail.type);
+    };
+    const onHash = () => {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (hash) applyAction(hash);
+    };
+    window.addEventListener("atfarm-test-action", onCustom);
+    window.addEventListener("hashchange", onHash);
+    onHash();
+    return () => {
+      window.removeEventListener("atfarm-test-action", onCustom);
+      window.removeEventListener("hashchange", onHash);
+    };
+  }, []);
+
   const headerCheckboxRef = useRef<HTMLInputElement | null>(null);
 
   const approvedDevices = useMemo(

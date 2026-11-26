@@ -1,0 +1,144 @@
+{
+  "title": "ATFarm Resource Download Progress V2",
+  "started_at": "2026-11-26 11:28:44",
+  "destination_dir": "C:\\Users\\TINH-NGUYEN\\Downloads\\ATFarm\\research\\vhtk2\\official_cdn",
+  "packages": {
+    "filelist.ini": {
+      "name": "filelist.ini",
+      "url": "https://dl.3cgame.vn/vhtk2/filelist.ini",
+      "status": "HASH_COMPUTED",
+      "size_bytes": 183,
+      "sha256": "d84e20db350cfde77f4ca65dd9c73d7c1640631ebbba13f46c64f40fefd54fca",
+      "etag": "\"FpTmVOgaZfUGze9ShyZDFXweV291\"",
+      "last_modified": "Sun, 22 Nov 2026 12:54:55 GMT",
+      "updated_at": "2026-11-26 11:28:44"
+    },
+    "data.zip": {
+      "name": "data.zip",
+      "url": "https://dl.3cgame.vn/vhtk2/data.zip",
+      "status": "HASH_COMPUTED",
+      "size_bytes": 224800,
+      "sha256": "683d571b678d3e2eae4f161f2475da2f8a157203bdbdba7d2362c2b1fa09742a",
+      "etag": "\"FixLZU9t0y2KHQEwiOmr6vrsoLoW\"",
+      "last_modified": "Sun, 22 Nov 2026 12:56:53 GMT",
+      "updated_at": "2026-11-26 11:28:44"
+    },
+    "font.pak": {
+      "name": "font.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/font.pak",
+      "status": "HASH_COMPUTED",
+      "size_bytes": 9835,
+      "sha256": "c88d9ba553dbf87dc079ac96f7b78b1b1b7066818173a6126bcb968d481d9f8d",
+      "etag": "\"FkDeP1MidufTb7zN_SBT57Zf9gK5\"",
+      "last_modified": "Fri, 12 Sep 2025 05:33:43 GMT",
+      "updated_at": "2026-11-26 11:28:44"
+    },
+    "spr.pak": {
+      "name": "spr.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/spr.pak",
+      "status": "HASH_COMPUTED",
+      "size_bytes": 953763,
+      "sha256": "c661a2b9013d3d4deafcebec84e656137d90333df0e9b57819d9aead90e130da",
+      "etag": "\"Fh37wlm1LXQXE_UtHCADgRUIGJ76\"",
+      "last_modified": "Thu, 25 Sep 2025 11:48:48 GMT",
+      "updated_at": "2026-11-26 11:28:44"
+    },
+    "uimage.pak": {
+      "name": "uimage.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/uimage.pak",
+      "status": "HASH_COMPUTED",
+      "size_bytes": 35962861,
+      "sha256": "6f5f8f41b04ee0e142c6079166f86fa6eeef55e3bf816f8f36f41a64f37af379",
+      "etag": "\"lnQ5WFctm0RnbRjxlwREN20ehXXY\"",
+      "last_modified": "Thu, 25 Sep 2025 11:49:11 GMT",
+      "updated_at": "2026-11-26 11:28:45"
+    },
+    "maps_c.pak": {
+      "name": "maps_c.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/maps_c.pak",
+      "status": "HASH_COMPUTED",
+      "size_bytes": 74237302,
+      "sha256": "dceabf2f1728cb59718284a8ea714f6b049e1dd84b2fe8d0b765ab9203f1635c",
+      "etag": "\"lo9FgUGO4sZuGC8vh7qMnMZHi36S\"",
+      "last_modified": "Thu, 25 Sep 2025 11:49:39 GMT",
+      "updated_at": "2026-11-26 11:28:46"
+    },
+    "update_s.pak": {
+      "name": "update_s.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/update_s.pak",
+      "status": "HASH_COMPUTED",
+      "size_bytes": 77624034,
+      "sha256": "8c2862f933687d8e9869e90de333fb90c4f468f437082fb8e65ba53853c15cc2",
+      "etag": "\"lg7CR4kiNZxetkLqnZyikzV2eGA0\"",
+      "last_modified": "Mon, 23 Nov 2026 02:58:00 GMT",
+      "updated_at": "2026-11-26 11:28:48"
+    },
+    "update_horse.pak": {
+      "name": "update_horse.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/update_horse.pak",
+      "status": "HASH_COMPUTED",
+      "size_bytes": 267888260,
+      "sha256": "39bcd3180502bc02a923268e2f311b03d98aa8f67572d05a0ffa6c733e751433",
+      "etag": "\"ljRfaQS4zjbuxm3k9enMEFtKdzmk\"",
+      "last_modified": "Sun, 22 Nov 2026 13:21:12 GMT",
+      "updated_at": "2026-11-26 11:28:52"
+    },
+    "resource.pak": {
+      "name": "resource.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/resource.pak",
+      "status": "HASH_COMPUTED",
+      "size_bytes": 309810037,
+      "sha256": "96b4fe695401786a5f0723ab2e2ef6dc7b92cd658056b3d73a558225ca30ef05",
+      "etag": "\"lvhyldWg2_M_MM1KDYYdQ8PRZ8WR\"",
+      "last_modified": "Thu, 25 Sep 2025 11:52:21 GMT",
+      "updated_at": "2026-11-26 11:28:56"
+    },
+    "update_cn.pak": {
+      "name": "update_cn.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/update_cn.pak",
+      "status": "HASH_COMPUTED",
+      "size_bytes": 459584960,
+      "sha256": "b2445b64847b279276963aba8e35b62e8aef188a97f892d1117d1580e9fbb633",
+      "etag": "\"lpBPIafKB3TxC6PAzIpAiqaFHb6x\"",
+      "last_modified": "Sun, 16 Nov 2025 13:07:45 GMT",
+      "updated_at": "2026-11-26 11:29:03"
+    },
+    "image.pak": {
+      "name": "image.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/image.pak",
+      "status": "HASH_COMPUTED",
+      "size_bytes": 1048615358,
+      "sha256": "0efe0f6c3d8bd265f16065a6de776667439af7229e92ca96be66d98728dc2fe5",
+      "etag": "\"lsFPt6a8_nsyrpvffkR45jvwnpsd\"",
+      "last_modified": "Thu, 25 Sep 2025 11:55:57 GMT",
+      "updated_at": "2026-11-26 11:29:17"
+    },
+    "update_c.pak": {
+      "name": "update_c.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/update_c.pak",
+      "status": "HASH_COMPUTED",
+      "size_bytes": 1236723511,
+      "sha256": "53e364235e3c6303be9b9715753a7e53540a3d7595067b28353e8a10cdc0bc8f",
+      "etag": "\"lvkdgGgzofc6_gkf0nEMsAwMjEPP\"",
+      "last_modified": "Thu, 25 Sep 2025 11:56:51 GMT",
+      "updated_at": "2026-11-26 11:29:35"
+    },
+    "settings.pak": {
+      "name": "settings.pak",
+      "url": "https://dl.3cgame.vn/vhtk2/settings.pak",
+      "status": "HTTP_ERROR",
+      "http_code": 404,
+      "error": "HTTP Error 404: Not Found",
+      "updated_at": "2026-11-26 11:29:35"
+    }
+  },
+  "summary": {
+    "total_packages": 13,
+    "success_count": 12,
+    "fail_count": 1,
+    "total_downloaded_bytes": 3511634904,
+    "total_downloaded_mb": 3348.96,
+    "total_downloaded_gb": 3.27,
+    "completed_at": "2026-11-26 11:29:35"
+  }
+}
