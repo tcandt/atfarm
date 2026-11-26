@@ -1,0 +1,495 @@
+/* ATFarm Compact V5 — Design Tokens & Exact DIP Layout (Section 03.1 & Section 17) */
+
+:root,
+[data-theme="light"] {
+  --atf-title-bg: #ffffff;
+  --atf-canvas-bg: #f7f8fa;
+  --atf-surface-bg: #ffffff;
+  --atf-table-header-bg: #eaeff4;
+  --atf-text: #172033;
+  --atf-text-muted: #5a6578;
+  --atf-border: #dce2ea;
+  --atf-primary: #2563eb;
+  --atf-primary-soft: #eff6ff;
+  --atf-gold: #946200;
+  --atf-online: #15803d;
+  --atf-offline: #64748b;
+  --atf-warn: #b45309;
+  --atf-danger: #b91c1c;
+  --atf-row-hover: #f1f5f9;
+  --atf-row-focus: #e0e7ff;
+}
+
+[data-theme="dark"] {
+  --atf-title-bg: #202630;
+  --atf-canvas-bg: #151a22;
+  --atf-surface-bg: #1b2029;
+  --atf-table-header-bg: #29313c;
+  --atf-text: #e8edf5;
+  --atf-text-muted: #94a3b8;
+  --atf-border: #333d4b;
+  --atf-primary: #3b82f6;
+  --atf-primary-soft: #1e293b;
+  --atf-gold: #e8bb68;
+  --atf-online: #4ade80;
+  --atf-offline: #94a3b8;
+  --atf-warn: #fbbf24;
+  --atf-danger: #f87171;
+  --atf-row-hover: #232a36;
+  --atf-row-focus: #1e3a5f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-width: 520px;
+  min-height: 580px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--atf-text);
+  background: var(--atf-canvas-bg);
+  user-select: none;
+  overflow: hidden;
+}
+
+.atf-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  min-width: 520px;
+  min-height: 580px;
+  background: var(--atf-canvas-bg);
+  border: 1px solid var(--atf-border);
+}
+
+/* Header Fluent 38 DIP (ATF-V5-01) */
+.atf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 8px;
+  background: var(--atf-title-bg);
+  border-bottom: 1px solid var(--atf-border);
+}
+
+.atf-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.atf-logo-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  min-width: 23px;
+  border-radius: 4px;
+  background: var(--atf-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.atf-brand-title {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.atf-brand-divider {
+  color: var(--atf-border);
+}
+
+.atf-brand-game {
+  font-size: 12px;
+  color: var(--atf-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atf-window-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.atf-win-btn {
+  width: 30px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: var(--atf-text);
+  cursor: pointer;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.atf-win-btn:hover {
+  background: var(--atf-row-hover);
+}
+
+.atf-win-btn-close:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* Device Region & Toolbar 30 DIP (Section 03.1 & 03.2) */
+.atf-device-region {
+  display: flex;
+  flex-direction: column;
+  background: var(--atf-surface-bg);
+  border-bottom: 1px solid var(--atf-border);
+  overflow: hidden;
+}
+
+.atf-device-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 8px;
+  gap: 8px;
+  border-bottom: 1px solid var(--atf-border);
+  font-size: 12px;
+}
+
+.atf-toolbar-counts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atf-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.atf-input-compact {
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--atf-border);
+  border-radius: 3px;
+  background: var(--atf-canvas-bg);
+  color: var(--atf-text);
+  font-size: 12px;
+}
+
+.atf-btn-icon,
+.atf-btn-small {
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--atf-border);
+  border-radius: 3px;
+  background: var(--atf-surface-bg);
+  color: var(--atf-text);
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.atf-btn-icon:hover:not(:disabled),
+.atf-btn-small:hover:not(:disabled) {
+  background: var(--atf-row-hover);
+}
+
+.atf-btn-icon:disabled,
+.atf-btn-small:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.atf-btn-primary {
+  background: var(--atf-primary);
+  color: #ffffff;
+  border-color: var(--atf-primary);
+}
+
+/* Table Header 28 DIP & Single-line Device Rows 29 DIP (ATF-V5-02) */
+.atf-table-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.atf-grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.atf-grid-table th {
+  height: 28px;
+  padding: 0 6px;
+  background: var(--atf-table-header-bg);
+  border-bottom: 1px solid var(--atf-border);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.atf-grid-table td {
+  height: 29px;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--atf-border);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atf-grid-table td.atf-cell-menu {
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.atf-dropdown-menu {
+  position: fixed;
+  z-index: 1000;
+  background: var(--atf-surface-bg);
+  border: 1px solid var(--atf-border);
+  border-radius: 5px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 156px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+}
+
+.atf-dropdown-item {
+  height: 26px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--atf-text);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.atf-dropdown-item:hover:not(:disabled) {
+  background: var(--atf-row-hover);
+}
+
+.atf-dropdown-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.atf-dropdown-divider {
+  height: 1px;
+  background: var(--atf-border);
+  margin: 2px 0;
+}
+
+.atf-device-row {
+  cursor: pointer;
+}
+
+.atf-device-row:hover {
+  background: var(--atf-row-hover);
+}
+
+.atf-device-row-focused {
+  background: var(--atf-row-focus);
+}
+
+.atf-checkbox {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+  accent-color: var(--atf-primary);
+}
+
+.atf-num-center {
+  text-align: center !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.atf-num-gold {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  width: 96px;
+}
+
+.atf-gold-verified {
+  color: var(--atf-gold);
+  font-weight: 600;
+}
+
+.atf-gold-stale {
+  color: var(--atf-text-muted);
+  opacity: 0.65;
+  font-style: italic;
+}
+
+.atf-device-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  min-height: 26px;
+  padding: 0 8px;
+  background: var(--atf-canvas-bg);
+  border-top: 1px solid var(--atf-border);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Draggable vertical splitter (ATF-V5-03) */
+.atf-splitter {
+  height: 6px;
+  min-height: 6px;
+  background: var(--atf-table-header-bg);
+  border-bottom: 1px solid var(--atf-border);
+  cursor: row-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--atf-text-muted);
+}
+
+.atf-splitter:hover {
+  background: var(--atf-primary-soft);
+}
+
+/* Tabs 34 DIP (Section 03.1) */
+.atf-tabs-bar {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 8px;
+  gap: 4px;
+  background: var(--atf-surface-bg);
+  border-bottom: 1px solid var(--atf-border);
+}
+
+.atf-tab-btn {
+  height: 28px;
+  padding: 0 12px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--atf-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.atf-tab-btn-active {
+  color: var(--atf-primary);
+  border-bottom-color: var(--atf-primary);
+  font-weight: 600;
+}
+
+.atf-tab-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--atf-surface-bg);
+  overflow-y: auto;
+  min-height: 140px;
+}
+
+/* Activity Log Panel 72-100 DIP & Footer 28 DIP (Section 03.1 & M05) */
+.atf-log-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--atf-canvas-bg);
+  border-top: 1px solid var(--atf-border);
+}
+
+.atf-log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--atf-text-muted);
+  border-bottom: 1px solid var(--atf-border);
+}
+
+.atf-log-list {
+  height: 76px;
+  overflow-y: auto;
+  padding: 4px 8px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.atf-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 8px;
+  background: var(--atf-title-bg);
+  border-top: 1px solid var(--atf-border);
+  font-size: 12px;
+}
+
+.atf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.atf-badge-online {
+  color: var(--atf-online);
+}
+
+.atf-badge-offline {
+  color: var(--atf-offline);
+}
+
+.atf-badge-warn {
+  color: var(--atf-warn);
+}
+
+.atf-badge-danger {
+  color: var(--atf-danger);
+}

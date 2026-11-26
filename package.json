@@ -1,0 +1,14 @@
+{
+  "name": "atfarm-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/desktop"
+  ],
+  "scripts": {
+    "dev": "pnpm --filter @atfarm/desktop dev",
+    "build": "pnpm --filter @atfarm/desktop build",
+    "typecheck": "pnpm --filter @atfarm/desktop typecheck",
+    "test": "pnpm --filter @atfarm/desktop test"
+  }
+}

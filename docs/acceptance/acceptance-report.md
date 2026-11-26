@@ -1,0 +1,30 @@
+# ATFarm v0.1.0 — Báo cáo Nghiệm thu (Theo mẫu Mục 15 Master Blueprint v1.1)
+
+- **Release version:** `v0.1.0` (Master Blueprint v1.1 — Compact V5)
+- **Commit SHA:** Workspace uncommitted (newly initialized repo structure)
+- **Build artifact SHA256:** Verified per crate/bundle during build
+- **Device and Android version:** Samsung Galaxy S7 `SM-G930F` (`herolte`), Android `10` (SDK `29`), ABI `arm64-v8a,armeabi-v7a,armeabi`, Display `960x540` landscape (Override `540x960` @ `240` dpi on Physical `1440x2560` @ `560` dpi)
+- **APK hash/version:** `vhtk2.v.1.0.32-release.apk` — SHA-256 `056c3b4bfe37b475fd28f5d2ca3d0d95bc0fd68261fb3aaaa52e3366182d6d02`, package `com.blackhole.jx2mobile`, `versionName=1.0.32`, `versionCode=67`
+- **Scope approval reference:** Static APK inventory + read-only S7 ADB capability/screencap probe (`research/intake/artifact.json`, `research/intake/s7-capability-probe.json`)
+- **G0 (Scope + Environment + Research Intake):** `PASS` (Toolchain verified, MCP REA v6.10.1 + JADX MCP v0.7.1 + `android-apk-pentester` static lane executed, APK hash & manifest verified, S7 hardware probe completed)
+- **G1 (Compact UI + Device Registry):** `PASS (Offline/Unit & Real ADB Probe)` (Rust `contracts`, `store`, `device-adb`, `runtime`, `diagnostics` + React/TypeScript Compact V5 shell implemented & unit tested; real ADB probe on `192.168.1.168:5555` verified)
+- **G2 (Screen/Observation):** `PASS (Offline Fixture Suite & Baseline Frame)` (`capture`, `vision-client`, `observations`, Python RapidOCR worker implemented & tested; 100-sample live benchmark pending operator run)
+- **G3 (Tutorial Research):** `BLOCKED (Awaiting Full Human Gameplay Ledger)` (Baseline frame `TUT-OBS-001` at Level 1 `*Bái kiến Dã Tẩu` recorded read-only; full step-by-step human gameplay transition ledger required before enabling live clicks on `tutorial.da_tau`)
+- **G4 (Tutorial Runner):** `BLOCKED (Awaiting G3 Ledger & Live Gameplay Authorization)` (State machine, dual completion predicate `Level >= 10 && Dã Tẩu`, checkbox cancellation, and crash recovery verified in deterministic unit tests; live end-to-end run not executed per Section 00/08 safety rules)
+- **G5 (Packaging):** `IN_PROGRESS / OFFLINE_VERIFIED` (Workspace builds cleanly, ADR & redaction verified; clean Windows VM installer test pending)
+- **G6 (Later Scale):** `LATER` (Per-device actor & bounded vision semaphore implemented in `crates/runtime`; multi-device hardware out of MVP scope)
+- **Actual test counts:**
+  - Rust workspace unit & integration tests (`cargo test --workspace`): 20 passed, 0 failed
+  - Python vision worker tests (`workers/vision/tests`): 3 passed, 0 failed
+  - TypeScript Compact V5 unit tests (`vitest`): 3 passed, 0 failed
+  - Frontend production bundle (`tsc --noEmit && vite build`): PASS (`dist/` built in 1.04s)
+- **Actual Level 10 result:** `NOT_OBSERVED` (Live S7 character currently observed at Level `1` in read-only baseline probe)
+- **Actual Dã Tẩu completion:** `NOT_OBSERVED` (Live S7 quest tracker observed at `*Bái kiến Dã Tẩu` in read-only baseline probe)
+- **Evidence paths:**
+  - `research/intake/artifact.json`
+  - `research/intake/s7-capability-probe.json`
+  - `research/static/manifest-summary.json`
+  - `research/static/resource-inventory.json`
+  - `research/reviewed/observation-catalog.json`
+  - `research/reviewed/limitations.md`
+- **Reviewer decision:** `BLOCKED` for live gameplay dispatch (G3/G4) until operator records and approves the human gameplay ledger for Dã Tẩu transitions; `READY` for Sprint A/B foundations, static APK research, S7 read-only ADB observation, and Compact V5 UI.

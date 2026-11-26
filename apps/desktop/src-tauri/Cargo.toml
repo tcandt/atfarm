@@ -1,0 +1,36 @@
+[package]
+name = "atfarm-desktop-host"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "atfarm_desktop_host"
+path = "src/lib.rs"
+
+[[bin]]
+name = "atfarm"
+path = "src/main.rs"
+
+[[bin]]
+name = "atfarm-benchmark"
+path = "src/bin/benchmark.rs"
+
+[dependencies]
+tokio.workspace = true
+atfarm-contracts = { path = "../../../crates/contracts" }
+atfarm-store = { path = "../../../crates/store" }
+atfarm-device-adb = { path = "../../../crates/device-adb" }
+atfarm-capture = { path = "../../../crates/capture" }
+atfarm-vision-client = { path = "../../../crates/vision-client" }
+atfarm-observations = { path = "../../../crates/observations" }
+atfarm-task-registry = { path = "../../../crates/task-registry" }
+atfarm-task-engine = { path = "../../../crates/task-engine" }
+atfarm-runtime = { path = "../../../crates/runtime" }
+atfarm-diagnostics = { path = "../../../crates/diagnostics" }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
