@@ -1,0 +1,24 @@
+{
+  "id": "tutorial",
+  "version": "0.1.0",
+  "title": "[NV] Tân Thủ",
+  "enabled": true,
+  "availability": "released",
+  "dependencies": [],
+  "configSchemaVersion": 1,
+  "oneShot": true,
+  "sensitiveScope": false,
+  "targetGamePackage": "com.blackhole.jx2mobile",
+  "targetGameVersion": "1.0.32",
+  "completionPredicate": {
+    "minVerifiedLevel": 10,
+    "requireDaTauCompletionEvidence": true
+  },
+  "branches": [
+    "tutorial.preflight",
+    "tutorial.observe",
+    "tutorial.da_tau",
+    "tutorial.verify_level",
+    "tutorial.finish"
+  ]
+}

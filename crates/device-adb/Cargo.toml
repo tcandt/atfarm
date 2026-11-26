@@ -1,0 +1,12 @@
+[package]
+name = "atfarm-device-adb"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+atfarm-contracts = { path = "../contracts" }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+chrono.workspace = true
+regex.workspace = true

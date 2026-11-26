@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "taskId": "tutorial",
+  "testCases": [
+    {
+      "id": "ATF-17-05-T01",
+      "description": "Dual completion predicate requires verified Level >= 10 AND verified Dã Tẩu completion",
+      "level": 10,
+      "daTauCompleted": true,
+      "expectedCompleted": true
+    },
+    {
+      "id": "ATF-17-05-T02",
+      "description": "Level 10 with unknown/incomplete Dã Tẩu must block completion",
+      "level": 10,
+      "daTauCompleted": false,
+      "expectedBlockedCode": "DA_TAU_INCOMPLETE_AT_GOAL_LEVEL"
+    },
+    {
+      "id": "E2E-009",
+      "description": "Dã Tẩu complete below Level 10 must not mark completed",
+      "level": 8,
+      "daTauCompleted": true,
+      "expectedCompleted": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[package]
+name = "atfarm-runtime"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+atfarm-contracts = { path = "../contracts" }
+atfarm-store = { path = "../store" }
+atfarm-device-adb = { path = "../device-adb" }
+atfarm-capture = { path = "../capture" }
+atfarm-vision-client = { path = "../vision-client" }
+atfarm-observations = { path = "../observations" }
+atfarm-task-registry = { path = "../task-registry" }
+atfarm-task-engine = { path = "../task-engine" }
+atfarm-diagnostics = { path = "../diagnostics" }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

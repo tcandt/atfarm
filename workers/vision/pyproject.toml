@@ -1,0 +1,14 @@
+[project]
+name = "atfarm-vision-worker"
+version = "0.1.0"
+description = "Long-lived local IPC vision and OCR worker for ATFarm Compact V5"
+requires-python = ">=3.11"
+dependencies = [
+  "Pillow>=10.0.0",
+  "numpy>=1.24.0",
+  "onnxruntime>=1.17.0",
+  "rapidocr-onnxruntime>=1.2.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

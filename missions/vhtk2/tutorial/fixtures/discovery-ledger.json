@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "deviceModel": "SM-G930F",
+  "androidSdk": 29,
+  "gamePackage": "com.blackhole.jx2mobile",
+  "gameVersion": "1.0.32",
+  "resolution": "960x540",
+  "steps": [
+    {
+      "stepId": "TUT-OBS-001",
+      "questText": "Nhiệm vụ hướng dẫn Tân Thủ - *Bái kiến Dã Tẩu",
+      "beforeFrame": "baseline_readonly_960x540_20261126T084746",
+      "humanAction": "NONE (Read-only baseline observation)",
+      "afterFrame": "TBD",
+      "expected": "Observed Level 1, HP 100/100, MP 15/15, EXP 0(0.00%)/10, Thành Đô (204/221), Hệ Thống modal [Tủ áo Thiên Biến Tiếu] with button 'Biết rồi!'",
+      "outcome": "OBSERVED_BASELINE_ONLY",
+      "reviewer": "PENDING_HUMAN_GAMEPLAY_LEDGER"
+    },
+    {
+      "stepId": "TBD",
+      "questText": "TBD",
+      "beforeFrame": "TBD",
+      "humanAction": "TBD",
+      "afterFrame": "TBD",
+      "expected": "TBD",
+      "outcome": "NOT_OBSERVED",
+      "reviewer": "TBD"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "taskId": "tutorial",
+  "branches": [
+    {
+      "id": "tutorial.preflight",
+      "title": "Kiểm tra điều kiện đầu vào",
+      "deadlineMs": 15000,
+      "precondition": "device.armed && device.online && foreground == 'com.blackhole.jx2mobile' && version == '1.0.32'",
+      "postcondition": "HUD hoặc hộp thoại Hệ Thống hiển thị rõ trên frame 960x540",
+      "recoveryPolicy": "fail_closed_block"
+    },
+    {
+      "id": "tutorial.observe",
+      "title": "Quan sát trạng thái nhân vật và bảng nhiệm vụ",
+      "deadlineMs": 30000,
+      "precondition": "fresh_frame_960x540",
+      "postcondition": "Đọc được Level, HP, EXP và tiêu đề Nhiệm vụ hướng dẫn Tân Thủ",
+      "recoveryPolicy": "bounded_retry_3"
+    },
+    {
+      "id": "tutorial.da_tau",
+      "title": "Nhánh nhiệm vụ Dã Tẩu (theo ledger)",
+      "deadlineMs": 60000,
+      "precondition": "quest_tracker_contains_da_tau",
+      "postcondition": "TBD_UNTIL_FULL_HUMAN_LEDGER_REVIEWED",
+      "liveDispatchEnabled": false,
+      "recoveryPolicy": "pause_and_request_operator_if_unverified"
+    },
+    {
+      "id": "tutorial.verify_level",
+      "title": "Xác minh điều kiện kép Level >= 10 và Dã Tẩu",
+      "deadlineMs": 30000,
+      "precondition": "da_tau_completed_verified",
+      "postcondition": "level.verified >= 10 && da_tau_completed_verified",
+      "recoveryPolicy": "block_if_incomplete"
+    },
+    {
+      "id": "tutorial.finish",
+      "title": "Hoàn tất nhiệm vụ Tân Thủ",
+      "deadlineMs": 10000,
+      "precondition": "dual_goal_predicate_passed",
+      "postcondition": "terminal_completed_one_shot",
+      "recoveryPolicy": "immutable_terminal"
+    }
+  ]
+}

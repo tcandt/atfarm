@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TutorialTaskConfig",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "goalLevel",
+    "joinSect",
+    "skipFinalLetter",
+    "buyItemAtLocation",
+    "equipStarterGear",
+    "claimLevel10Gift"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "taskId": { "type": "string", "const": "tutorial" },
+    "goalLevel": { "type": "integer", "const": 10 },
+    "joinSect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "sect", "path"],
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "sect": { "type": ["string", "null"], "default": null },
+        "path": { "type": ["string", "null"], "default": null }
+      }
+    },
+    "skipFinalLetter": { "type": "boolean", "default": false },
+    "buyItemAtLocation": { "type": "boolean", "default": false },
+    "equipStarterGear": { "type": "boolean", "default": false },
+    "claimLevel10Gift": { "type": "boolean", "default": false }
+  }
+}

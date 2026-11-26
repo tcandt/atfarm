@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "gameId": "vhtk2",
+  "gameTitle": "Võ Hiệp Truyền Kỳ II Mobile",
+  "packageName": "com.blackhole.jx2mobile",
+  "reviewedPackageVersion": "1.0.32",
+  "tasks": [
+    { "id": "tutorial", "title": "[NV] Tân Thủ", "availability": "released", "release": "MVP", "priority": 1 },
+    { "id": "gift_code", "title": "[NV] Gift Code", "availability": "unsupported", "release": "LATER", "priority": 2 },
+    { "id": "sect", "title": "[NV] Sư Môn", "availability": "unsupported", "release": "LATER", "priority": 3 },
+    { "id": "thien_mon_tran", "title": "[NV] Thiên Môn Trận", "availability": "unsupported", "release": "LATER", "priority": 4 },
+    { "id": "seed", "title": "[HĐ] Hạt giống", "availability": "unsupported", "release": "LATER", "priority": 5 },
+    { "id": "bat_nha_small", "title": "[HĐ] Cây Bát Nhã nhỏ", "availability": "unsupported", "release": "LATER", "priority": 6 },
+    { "id": "bat_nha_certificate", "title": "[HĐ] Bát Nhã Chứng Thư", "availability": "unsupported", "release": "LATER", "priority": 7 },
+    { "id": "bat_nha_large", "title": "[HĐ] Cây Bát Nhã lớn", "availability": "unsupported", "release": "LATER", "priority": 8 },
+    { "id": "follow", "title": "[TĐ] Theo sau", "availability": "unsupported", "release": "LATER", "priority": 9 },
+    { "id": "side_quest", "title": "[NV] Nhiệm vụ phụ", "availability": "unsupported", "release": "LATER", "priority": 10 },
+    { "id": "rabbit_banquet", "title": "[HĐ] Yến Tiệc Thỏ Nướng", "availability": "unsupported", "release": "LATER", "priority": 11 },
+    { "id": "trade_send", "title": "[TĐ] Giao Dịch(Gửi)", "availability": "unsupported", "release": "OUT_OF_MVP_SENSITIVE", "priority": 12 },
+    { "id": "trade_receive", "title": "[TĐ] Giao Dịch(Nhận)", "availability": "unsupported", "release": "OUT_OF_MVP_SENSITIVE", "priority": 13 },
+    { "id": "bat_nha_bag", "title": "Nhặt túi Bát Nhã", "availability": "unsupported", "release": "LATER", "priority": 14 }
+  ]
+}

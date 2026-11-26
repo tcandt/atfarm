@@ -1,0 +1,12 @@
+[package]
+name = "atfarm-task-engine"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+atfarm-contracts = { path = "../contracts" }
+atfarm-task-registry = { path = "../task-registry" }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "referenceResolution": { "width": 960, "height": 540, "orientation": "landscape" },
+  "crops": {
+    "level_badge": { "x": 46, "y": 68, "width": 28, "height": 38, "notes": "Green diamond badge next to top-left portrait" },
+    "exp_bar": { "x": 74, "y": 10, "width": 225, "height": 26, "notes": "Top EXP bar text e.g. 0(0.00%)/10" },
+    "hp_bar": { "x": 74, "y": 40, "width": 76, "height": 26, "notes": "Red HP bar text e.g. 100/100" },
+    "mp_bar": { "x": 152, "y": 40, "width": 72, "height": 26, "notes": "Blue MP bar text e.g. 15/15" },
+    "quest_tracker": { "x": 40, "y": 265, "width": 260, "height": 85, "notes": "Left quest panel e.g. Nhiệm vụ hướng dẫn Tân Thủ / *Bái kiến Dã Tẩu" },
+    "map_header": { "x": 870, "y": 2, "width": 88, "height": 95, "notes": "Top-right server, map name (Thành Đô), and coordinates (204/221)" },
+    "system_modal_header": { "x": 92, "y": 310, "width": 230, "height": 42, "notes": "Hệ Thống dialog title banner" },
+    "footer_version": { "x": 10, "y": 516, "width": 235, "height": 22, "notes": "Bottom-left latency/FPS/clock/version line e.g. v1.0.32" }
+  }
+}
