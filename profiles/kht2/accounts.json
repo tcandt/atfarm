@@ -1,0 +1,40 @@
+{
+  "defaultAccount": {
+    "accountType": "tpl_id",
+    "username": "tcandt123",
+    "password": "",
+    "serverGroup": "Kiếm Hiệp Tình 2",
+    "serverName": "S21. Kim Quy (07/11)",
+    "characterName": "AutoVipPro",
+    "characterSlot": 1
+  },
+  "devices": {
+    "127.0.0.1:5557": {
+      "accountType": "tpl_id",
+      "username": "tcandt123",
+      "password": "",
+      "serverGroup": "Kiếm Hiệp Tình 2",
+      "serverName": "S21. Kim Quy (07/11)",
+      "characterName": "AutoVipPro",
+      "characterSlot": 1
+    },
+    "emulator-5556": {
+      "accountType": "tpl_id",
+      "username": "tcandt123",
+      "password": "",
+      "serverGroup": "Kiếm Hiệp Tình 2",
+      "serverName": "S21. Kim Quy (07/11)",
+      "characterName": "AutoVipPro",
+      "characterSlot": 1
+    },
+    "127.0.0.1:5555": {
+      "accountType": "tpl_id",
+      "username": "tester01",
+      "password": "",
+      "serverGroup": "Kiếm Hiệp Tình 2",
+      "serverName": "S21. Kim Quy (07/11)",
+      "characterName": "AutoClone01",
+      "characterSlot": 1
+    }
+  }
+}

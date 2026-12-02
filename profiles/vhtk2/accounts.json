@@ -1,0 +1,22 @@
+{
+  "defaultAccount": {
+    "accountType": "normal",
+    "username": "s7_user01",
+    "password": "",
+    "serverGroup": "Võ Hiệp Truyền Kỳ",
+    "serverName": "Máy Chủ 1",
+    "characterName": "VHTK_Hero",
+    "characterSlot": 1
+  },
+  "devices": {
+    "192.168.1.168:5555": {
+      "accountType": "normal",
+      "username": "s7_user01",
+      "password": "",
+      "serverGroup": "Võ Hiệp Truyền Kỳ",
+      "serverName": "Máy Chủ 1",
+      "characterName": "VHTK_Hero",
+      "characterSlot": 1
+    }
+  }
+}

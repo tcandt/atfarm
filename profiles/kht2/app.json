@@ -1,0 +1,49 @@
+{
+  "id": "kht2",
+  "name": "Kiếm Hiệp Tình 2 Mobile",
+  "version": "1.0.0",
+  "package": "com.tepaylink.kiemhieptinh2mobile",
+  "mainActivity": "org.cocos2dx.cpp.AppActivity",
+  "arch": "x86",
+  "runtime": {
+    "engine": "cocos2dx",
+    "nativeLibrary": "libMyGame.so",
+    "baseAddress": "0xcb25c000",
+    "binarySize": 47980544,
+    "resolution": {
+      "width": 1280,
+      "height": 720
+    },
+    "defaultAdbPort": 5557,
+    "defaultAdbSerial": "127.0.0.1:5557"
+  },
+  "scenarios": [
+    {
+      "id": "auth-flow",
+      "title": "Đăng nhập & Chọn nhân vật",
+      "script": "scripts/auth-flow.js",
+      "dataFile": "data/auth-flow.json",
+      "enabled": true,
+      "priority": 1,
+      "hasConfig": true
+    },
+    {
+      "id": "nv-tanthu",
+      "title": "Nhiệm vụ tân thủ",
+      "script": "scripts/nv-tanthu.js",
+      "dataFile": "data/nv-tanthu.json",
+      "enabled": true,
+      "priority": 2,
+      "hasConfig": true
+    },
+    {
+      "id": "nv-monphai",
+      "title": "Gia nhập môn phái",
+      "script": "scripts/nv-monphai.js",
+      "dataFile": "data/nv-monphai.json",
+      "enabled": false,
+      "priority": 3,
+      "hasConfig": true
+    }
+  ]
+}

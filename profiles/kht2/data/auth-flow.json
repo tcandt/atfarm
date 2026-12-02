@@ -1,0 +1,48 @@
+{
+  "scenarioId": "auth-flow",
+  "name": "Luồng tự động đăng nhập & chọn nhân vật",
+  "resolution": { "width": 1280, "height": 720 },
+  "steps": [
+    {
+      "step": 1,
+      "name": "check_or_launch_app",
+      "package": "com.tepaylink.kiemhieptinh2mobile",
+      "activity": "org.cocos2dx.cpp.AppActivity",
+      "verified": true
+    },
+    {
+      "step": 2,
+      "name": "select_server",
+      "uiComponent": "KUiSelServer",
+      "serverGroupTabCoords": { "x": 100, "y": 280 },
+      "confirmButtonCoords": { "x": 1140, "y": 360 },
+      "verified": true
+    },
+    {
+      "step": 3,
+      "name": "login_dialog",
+      "uiComponent": "KUiAccountWebview",
+      "accountInputCoords": { "x": 388, "y": 280 },
+      "passwordInputCoords": { "x": 388, "y": 375 },
+      "loginButtonCoords": { "x": 388, "y": 520 },
+      "verified": true
+    },
+    {
+      "step": 4,
+      "name": "select_character",
+      "uiComponent": "SelRole",
+      "characterSlot1Coords": { "x": 100, "y": 290 },
+      "startButtonCoords": { "x": 1125, "y": 360 },
+      "backButtonCoords": { "x": 1125, "y": 470 },
+      "verified": true
+    },
+    {
+      "step": 5,
+      "name": "enter_world_checkpoint",
+      "uiComponent": "KUiTopRightControl",
+      "verified": false,
+      "status": "pending_capture",
+      "reason": "Máy chủ S21 trả về lỗi mạng tạm thời, chờ xác minh khi máy chủ sẵn sàng"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "thieulam-tucgia",
+  "faction": "Thiếu Lâm",
+  "route": "Tục Gia",
+  "npc": "Huyền Từ Phương Trượng",
+  "map": "Thiếu Lâm Tự",
+  "requiredLevel": 10,
+  "steps": [
+    { "step": 1, "action": "talk_npc", "target": "Huyền Từ Phương Trượng", "dialogOption": "Xin bái nhập Thiếu Lâm" },
+    { "step": 2, "action": "select_route", "route": "Tục Gia", "dialogOption": "Ta muốn làm đệ tử Tục Gia" },
+    { "step": 3, "action": "complete_quest", "target": "Huyền Từ Phương Trượng" }
+  ]
+}

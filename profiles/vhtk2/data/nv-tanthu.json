@@ -1,0 +1,13 @@
+{
+  "scenarioId": "nv-tanthu",
+  "name": "Chuỗi tân thủ Võ Hiệp Truyền Kỳ II",
+  "defaultSettings": {
+    "autoEquipStarterGear": false,
+    "claimLevel10Gift": false,
+    "skipLetterQuest": false,
+    "autoJoinFaction": false,
+    "targetFaction": "Võ Đang",
+    "targetRoute": "Tục Gia",
+    "goalLevel": 10
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "vodang-daogia",
+  "faction": "Võ Đang",
+  "route": "Đạo Gia",
+  "npc": "Đạo Nhất Chân Nhân",
+  "map": "Võ Đang Phái",
+  "requiredLevel": 10,
+  "steps": [
+    { "step": 1, "action": "talk_npc", "target": "Đạo Nhất Chân Nhân", "dialogOption": "Xin gia nhập Võ Đang" },
+    { "step": 2, "action": "select_route", "route": "Đạo Gia", "dialogOption": "Ta muốn theo hệ Đạo Gia" },
+    { "step": 3, "action": "complete_quest", "target": "Đạo Nhất Chân Nhân" }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "auto_join_sect": false,
+  "sect": "Võ Đang",
+  "branch": "Tục Gia",
+  "equip_newbie_gear": false,
+  "claim_lv10_gift_7sect": false,
+  "ten_sect_support": {
+    "claim_after_join_sect": true,
+    "claim_lv1": true,
+    "claim_lv10": false,
+    "claim_lv70": false,
+    "boost_lv73_cuu_thien": false,
+    "faction_side": "Ngẫu nhiên"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "location_mode": "map",
+  "selected_map": "Ngẫu nhiên",
+  "custom_coords": [],
+  "gather_while_waiting_enabled": false,
+  "gather_coords": [],
+  "move_around_tree": false,
+  "move_around_mode": "Ngẫu nhiên",
+  "enable_auto_attack": false,
+  "change_coord_on_return_city": false,
+  "avoid_pk_players": false,
+  "return_city_when_done": false,
+  "plant_delay_enabled": false,
+  "plant_delay_sec": 10,
+  "random_pos_if_blocked": true,
+  "buy_lo_thuy_when_empty": true,
+  "buy_lo_thuy_qty": 9
+}

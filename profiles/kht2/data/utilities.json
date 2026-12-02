@@ -1,0 +1,110 @@
+{
+  "page1": {
+    "repair_enabled": true,
+    "repair_durability_pct": 10,
+    "wait_regen_enabled": true,
+    "wait_regen_pct": 85,
+    "pk_peace": true,
+    "use_free_buff": true,
+    "auto_normal_attack": true,
+    "wait_revive_enabled": false,
+    "wait_revive_min": 3,
+    "meditate_enabled": false,
+    "meditate_to_pct": 85,
+    "meditate_below_mp_pct": 10,
+    "buy_gear": {
+      "buy_hp_enabled": false,
+      "buy_hp_qty": 20,
+      "buy_hp_item": "Kim Sáng Tán",
+      "buy_mp_enabled": false,
+      "buy_mp_qty": 20,
+      "buy_mp_item": "Tiểu Hoàn đơn",
+      "buy_extra_enabled": false,
+      "buy_extra_qty": 20,
+      "buy_extra_item": "Thanh Tâm tán",
+      "buy_custom_enabled": false,
+      "custom_items": [],
+      "rebuy_broken_weapon": false,
+      "rebuy_broken_sect_gear": false
+    },
+    "send_gold": {
+      "enabled": false,
+      "trigger_gold": 1,
+      "receiver_serial": "",
+      "keep_min_gold": 0,
+      "pause_during_trade": false
+    },
+    "bank_gold": {
+      "deposit_enabled": false,
+      "deposit_trigger_gold": 3,
+      "deposit_keep_gold": 1,
+      "withdraw_enabled": false,
+      "withdraw_below_gold": 0,
+      "withdraw_amount": 1,
+      "pause_during_trade": true
+    },
+    "skills": {
+      "tame_kylan": false,
+      "summon_oanhon": false,
+      "tame_tiger": false,
+      "tame_tiger_map": "Thiếu Lâm"
+    }
+  },
+  "page2": {
+    "hp_mp_enabled": true,
+    "hp_mp": {
+      "use_hp_enabled": true,
+      "hp_below_pct": 50,
+      "hp_priority": "Chọn vật phẩm",
+      "use_mp_enabled": true,
+      "mp_below_pct": 50,
+      "mp_priority": "Chọn vật phẩm"
+    },
+    "auto_merge_999": false,
+    "plugin_enabled": false,
+    "plugin": {
+      "range_enabled": false,
+      "range_val": 2000,
+      "loot_equip": false,
+      "loot_item": false,
+      "move_loot": false,
+      "chase": false,
+      "around_point": false,
+      "attack_boss": false,
+      "fireworks_enabled": false,
+      "fireworks_type": "Đặc biệt",
+      "use_coach_escort": true,
+      "use_return_charm": true,
+      "use_than_hanh": true,
+      "skill_setting_enabled": false,
+      "skills": []
+    },
+    "ngucac_enabled": false,
+    "ngucac_items": [],
+    "auto_equip_better": false,
+    "equip_duong_gia_horse": false,
+    "character": {
+      "level_up_enabled": false,
+      "target_level": 30,
+      "require_sect_points_enabled": false,
+      "require_sect_points": 30,
+      "stat_str": 0,
+      "stat_agi": 0,
+      "stat_int": 0,
+      "stat_vit": 0,
+      "stat_dex": 0,
+      "add_stats_enabled": false
+    },
+    "gift_7sect_levels": [],
+    "gift_10sect_levels": [],
+    "manual_pathfinding": false
+  },
+  "page3": {
+    "ghost_mode": false,
+    "super_optimize": false,
+    "refresh_image_enabled": false,
+    "refresh_image_sec": 30,
+    "custom_fps_enabled": false,
+    "custom_fps": 20
+  }
+}

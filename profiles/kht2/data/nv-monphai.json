@@ -1,0 +1,8 @@
+{
+  "scenarioId": "nv-monphai",
+  "name": "Chuỗi gia nhập môn phái",
+  "defaultFactionFile": "factions/vodang-tucgia.json",
+  "verified": false,
+  "status": "pending_capture",
+  "reason": "Yêu cầu nhân vật đạt cấp 10 trong game để thực thi tuần tự"
+}

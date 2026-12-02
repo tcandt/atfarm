@@ -5,6 +5,8 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::net::Ipv4Addr;
 use std::process::Command;
+#[cfg(target_os = "windows")]
+use std::os::windows::process::CommandExt;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -262,7 +264,10 @@ impl Default for RealAdbTransport {
 
 impl RealAdbTransport {
     fn run_adb(&self, args: &[String], correlation_id: &str) -> Result<(i32, Vec<u8>, String), ServiceError> {
-        let output = Command::new(&self.adb_binary)
+        let mut cmd = Command::new(&self.adb_binary);
+        #[cfg(target_os = "windows")]
+        cmd.creation_flags(0x08000000); // CREATE_NO_WINDOW
+        let output = cmd
             .args(args)
             .output()
             .map_err(|e| {

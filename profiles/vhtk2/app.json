@@ -1,0 +1,46 @@
+{
+  "id": "vhtk2",
+  "name": "Võ Hiệp Truyền Kỳ II Mobile",
+  "version": "1.0.0",
+  "package": "com.blackhole.jx2mobile",
+  "mainActivity": "org.cocos2dx.lua.AppActivity",
+  "arch": "arm64-v8a",
+  "runtime": {
+    "engine": "cocos2dx-lua",
+    "resolution": {
+      "width": 960,
+      "height": 540
+    },
+    "defaultAdbPort": 5555,
+    "defaultAdbSerial": "192.168.1.168:5555"
+  },
+  "scenarios": [
+    {
+      "id": "auth-flow",
+      "title": "Đăng nhập & Chọn nhân vật",
+      "script": "scripts/auth-flow.js",
+      "dataFile": "data/auth-flow.json",
+      "enabled": true,
+      "priority": 1,
+      "hasConfig": true
+    },
+    {
+      "id": "nv-tanthu",
+      "title": "Nhiệm vụ tân thủ",
+      "script": "scripts/nv-tanthu.js",
+      "dataFile": "data/nv-tanthu.json",
+      "enabled": true,
+      "priority": 2,
+      "hasConfig": true
+    },
+    {
+      "id": "nv-monphai",
+      "title": "Gia nhập môn phái",
+      "script": "scripts/nv-monphai.js",
+      "dataFile": "data/nv-monphai.json",
+      "enabled": false,
+      "priority": 3,
+      "hasConfig": true
+    }
+  ]
+}

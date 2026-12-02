@@ -1,0 +1,17 @@
+{
+  "on_death_enabled": false,
+  "max_deaths": 3,
+  "on_death_action": "Dừng chức năng",
+  "cancel_on_task_error": false,
+  "use_sect_flag": false,
+  "use_sect_letter": false,
+  "stop_on_contribution_enabled": false,
+  "target_contribution": 30,
+  "stop_on_level_enabled": false,
+  "target_level": 15,
+  "wolf_coords": [],
+  "change_wolf_coord_enabled": false,
+  "change_wolf_coord_sec": 45,
+  "cancel_on_monster_enabled": false,
+  "blacklist_monsters": ["Cô Lâu đao thủ", "Cô Lâu thương thủ"]
+}

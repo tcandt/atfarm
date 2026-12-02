@@ -1,0 +1,42 @@
+[
+  {
+    "sect": "Thiếu Lâm",
+    "branches": ["Tục Gia", "Thiền Tông", "Võ Tông"]
+  },
+  {
+    "sect": "Võ Đang",
+    "branches": ["Đạo Gia", "Tục Gia"]
+  },
+  {
+    "sect": "Nga My",
+    "branches": ["Phật Gia", "Tục Gia"]
+  },
+  {
+    "sect": "Cái Bang",
+    "branches": ["Tĩnh Y", "Ô Y"]
+  },
+  {
+    "sect": "Đường Môn",
+    "branches": ["Châm", "Nhậm Hiệp"]
+  },
+  {
+    "sect": "Dương Môn",
+    "branches": ["Thương Kỵ", "Cung Kỵ"]
+  },
+  {
+    "sect": "Ngũ Độc",
+    "branches": ["Hiệp Độc", "Tà Độc"]
+  },
+  {
+    "sect": "Côn Lôn",
+    "branches": ["Thiên Sư", "Kiếm Tôn"]
+  },
+  {
+    "sect": "Minh Giáo",
+    "branches": ["Thánh Chiến", "Trận Binh", "Huyết Nhân"]
+  },
+  {
+    "sect": "Thúy Yên",
+    "branches": ["Vũ Tiên", "Linh Nữ"]
+  }
+]

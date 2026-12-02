@@ -1,0 +1,109 @@
+{
+  "quests": [
+    {
+      "id": "cuu_tro_dan_chung",
+      "name": "Cứu trợ dân chúng",
+      "enabled": false
+    },
+    {
+      "id": "chieu_thu",
+      "name": "Chiếu Thư",
+      "enabled": false
+    },
+    {
+      "id": "trung_tri_tho_xam",
+      "name": "Trừng trị Thỏ xám",
+      "enabled": false
+    },
+    {
+      "id": "trung_tri_con_do",
+      "name": "Trừng trị Côn đồ",
+      "enabled": false
+    },
+    {
+      "id": "vuong_nghiep_vi",
+      "name": "Vương Nghiệp Vĩ",
+      "enabled": false
+    },
+    {
+      "id": "khau_chuan",
+      "name": "Khấu Chuẩn",
+      "enabled": false
+    },
+    {
+      "id": "cong_ton_thu",
+      "name": "Công Tôn Thư",
+      "enabled": false
+    },
+    {
+      "id": "dua_be_dang_thuong",
+      "name": "Đứa bé đáng thương",
+      "enabled": false
+    },
+    {
+      "id": "pham_trong_yem",
+      "name": "Phạm Trọng Yêm",
+      "enabled": false
+    },
+    {
+      "id": "lay_nuoc_pha_tra",
+      "name": "Lấy nước pha trà",
+      "enabled": false
+    },
+    {
+      "id": "trinh_quan_chi",
+      "name": "Trịnh Quán Chi",
+      "enabled": false
+    },
+    {
+      "id": "giup_do_thon_dan",
+      "name": "Giúp đỡ Thôn dân",
+      "enabled": false
+    },
+    {
+      "id": "bach_hieu_sinh",
+      "name": "Bách Hiểu Sinh",
+      "enabled": false
+    },
+    {
+      "id": "thuoc_tinh_vu_khi",
+      "name": "Thuộc tính vũ khí",
+      "enabled": false
+    },
+    {
+      "id": "ha_hau_cam",
+      "name": "Hạ Hầu Cầm",
+      "enabled": false
+    },
+    {
+      "id": "phong_do_quy_thanh",
+      "name": "Phong Đô Quỷ Thành",
+      "enabled": false
+    },
+    {
+      "id": "thien_mon_tran",
+      "name": "Thiên Môn Trận",
+      "enabled": false
+    },
+    {
+      "id": "qua_phu_vien_tinh",
+      "name": "Quả Phụ Viễn Tinh",
+      "enabled": false
+    },
+    {
+      "id": "truong_anh",
+      "name": "Trương ảnh",
+      "enabled": false
+    },
+    {
+      "id": "duoi_ho_tri_benh",
+      "name": "Đuôi Hổ Trị Bệnh",
+      "enabled": false
+    }
+  ],
+  "unlock_storage_quest": false,
+  "stop_at_level_enabled": false,
+  "stop_at_level": 30,
+  "stop_at_reputation_enabled": false,
+  "stop_at_reputation": 300
+}

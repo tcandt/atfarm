@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "defaultAppId": "kht2",
+  "apps": [
+    {
+      "id": "vhtk2",
+      "name": "Võ Hiệp Truyền Kỳ II Mobile",
+      "package": "com.blackhole.jx2mobile",
+      "description": "Bản phát hành chính thức - Phiên bản Võ Hiệp Truyền Kỳ 2 Mobile",
+      "icon": "vhtk2.png",
+      "enabled": true
+    },
+    {
+      "id": "kht2",
+      "name": "Kiếm Hiệp Tình 2 Mobile",
+      "package": "com.tepaylink.kiemhieptinh2mobile",
+      "description": "Bản hồi ức chính thức Tepaylink - Kiếm Hiệp Tình 2 Mobile (x86)",
+      "icon": "kht2.png",
+      "enabled": true
+    }
+  ]
+}

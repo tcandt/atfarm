@@ -1,0 +1,20 @@
+{
+  "scenarioId": "nv-tanthu",
+  "name": "Chuỗi nhiệm vụ tân thủ",
+  "defaultSettings": {
+    "autoEquipStarterGear": true,
+    "claimLevel10Gift": true,
+    "skipLetterQuest": true,
+    "autoJoinFaction": true,
+    "targetFaction": "Võ Đang",
+    "targetRoute": "Tục Gia",
+    "goalLevel": 10
+  },
+  "questSequence": [
+    { "id": 1, "title": "Gặp Thôn Trưởng nhận lễ bao", "npc": "Thôn Trưởng", "verified": true },
+    { "id": 2, "title": "Mặc trang bị tân thủ (Vũ khí & Y phục)", "action": "equip_starter", "verified": true },
+    { "id": 3, "title": "Đối thoại Dã Tẩu - Thử thách bước đầu", "npc": "Dã Tẩu", "verified": true },
+    { "id": 4, "title": "Bỏ qua nhiệm vụ chuyển thư dài", "action": "skip_letter", "verified": true },
+    { "id": 5, "title": "Đạt cấp độ 10 và nhận thưởng", "goalLevel": 10, "action": "claim_level_gift", "verified": true }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "target": "com.blackhole.jx2mobile",
+  "inspection": {
+    "deviceSerial": "192.168.1.168:5555",
+    "architecture": "arm64-v8a",
+    "resolution": { "width": 960, "height": 540 }
+  },
+  "symbols": {
+    "auth": [],
+    "tasks": []
+  },
+  "runtimeState": {
+    "characterLevel": { "verified": true, "source": "verified_benchmark" },
+    "characterGold": { "verified": false, "status": "pending_capture" }
+  }
+}

@@ -5,6 +5,8 @@ use std::collections::HashMap;
 use std::io::{BufRead, BufReader, Write};
 use std::path::Path;
 use std::process::{Child, Command, Stdio};
+#[cfg(target_os = "windows")]
+use std::os::windows::process::CommandExt;
 use std::sync::{Arc, Mutex};
 
 pub const MAX_VISION_IPC_RESPONSE_BYTES: usize = 65_536;
@@ -201,7 +203,10 @@ impl SupervisedPythonVisionClient {
             ));
         }
 
-        let mut child = Command::new(&self.python_bin)
+        let mut cmd = Command::new(&self.python_bin);
+        #[cfg(target_os = "windows")]
+        cmd.creation_flags(0x08000000); // CREATE_NO_WINDOW
+        let mut child = cmd
             .arg(&self.worker_script)
             .arg("--ipc")
             .stdin(Stdio::piped())

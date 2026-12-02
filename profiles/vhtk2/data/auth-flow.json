@@ -1,0 +1,10 @@
+{
+  "scenarioId": "auth-flow",
+  "name": "Luồng đăng nhập Võ Hiệp Truyền Kỳ II",
+  "resolution": { "width": 960, "height": 540 },
+  "steps": [
+    { "step": 1, "name": "check_or_launch_app", "package": "com.blackhole.jx2mobile" },
+    { "step": 2, "name": "select_server", "confirmButtonCoords": { "x": 480, "y": 420 } },
+    { "step": 3, "name": "select_character", "startButtonCoords": { "x": 840, "y": 480 } }
+  ]
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "nv-chinhtuyen",
+    "title": "[NV] Chính tuyến",
+    "script": "scripts/nv-chinhtuyen.js",
+    "dataFile": "data/nv-chinhtuyen.json",
+    "enabled": false,
+    "priority": 1,
+    "hasConfig": true
+  },
+  {
+    "id": "nv-giftcode",
+    "title": "[NV] Gift Code",
+    "script": "scripts/nv-giftcode.js",
+    "dataFile": "data/nv-giftcode.json",
+    "enabled": false,
+    "priority": 2,
+    "hasConfig": true
+  },
+  {
+    "id": "nv-sumon",
+    "title": "[NV] Sư Môn",
+    "script": "scripts/nv-sumon.js",
+    "dataFile": "data/nv-sumon.json",
+    "enabled": false,
+    "priority": 3,
+    "hasConfig": true
+  },
+  {
+    "id": "nv-batnha-lon",
+    "title": "[NV] Trồng Cây Bát Nhã(lớn)",
+    "script": "scripts/nv-batnha-lon.js",
+    "dataFile": "data/nv-batnha-lon.json",
+    "enabled": false,
+    "priority": 4,
+    "hasConfig": true
+  },
+  {
+    "id": "nv-nop-chungthu",
+    "title": "[NV] Nộp Bát Nhã Chứng Thư",
+    "script": "scripts/nv-nop-chungthu.js",
+    "dataFile": "data/nv-nop-chungthu.json",
+    "enabled": false,
+    "priority": 5,
+    "hasConfig": true
+  },
+  {
+    "id": "nv-trong-hatgiong",
+    "title": "[NV] Trồng Hạt Giống",
+    "script": "scripts/nv-trong-hatgiong.js",
+    "dataFile": "data/nv-trong-hatgiong.json",
+    "enabled": false,
+    "priority": 6,
+    "hasConfig": true
+  },
+  {
+    "id": "td-theosau",
+    "title": "[TD] Theo sau",
+    "script": "scripts/td-theosau.js",
+    "dataFile": "data/td-theosau.json",
+    "enabled": false,
+    "priority": 7,
+    "hasConfig": true
+  },
+  {
+    "id": "nv-thuonghoi",
+    "title": "[NV] Thương Hội",
+    "script": "scripts/nv-thuonghoi.js",
+    "dataFile": "data/nv-thuonghoi.json",
+    "enabled": false,
+    "priority": 8,
+    "hasConfig": true
+  },
+  {
+    "id": "nv-hanhcuoc",
+    "title": "[NV] Hành Cước Thương Nhân",
+    "script": "scripts/nv-hanhcuoc.js",
+    "dataFile": "data/nv-hanhcuoc.json",
+    "enabled": false,
+    "priority": 9,
+    "hasConfig": true
+  },
+  {
+    "id": "nv-phu",
+    "title": "[NV] Nhiệm vụ phụ",
+    "script": "scripts/nv-phu.js",
+    "dataFile": "data/nv-phu.json",
+    "enabled": false,
+    "priority": 10,
+    "hasConfig": true
+  },
+  {
+    "id": "hd-yentiec",
+    "title": "[HĐ] Yến Tiệc Thịt Nướng",
+    "script": "scripts/hd-yentiec.js",
+    "dataFile": "data/hd-yentiec.json",
+    "enabled": false,
+    "priority": 11,
+    "hasConfig": true
+  },
+  {
+    "id": "hd-satthu",
+    "title": "[HĐ] Nhiệm vụ Sát Thủ",
+    "script": "scripts/hd-satthu.js",
+    "dataFile": "data/hd-satthu.json",
+    "enabled": false,
+    "priority": 12,
+    "hasConfig": true
+  },
+  {
+    "id": "hd-cuoituan",
+    "title": "[HĐ] Hoạt động cuối tuần",
+    "script": "scripts/hd-cuoituan.js",
+    "dataFile": "data/hd-cuoituan.json",
+    "enabled": false,
+    "priority": 13,
+    "hasConfig": false
+  },
+  {
+    "id": "td-giaodich-gui",
+    "title": "[TD] Giao Dịch(Gửi)",
+    "script": "scripts/td-giaodich-gui.js",
+    "dataFile": "data/td-giaodich-gui.json",
+    "enabled": false,
+    "priority": 14,
+    "hasConfig": true
+  },
+  {
+    "id": "td-giaodich-nhan",
+    "title": "[TD] Giao Dịch(Nhận)",
+    "script": "scripts/td-giaodich-nhan.js",
+    "dataFile": "data/td-giaodich-nhan.json",
+    "enabled": false,
+    "priority": 15,
+    "hasConfig": true
+  },
+  {
+    "id": "sk-hailoc",
+    "title": "[SK] Hái Lộc đầu năm",
+    "script": "scripts/sk-hailoc.js",
+    "dataFile": "data/sk-hailoc.json",
+    "enabled": false,
+    "priority": 16,
+    "hasConfig": false
+  },
+  {
+    "id": "nhat-tui-batnha",
+    "title": "Nhặt túi Bát Nhã",
+    "script": "scripts/nhat-tui-batnha.js",
+    "dataFile": "data/nhat-tui-batnha.json",
+    "enabled": false,
+    "priority": 17,
+    "hasConfig": true
+  },
+  {
+    "id": "sk-tichluy-online",
+    "title": "[SK] Tích lũy Online",
+    "script": "scripts/sk-tichluy-online.js",
+    "dataFile": "data/sk-tichluy-online.json",
+    "enabled": false,
+    "priority": 18,
+    "hasConfig": false
+  },
+  {
+    "id": "nangcap-kynang",
+    "title": "Nâng cấp kỹ năng",
+    "script": "scripts/nangcap-kynang.js",
+    "dataFile": "data/nangcap-kynang.json",
+    "enabled": false,
+    "priority": 19,
+    "hasConfig": true
+  },
+  {
+    "id": "danhquai-train",
+    "title": "Đánh quái (Train)",
+    "script": "scripts/danhquai-train.js",
+    "dataFile": "data/danhquai-train.json",
+    "enabled": false,
+    "priority": 20,
+    "hasConfig": true
+  }
+]

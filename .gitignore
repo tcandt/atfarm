@@ -1,7 +1,7 @@
 # Git ignore rules for ATFarm (ATF-14-05 / Section 11)
-/target/
-/node_modules/
-/dist/
+target/
+node_modules/
+dist/
 /artifacts/
 /research/vhtk2/pulled_apk/
 /research/vhtk2/extracted/

@@ -1,3 +1,8 @@
+pub mod emulator_manager;
+pub mod ldplayer;
+pub mod profile_store;
+pub mod runner;
+
 use atfarm_capture::CapturePipeline;
 use atfarm_contracts::{
     AppSettings, DeviceRecord, GoldHistoryEntry, IntentMutationResult, RuntimeSnapshot,
@@ -10,14 +15,30 @@ use atfarm_task_engine::SystemClock;
 use atfarm_vision_client::SupervisedPythonVisionClient;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
+use tokio::sync::mpsc;
+
+pub use emulator_manager::{EmulatorDevice, EmulatorManager};
+pub use ldplayer::{LdInstanceInfo, LdPlayerController, LdPlayerSettings};
+pub use profile_store::{
+    AccountDetails, AccountsConfig, AppProfile, AppRegistry, CoordEntry, FactionManifest,
+    NvBatNhaLonConfig, NvBnctConfig, NvChinhTuyenConfig, NvPhuConfig, NvSuMonConfig,
+    ProfileStore, SectDefinition, SideQuestItem, TenSectSupportConfig,
+};
+pub use runner::{RunnerLogEvent, ScenarioRunner, TaskCustomOptions};
 
 #[derive(Clone)]
 pub struct DesktopAppHost {
     pub runtime: AtfarmRuntimeService,
+    pub profile_store: Arc<ProfileStore>,
+    pub emulator_manager: Arc<EmulatorManager>,
+    pub scenario_runner: Arc<ScenarioRunner>,
 }
 
 impl DesktopAppHost {
-    pub fn initialize_default(data_dir: impl Into<PathBuf>) -> Result<Self, ServiceError> {
+    pub fn initialize_default(
+        data_dir: impl Into<PathBuf>,
+        log_sender: mpsc::UnboundedSender<RunnerLogEvent>,
+    ) -> Result<Self, ServiceError> {
         let root = data_dir.into();
         let db_path = root.join("atfarm.db");
         let evidence_dir = root.join("evidence");
@@ -31,7 +52,22 @@ impl DesktopAppHost {
         let clock = Arc::new(SystemClock);
         let capture = CapturePipeline::new(&evidence_dir, 2, 500 * 1024 * 1024);
         let runtime = AtfarmRuntimeService::new(store, adb, vision, clock, capture)?;
-        Ok(Self { runtime })
+
+        let profile_store = Arc::new(ProfileStore::new());
+        let ld_settings = profile_store.get_ldplayer_settings();
+        let emulator_manager = Arc::new(EmulatorManager::new_with_ld(ld_settings.custom_path.as_deref()));
+        let scenario_runner = Arc::new(ScenarioRunner::new(
+            (*profile_store).clone(),
+            (*emulator_manager).clone(),
+            log_sender,
+        ));
+
+        Ok(Self {
+            runtime,
+            profile_store,
+            emulator_manager,
+            scenario_runner,
+        })
     }
 
     /// Dispatches a typed local IPC invocation from the desktop UI, enforcing capability allowlist (Section 05, ATF-22-02, ATF-V5-12).
@@ -41,6 +77,76 @@ impl DesktopAppHost {
         params: serde_json::Value,
         correlation_id: &str,
     ) -> Result<serde_json::Value, ServiceError> {
+        // Multi-Profile & State-Driven Extensions
+        match method {
+            "get_profile_registry" => {
+                let reg = self
+                    .profile_store
+                    .get_registry()
+                    .map_err(|e| ServiceError::new("REGISTRY_ERROR", e, false, correlation_id))?;
+                return Ok(serde_json::to_value(reg).unwrap_or_default());
+            }
+            "load_app_profile" => {
+                let app_id = params
+                    .get("appId")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("kht2");
+                let profile = self
+                    .profile_store
+                    .get_app_profile(app_id)
+                    .map_err(|e| ServiceError::new("PROFILE_ERROR", e, false, correlation_id))?;
+                return Ok(serde_json::to_value(profile).unwrap_or_default());
+            }
+            "get_accounts_config" => {
+                let app_id = params
+                    .get("appId")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("kht2");
+                let accounts = self
+                    .profile_store
+                    .get_accounts(app_id)
+                    .map_err(|e| ServiceError::new("ACCOUNTS_ERROR", e, false, correlation_id))?;
+                return Ok(serde_json::to_value(accounts).unwrap_or_default());
+            }
+            "save_accounts_config" => {
+                let app_id = params
+                    .get("appId")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("kht2");
+                let config: AccountsConfig = serde_json::from_value(
+                    params.get("config").cloned().unwrap_or_default(),
+                )
+                .map_err(|e| ServiceError::new("INVALID_ACCOUNT_PAYLOAD", e.to_string(), false, correlation_id))?;
+                self.profile_store
+                    .save_accounts(app_id, &config)
+                    .map_err(|e| ServiceError::new("SAVE_ACCOUNT_ERROR", e, false, correlation_id))?;
+                return Ok(serde_json::json!({ "success": true }));
+            }
+            "get_factions_list" => {
+                let app_id = params
+                    .get("appId")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("kht2");
+                let factions = self
+                    .profile_store
+                    .get_factions(app_id)
+                    .map_err(|e| ServiceError::new("FACTIONS_ERROR", e, false, correlation_id))?;
+                return Ok(serde_json::to_value(factions).unwrap_or_default());
+            }
+            "get_telemetry_data" => {
+                let app_id = params
+                    .get("appId")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("kht2");
+                let telem = self
+                    .profile_store
+                    .get_telemetry(app_id)
+                    .map_err(|e| ServiceError::new("TELEMETRY_ERROR", e, false, correlation_id))?;
+                return Ok(telem);
+            }
+            _ => {}
+        }
+
         validate_ipc_method_allowed(method, correlation_id)?;
 
         match method {
