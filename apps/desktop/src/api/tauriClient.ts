@@ -1,5 +1,12 @@
 // Typed IPC client with runtime Tauri detection & mock fallback for browser preview
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import type {
+  DeviceLogEntry,
+  DeviceRuntimeView,
+  InstanceProfile,
+} from "../contracts";
 
 export interface AppSummary {
   id: string;
@@ -616,7 +623,7 @@ const mockProfiles: Record<string, AppProfile> = {
       { id: "nv-chinhtuyen", title: "[NV] Chính tuyến", script: "scripts/nv-chinhtuyen.js", dataFile: "data/nv-chinhtuyen.json", enabled: false, priority: 1, hasConfig: true },
       { id: "nv-giftcode", title: "[NV] Gift Code", script: "scripts/nv-giftcode.js", dataFile: "data/nv-giftcode.json", enabled: false, priority: 2, hasConfig: true },
       { id: "nv-sumon", title: "[NV] Sư Môn", script: "scripts/nv-sumon.js", dataFile: "data/nv-sumon.json", enabled: false, priority: 3, hasConfig: true },
-      { id: "nv-batnha-lon", title: "[NV] Trồng Cây Bát Nhã(lớn)", script: "scripts/nv-batnha-lon.js", dataFile: "data/nv-batnha-lon.json", enabled: false, priority: 4, hasConfig: true },
+      { id: "nv-batnha-lon", title: "[NV] Trồng Cây Bát Nhã (lớn)", script: "scripts/nv-batnha-lon.js", dataFile: "data/nv-batnha-lon.json", enabled: false, priority: 4, hasConfig: true },
       { id: "nv-nop-chungthu", title: "[NV] Nộp Bát Nhã Chứng Thư", script: "scripts/nv-nop-chungthu.js", dataFile: "data/nv-nop-chungthu.json", enabled: false, priority: 5, hasConfig: true },
       { id: "nv-trong-hatgiong", title: "[NV] Trồng Hạt Giống", script: "scripts/nv-trong-hatgiong.js", dataFile: "data/nv-trong-hatgiong.json", enabled: false, priority: 6, hasConfig: true },
       { id: "td-theosau", title: "[TD] Theo sau", script: "scripts/td-theosau.js", dataFile: "data/td-theosau.json", enabled: false, priority: 7, hasConfig: true },
@@ -626,8 +633,8 @@ const mockProfiles: Record<string, AppProfile> = {
       { id: "hd-yentiec", title: "[HĐ] Yến Tiệc Thịt Nướng", script: "scripts/hd-yentiec.js", dataFile: "data/hd-yentiec.json", enabled: false, priority: 11, hasConfig: true },
       { id: "hd-satthu", title: "[HĐ] Nhiệm vụ Sát Thủ", script: "scripts/hd-satthu.js", dataFile: "data/hd-satthu.json", enabled: false, priority: 12, hasConfig: true },
       { id: "hd-cuoituan", title: "[HĐ] Hoạt động cuối tuần", script: "scripts/hd-cuoituan.js", dataFile: "data/hd-cuoituan.json", enabled: false, priority: 13, hasConfig: false },
-      { id: "td-giaodich-gui", title: "[TD] Giao Dịch(Gửi)", script: "scripts/td-giaodich-gui.js", dataFile: "data/td-giaodich-gui.json", enabled: false, priority: 14, hasConfig: true },
-      { id: "td-giaodich-nhan", title: "[TD] Giao Dịch(Nhận)", script: "scripts/td-giaodich-nhan.js", dataFile: "data/td-giaodich-nhan.json", enabled: false, priority: 15, hasConfig: true },
+      { id: "td-giaodich-gui", title: "[TD] Giao Dịch (Gửi)", script: "scripts/td-giaodich-gui.js", dataFile: "data/td-giaodich-gui.json", enabled: false, priority: 14, hasConfig: true },
+      { id: "td-giaodich-nhan", title: "[TD] Giao Dịch (Nhận)", script: "scripts/td-giaodich-nhan.js", dataFile: "data/td-giaodich-nhan.json", enabled: false, priority: 15, hasConfig: true },
       { id: "sk-hailoc", title: "[SK] Hái Lộc đầu năm", script: "scripts/sk-hailoc.js", dataFile: "data/sk-hailoc.json", enabled: false, priority: 16, hasConfig: false },
       { id: "nhat-tui-batnha", title: "Nhặt túi Bát Nhã", script: "scripts/nhat-tui-batnha.js", dataFile: "data/nhat-tui-batnha.json", enabled: false, priority: 17, hasConfig: true },
       { id: "sk-tichluy-online", title: "[SK] Tích lũy Online", script: "scripts/sk-tichluy-online.js", dataFile: "data/sk-tichluy-online.json", enabled: false, priority: 18, hasConfig: false },
@@ -650,7 +657,7 @@ const mockProfiles: Record<string, AppProfile> = {
       { id: "nv-chinhtuyen", title: "[NV] Chính tuyến", script: "scripts/nv-chinhtuyen.js", dataFile: "data/nv-chinhtuyen.json", enabled: false, priority: 1, hasConfig: true },
       { id: "nv-giftcode", title: "[NV] Gift Code", script: "scripts/nv-giftcode.js", dataFile: "data/nv-giftcode.json", enabled: false, priority: 2, hasConfig: true },
       { id: "nv-sumon", title: "[NV] Sư Môn", script: "scripts/nv-sumon.js", dataFile: "data/nv-sumon.json", enabled: false, priority: 3, hasConfig: true },
-      { id: "nv-batnha-lon", title: "[NV] Trồng Cây Bát Nhã(lớn)", script: "scripts/nv-batnha-lon.js", dataFile: "data/nv-batnha-lon.json", enabled: false, priority: 4, hasConfig: true },
+      { id: "nv-batnha-lon", title: "[NV] Trồng Cây Bát Nhã (lớn)", script: "scripts/nv-batnha-lon.js", dataFile: "data/nv-batnha-lon.json", enabled: false, priority: 4, hasConfig: true },
       { id: "nv-nop-chungthu", title: "[NV] Nộp Bát Nhã Chứng Thư", script: "scripts/nv-nop-chungthu.js", dataFile: "data/nv-nop-chungthu.json", enabled: false, priority: 5, hasConfig: true },
       { id: "nv-trong-hatgiong", title: "[NV] Trồng Hạt Giống", script: "scripts/nv-trong-hatgiong.js", dataFile: "data/nv-trong-hatgiong.json", enabled: false, priority: 6, hasConfig: true },
       { id: "td-theosau", title: "[TD] Theo sau", script: "scripts/td-theosau.js", dataFile: "data/td-theosau.json", enabled: false, priority: 7, hasConfig: true },
@@ -660,8 +667,8 @@ const mockProfiles: Record<string, AppProfile> = {
       { id: "hd-yentiec", title: "[HĐ] Yến Tiệc Thịt Nướng", script: "scripts/hd-yentiec.js", dataFile: "data/hd-yentiec.json", enabled: false, priority: 11, hasConfig: true },
       { id: "hd-satthu", title: "[HĐ] Nhiệm vụ Sát Thủ", script: "scripts/hd-satthu.js", dataFile: "data/hd-satthu.json", enabled: false, priority: 12, hasConfig: true },
       { id: "hd-cuoituan", title: "[HĐ] Hoạt động cuối tuần", script: "scripts/hd-cuoituan.js", dataFile: "data/hd-cuoituan.json", enabled: false, priority: 13, hasConfig: false },
-      { id: "td-giaodich-gui", title: "[TD] Giao Dịch(Gửi)", script: "scripts/td-giaodich-gui.js", dataFile: "data/td-giaodich-gui.json", enabled: false, priority: 14, hasConfig: true },
-      { id: "td-giaodich-nhan", title: "[TD] Giao Dịch(Nhận)", script: "scripts/td-giaodich-nhan.js", dataFile: "data/td-giaodich-nhan.json", enabled: false, priority: 15, hasConfig: true },
+      { id: "td-giaodich-gui", title: "[TD] Giao Dịch (Gửi)", script: "scripts/td-giaodich-gui.js", dataFile: "data/td-giaodich-gui.json", enabled: false, priority: 14, hasConfig: true },
+      { id: "td-giaodich-nhan", title: "[TD] Giao Dịch (Nhận)", script: "scripts/td-giaodich-nhan.js", dataFile: "data/td-giaodich-nhan.json", enabled: false, priority: 15, hasConfig: true },
       { id: "sk-hailoc", title: "[SK] Hái Lộc đầu năm", script: "scripts/sk-hailoc.js", dataFile: "data/sk-hailoc.json", enabled: false, priority: 16, hasConfig: false },
       { id: "nhat-tui-batnha", title: "Nhặt túi Bát Nhã", script: "scripts/nhat-tui-batnha.js", dataFile: "data/nhat-tui-batnha.json", enabled: false, priority: 17, hasConfig: true },
       { id: "sk-tichluy-online", title: "[SK] Tích lũy Online", script: "scripts/sk-tichluy-online.js", dataFile: "data/sk-tichluy-online.json", enabled: false, priority: 18, hasConfig: false },
@@ -671,8 +678,15 @@ const mockProfiles: Record<string, AppProfile> = {
   },
 };
 
+function hasTauriInternals(): boolean {
+  if (typeof window === "undefined") return false;
+  const w = window as any;
+  return Boolean(w.__TAURI_INTERNALS__ || w.__TAURI__);
+}
+
 function getTauriInvoke(): ((cmd: string, args?: any) => Promise<any>) | null {
-  const w = typeof window !== "undefined" ? (window as any) : null;
+  if (!hasTauriInternals()) return null;
+  const w = window as any;
   if (w?.__TAURI__?.core?.invoke) {
     return w.__TAURI__.core.invoke;
   }
@@ -680,6 +694,39 @@ function getTauriInvoke(): ((cmd: string, args?: any) => Promise<any>) | null {
     return w.__TAURI__.invoke;
   }
   return invoke;
+}
+
+function subscribeTauriEvent<T>(
+  eventName: string,
+  callback: (payload: T) => void
+): () => void {
+  if (!hasTauriInternals()) return () => {};
+  let unlistenFn: (() => void) | null = null;
+  let disposed = false;
+
+  const w = window as any;
+  const register = w.__TAURI__?.event?.listen
+    ? w.__TAURI__.event.listen(eventName, (e: any) => {
+        if (!disposed && e?.payload !== undefined) callback(e.payload as T);
+      })
+    : listen<T>(eventName, (e) => {
+        if (!disposed && e?.payload !== undefined) callback(e.payload);
+      });
+
+  Promise.resolve(register)
+    .then((u) => {
+      if (disposed) {
+        if (typeof u === "function") u();
+      } else {
+        unlistenFn = typeof u === "function" ? u : null;
+      }
+    })
+    .catch((err) => console.warn(`listen(${eventName}) error:`, err));
+
+  return () => {
+    disposed = true;
+    if (unlistenFn) unlistenFn();
+  };
 }
 
 export const tauriClient = {
@@ -855,6 +902,14 @@ export const tauriClient = {
   },
 
   async winMinimize(): Promise<void> {
+    if (hasTauriInternals()) {
+      try {
+        await getCurrentWindow().minimize();
+        return;
+      } catch (e) {
+        console.warn("getCurrentWindow().minimize() failed, trying IPC command:", e);
+      }
+    }
     const inv = getTauriInvoke();
     if (inv) {
       try {
@@ -863,16 +918,19 @@ export const tauriClient = {
       } catch (e) {
         console.warn("win_minimize error, falling back to window_minimize:", e);
       }
-      try {
-        await inv("window_minimize");
-      } catch (e) {
-        console.error("window_minimize error:", e);
-        throw e;
-      }
+      await inv("window_minimize");
     }
   },
 
   async winToggleMaximize(): Promise<void> {
+    if (hasTauriInternals()) {
+      try {
+        await getCurrentWindow().toggleMaximize();
+        return;
+      } catch (e) {
+        console.warn("getCurrentWindow().toggleMaximize() failed, trying IPC command:", e);
+      }
+    }
     const inv = getTauriInvoke();
     if (inv) {
       try {
@@ -881,12 +939,7 @@ export const tauriClient = {
       } catch (e) {
         console.warn("win_toggle_maximize error, falling back to window_toggle_maximize:", e);
       }
-      try {
-        await inv("window_toggle_maximize");
-      } catch (e) {
-        console.error("window_toggle_maximize error:", e);
-        throw e;
-      }
+      await inv("window_toggle_maximize");
     }
   },
 
@@ -900,18 +953,12 @@ export const tauriClient = {
         console.warn("win_close_or_exit error, falling back:", e);
       }
       if (mode === "launcher") {
-        try {
-          await inv("app_exit");
-        } catch (e) {
-          console.error("app_exit error:", e);
-        }
-      } else {
-        try {
-          await inv("window_close");
-        } catch (e) {
-          console.error("window_close error:", e);
-        }
+        await inv("app_exit");
+        return;
       }
+    }
+    if (hasTauriInternals() && mode === "launcher") {
+      await getCurrentWindow().close();
     }
   },
 
@@ -1256,18 +1303,193 @@ export const tauriClient = {
   },
 
   onRunnerLog(callback: (log: RunnerLogEvent) => void): () => void {
-    const w = window as any;
-    if (w.__TAURI__?.event?.listen) {
-      let unlisten: any = null;
-      w.__TAURI__.event.listen("runner_log", (e: any) => {
-        if (e.payload) callback(e.payload);
-      }).then((u: any) => {
-        unlisten = u;
-      });
-      return () => {
-        if (unlisten) unlisten();
-      };
+    return subscribeTauriEvent<RunnerLogEvent>("runner_log", callback);
+  },
+
+  // =========================================================================
+  // SPEC_01 Standard 8 IPC Commands & 4 Events (Section 7.3)
+  // =========================================================================
+
+  async scanDevices(appId: string): Promise<DeviceRuntimeView[]> {
+    const inv = getTauriInvoke();
+    if (inv) {
+      return await inv("scan_devices", { app_id: appId });
     }
-    return () => {};
+    const now = Date.now();
+    return [
+      {
+        device_id: "ld-0",
+        ld_index: 0,
+        display_name: "LDPlayer",
+        enabled: false,
+        state: "OFFLINE",
+        powered_on: false,
+        status_text: "OFFLINE",
+        latest_log_line: null,
+        active_task_id: null,
+        updated_at_ms: now,
+      },
+      {
+        device_id: "ld-1",
+        ld_index: 1,
+        display_name: "LDPlayer-1",
+        enabled: false,
+        state: "OFFLINE",
+        powered_on: false,
+        status_text: "OFFLINE",
+        latest_log_line: null,
+        active_task_id: null,
+        updated_at_ms: now,
+      },
+    ];
+  },
+
+  async toggleDeviceEnabled(
+    appId: string,
+    deviceId: string,
+    enabled: boolean
+  ): Promise<DeviceRuntimeView> {
+    const inv = getTauriInvoke();
+    if (inv) {
+      return await inv("toggle_device_enabled", {
+        app_id: appId,
+        device_id: deviceId,
+        enabled,
+      });
+    }
+    return {
+      device_id: deviceId,
+      ld_index: Number(deviceId.replace("ld-", "")) || 0,
+      display_name: deviceId === "ld-0" ? "LDPlayer" : `LDPlayer-${deviceId.replace("ld-", "")}`,
+      enabled,
+      state: enabled ? "WAITING_FOR_TASK" : "PAUSED",
+      powered_on: false,
+      status_text: enabled ? "Chờ chọn NV" : "Tạm dừng",
+      latest_log_line: enabled
+        ? "Đã bật tài khoản — đang chờ chọn ít nhất 1 nhiệm vụ để bắt đầu."
+        : "Người dùng đã bỏ chọn — tạm dừng an toàn (giữ nguyên giả lập).",
+      active_task_id: null,
+      updated_at_ms: Date.now(),
+    };
+  },
+
+  async toggleAllDevices(
+    appId: string,
+    enabled: boolean
+  ): Promise<DeviceRuntimeView[]> {
+    const inv = getTauriInvoke();
+    if (inv) {
+      return await inv("toggle_all_devices", { app_id: appId, enabled });
+    }
+    const list = await this.scanDevices(appId);
+    return list.map((d) => ({
+      ...d,
+      enabled,
+      state: enabled ? "WAITING_FOR_TASK" : "PAUSED",
+      status_text: enabled ? "Chờ chọn NV" : "Tạm dừng",
+      updated_at_ms: Date.now(),
+    }));
+  },
+
+  async toggleInstanceTask(
+    appId: string,
+    deviceId: string,
+    taskId: string,
+    enabled: boolean
+  ): Promise<DeviceRuntimeView> {
+    const inv = getTauriInvoke();
+    if (inv) {
+      return await inv("toggle_instance_task", {
+        app_id: appId,
+        device_id: deviceId,
+        task_id: taskId,
+        enabled,
+      });
+    }
+    return {
+      device_id: deviceId,
+      ld_index: Number(deviceId.replace("ld-", "")) || 0,
+      display_name: deviceId === "ld-0" ? "LDPlayer" : `LDPlayer-${deviceId.replace("ld-", "")}`,
+      enabled: false,
+      state: "OFFLINE",
+      powered_on: false,
+      status_text: "OFFLINE",
+      latest_log_line: null,
+      active_task_id: enabled ? taskId : null,
+      updated_at_ms: Date.now(),
+    };
+  },
+
+  async getInstanceProfile(
+    appId: string,
+    deviceId: string
+  ): Promise<InstanceProfile> {
+    const inv = getTauriInvoke();
+    if (inv) {
+      return await inv("get_instance_profile", {
+        app_id: appId,
+        device_id: deviceId,
+      });
+    }
+    const profile = mockProfiles[appId] || mockProfiles.kht2;
+    return {
+      schema_version: 1,
+      app_id: appId,
+      device_id: deviceId,
+      ld_index: Number(deviceId.replace("ld-", "")) || 0,
+      display_name: deviceId === "ld-0" ? "LDPlayer" : `LDPlayer-${deviceId.replace("ld-", "")}`,
+      enabled: false,
+      tasks: profile.scenarios.map((s) => ({
+        task_id: s.id,
+        enabled: false,
+        status: "NOT_STARTED",
+      })),
+      extensions: {},
+    };
+  },
+
+  async arrangeEmulatorWindows(): Promise<string> {
+    const inv = getTauriInvoke();
+    if (inv) {
+      return await inv("arrange_emulator_windows", {});
+    }
+    return "[LDPlayer] Đã sắp xếp cửa sổ theo lưới màn hình (Mock).";
+  },
+
+  async getDeviceLogs(
+    deviceId?: string,
+    limit?: number
+  ): Promise<DeviceLogEntry[]> {
+    const inv = getTauriInvoke();
+    if (inv) {
+      return await inv("get_device_logs", {
+        device_id: deviceId ?? null,
+        limit: limit ?? null,
+      });
+    }
+    return [];
+  },
+
+  async clearDeviceLogs(deviceId?: string): Promise<void> {
+    const inv = getTauriInvoke();
+    if (inv) {
+      await inv("clear_device_logs", { device_id: deviceId ?? null });
+    }
+  },
+
+  onDeviceStateChanged(callback: (view: DeviceRuntimeView) => void): () => void {
+    return subscribeTauriEvent<DeviceRuntimeView>("device:state-changed", callback);
+  },
+
+  onDeviceListUpdated(callback: (views: DeviceRuntimeView[]) => void): () => void {
+    return subscribeTauriEvent<DeviceRuntimeView[]>("device:list-updated", callback);
+  },
+
+  onLogEntry(callback: (entry: DeviceLogEntry) => void): () => void {
+    return subscribeTauriEvent<DeviceLogEntry>("log:entry", callback);
+  },
+
+  onLogEntryUpdated(callback: (entry: DeviceLogEntry) => void): () => void {
+    return subscribeTauriEvent<DeviceLogEntry>("log:entry-updated", callback);
   },
 };

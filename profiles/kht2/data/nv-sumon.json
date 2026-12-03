@@ -13,5 +13,5 @@
   "change_wolf_coord_enabled": false,
   "change_wolf_coord_sec": 45,
   "cancel_on_monster_enabled": false,
-  "blacklist_monsters": ["Cô Lâu đao thủ", "Cô Lâu thương thủ"]
+  "blacklist_monsters": []
 }

@@ -6,11 +6,20 @@ interface WindowControlsProps {
   isLauncher?: boolean;
 }
 
+/**
+ * Tauri v2 reliable Window Controls (Minimize, Maximize/Restore, Close).
+ * Strictly isolated outside `data-tauri-drag-region` with `no-drag` and `stopPropagation`
+ * so native drag regions never intercept button clicks (SPEC_01 E2E-01).
+ */
 export const WindowControls: React.FC<WindowControlsProps> = ({
   onClose,
   isLauncher = false,
 }) => {
   const [isCloseHovered, setIsCloseHovered] = React.useState(false);
+
+  const stopDragPropagation = (e: React.MouseEvent) => {
+    e.stopPropagation();
+  };
 
   const handleMinimize = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -47,6 +56,8 @@ export const WindowControls: React.FC<WindowControlsProps> = ({
 
   return (
     <div
+      data-testid="window-controls"
+      onMouseDown={stopDragPropagation}
       style={{
         display: "flex",
         alignItems: "stretch",
@@ -58,7 +69,9 @@ export const WindowControls: React.FC<WindowControlsProps> = ({
       <button
         type="button"
         data-testid="btn-win-minimize"
+        aria-label="Thu nhỏ cửa sổ"
         title="Hạ xuống Taskbar (Minimize)"
+        onMouseDown={stopDragPropagation}
         onClick={handleMinimize}
         style={{
           width: "36px",
@@ -75,7 +88,10 @@ export const WindowControls: React.FC<WindowControlsProps> = ({
           transition: "background 0.15s ease",
           WebkitAppRegion: "no-drag",
         } as React.CSSProperties}
-        onMouseEnter={(e) => (e.currentTarget.style.background = "var(--atf-hover-bg, rgba(128,128,128,0.15))")}
+        onMouseEnter={(e) =>
+          (e.currentTarget.style.background =
+            "var(--atf-hover-bg, rgba(128,128,128,0.15))")
+        }
         onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
       >
         &#8212;
@@ -85,7 +101,9 @@ export const WindowControls: React.FC<WindowControlsProps> = ({
       <button
         type="button"
         data-testid="btn-win-maximize"
+        aria-label="Phóng to hoặc khôi phục cửa sổ"
         title="Phóng to / Thu nhỏ (Maximize)"
+        onMouseDown={stopDragPropagation}
         onClick={handleToggleMaximize}
         style={{
           width: "36px",
@@ -102,7 +120,10 @@ export const WindowControls: React.FC<WindowControlsProps> = ({
           transition: "background 0.15s ease",
           WebkitAppRegion: "no-drag",
         } as React.CSSProperties}
-        onMouseEnter={(e) => (e.currentTarget.style.background = "var(--atf-hover-bg, rgba(128,128,128,0.15))")}
+        onMouseEnter={(e) =>
+          (e.currentTarget.style.background =
+            "var(--atf-hover-bg, rgba(128,128,128,0.15))")
+        }
         onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
       >
         &#9633;
@@ -112,7 +133,13 @@ export const WindowControls: React.FC<WindowControlsProps> = ({
       <button
         type="button"
         data-testid="btn-win-close"
-        title={isLauncher ? "Thoát hoàn toàn ứng dụng" : "Đóng bảng điều khiển (Về Launcher)"}
+        aria-label="Đóng cửa sổ"
+        title={
+          isLauncher
+            ? "Thoát hoàn toàn ứng dụng"
+            : "Đóng bảng điều khiển (Về Launcher)"
+        }
+        onMouseDown={stopDragPropagation}
         onClick={handleClose}
         onMouseEnter={() => setIsCloseHovered(true)}
         onMouseLeave={() => setIsCloseHovered(false)}

@@ -43,9 +43,8 @@ export const AppLauncher: React.FC<AppLauncherProps> = ({
         border: "1px solid var(--atf-border)",
       }}
     >
-      {/* Top Header with Drag Region & 3 Window Control Buttons */}
+      {/* Top Header with Strictly Separated Drag Region & 3 Window Control Buttons */}
       <header
-        data-tauri-drag-region
         style={{
           height: "38px",
           display: "flex",
@@ -54,13 +53,19 @@ export const AppLauncher: React.FC<AppLauncherProps> = ({
           padding: "0 0 0 14px",
           borderBottom: "1px solid var(--atf-border)",
           background: "var(--atf-title-bg, #ffffff)",
-          WebkitAppRegion: "drag",
           cursor: "default",
-        } as React.CSSProperties}
+        }}
       >
         <div
           data-tauri-drag-region
-          style={{ display: "flex", alignItems: "center", gap: "10px" }}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "10px",
+            flex: 1,
+            height: "100%",
+            WebkitAppRegion: "drag",
+          } as React.CSSProperties}
         >
           <span
             style={{

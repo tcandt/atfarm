@@ -28,7 +28,7 @@
   },
   {
     "id": "nv-batnha-lon",
-    "title": "[NV] Trồng Cây Bát Nhã(lớn)",
+    "title": "[NV] Trồng Cây Bát Nhã (lớn)",
     "script": "scripts/nv-batnha-lon.js",
     "dataFile": "data/nv-batnha-lon.json",
     "enabled": false,
@@ -118,7 +118,7 @@
   },
   {
     "id": "td-giaodich-gui",
-    "title": "[TD] Giao Dịch(Gửi)",
+    "title": "[TD] Giao Dịch (Gửi)",
     "script": "scripts/td-giaodich-gui.js",
     "dataFile": "data/td-giaodich-gui.json",
     "enabled": false,
@@ -127,7 +127,7 @@
   },
   {
     "id": "td-giaodich-nhan",
-    "title": "[TD] Giao Dịch(Nhận)",
+    "title": "[TD] Giao Dịch (Nhận)",
     "script": "scripts/td-giaodich-nhan.js",
     "dataFile": "data/td-giaodich-nhan.json",
     "enabled": false,

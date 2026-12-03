@@ -1,3 +1,8 @@
+pub mod device_log_hub;
+pub use device_log_hub::{
+    current_epoch_ms, DeviceLogHub, DeviceLogHubConfig, LogHubEvent,
+};
+
 use atfarm_contracts::{EventEnvelope, ServiceError};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};

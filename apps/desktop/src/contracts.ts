@@ -1,4 +1,126 @@
 // Domain contracts & deterministic local service adapter for ATFarm Compact V5 (Section 05 & Section 17)
+// Synchronized 1-1 with crates/contracts/src/{device.rs, logging.rs} (SPEC_01)
+
+export type DeviceState =
+  | "OFFLINE"
+  | "WAITING_FOR_TASK"
+  | "WAITING_LAUNCH_SLOT"
+  | "LAUNCHING_EMULATOR"
+  | "CHECKING_ADB"
+  | "WAITING_ANDROID_BOOT"
+  | "CHECKING_ROOT_AND_APP"
+  | "READY_MONITORING"
+  | "RUNNING"
+  | "PAUSING"
+  | "PAUSED"
+  | "NEEDS_ATTENTION"
+  | "ERROR";
+
+export interface EmulatorRecord {
+  device_id: string;
+  ld_index: number;
+  display_name: string;
+  powered_on: boolean;
+  pid: number | null;
+  top_hwnd: number | null;
+  adb_serial: string | null;
+}
+
+export interface DeviceRuntimeView {
+  device_id: string;
+  ld_index: number;
+  display_name: string;
+  enabled: boolean;
+  state: DeviceState;
+  powered_on: boolean;
+  status_text: string;
+  latest_log_line: string | null;
+  active_task_id: string | null;
+  updated_at_ms: number;
+}
+
+export interface InstanceTaskToggle {
+  task_id: string;
+  enabled: boolean;
+  status: string; // "NOT_STARTED" | "RUNNING" | "DONE" | "PAUSED"
+}
+
+export interface InstanceProfile {
+  schema_version: number;
+  app_id: string;
+  device_id: string;
+  ld_index: number;
+  display_name: string;
+  enabled: boolean;
+  tasks: InstanceTaskToggle[];
+  extensions: Record<string, unknown>;
+}
+
+export type LogLevel = "DEBUG" | "INFO" | "SUCCESS" | "WARN" | "ERROR";
+
+export type LogCategory =
+  | "SYSTEM"
+  | "EMULATOR"
+  | "ADB"
+  | "RECONCILER"
+  | "SESSION"
+  | "UI";
+
+export interface DeviceLogEntry {
+  id: number;
+  timestamp_ms: number;
+  last_timestamp_ms: number;
+  device_id: string | null;
+  device_name: string;
+  level: LogLevel;
+  category: LogCategory;
+  message: string;
+  repeat_count: number;
+}
+
+export function deviceStateLabelVi(state: DeviceState): string {
+  switch (state) {
+    case "OFFLINE":
+      return "OFFLINE";
+    case "WAITING_FOR_TASK":
+      return "Chờ chọn NV";
+    case "WAITING_LAUNCH_SLOT":
+      return "Chờ lượt mở";
+    case "LAUNCHING_EMULATOR":
+      return "Đang mở LD...";
+    case "CHECKING_ADB":
+      return "Đang kết nối ADB";
+    case "WAITING_ANDROID_BOOT":
+      return "Đang khởi động Android...";
+    case "CHECKING_ROOT_AND_APP":
+      return "Kiểm tra Root & APK";
+    case "READY_MONITORING":
+      return "Sẵn sàng";
+    case "RUNNING":
+      return "Đang chạy";
+    case "PAUSING":
+      return "Đang tạm dừng";
+    case "PAUSED":
+      return "Tạm dừng";
+    case "NEEDS_ATTENTION":
+      return "Cần chú ý";
+    case "ERROR":
+      return "Lỗi";
+  }
+}
+
+export function formatEpochTimeHHMMSS(epochMs: number): string {
+  const d = new Date(epochMs);
+  if (Number.isNaN(d.getTime())) return "--:--:--";
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
+export function formatDeviceLogLine(entry: DeviceLogEntry): string {
+  const ts = formatEpochTimeHHMMSS(entry.last_timestamp_ms || entry.timestamp_ms);
+  const suffix = entry.repeat_count > 1 ? ` (x${entry.repeat_count})` : "";
+  return `[${ts}] [${entry.device_name}] ${entry.message}${suffix}`;
+}
 
 export type DeviceStatus =
   | "unknown"

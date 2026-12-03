@@ -1,12 +1,17 @@
 // Prevents console window on Windows in both debug and release
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 
+use atfarm_contracts::{
+    DeviceLogEntry, DeviceRuntimeView, InstanceProfile, LogCategory, LogLevel,
+};
 use atfarm_desktop_host::{
     AccountDetails, AccountsConfig, AppProfile, AppRegistry, DesktopAppHost, EmulatorDevice,
     FactionManifest, LdPlayerController, LdPlayerSettings, NvBatNhaLonConfig, NvBnctConfig,
     NvChinhTuyenConfig, NvPhuConfig, NvSuMonConfig, RunnerLogEvent, SectDefinition,
     TaskCustomOptions,
 };
+use atfarm_diagnostics::LogHubEvent;
+use atfarm_runtime::ReconcilerEvent;
 use std::env;
 use std::io::{Read, Write};
 use std::net::TcpListener;
@@ -14,6 +19,83 @@ use std::sync::Arc;
 use std::thread;
 use tauri::{Emitter, Manager};
 use tokio::sync::mpsc;
+
+// =========================================================================
+// SPEC_01 Standard Tauri IPC Commands (Section 7.3)
+// =========================================================================
+
+#[tauri::command(rename_all = "snake_case")]
+async fn scan_devices(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    app_id: String,
+) -> Result<Vec<DeviceRuntimeView>, String> {
+    host.spec01_scan_devices(&app_id).await
+}
+
+#[tauri::command(rename_all = "snake_case")]
+async fn toggle_device_enabled(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    app_id: String,
+    device_id: String,
+    enabled: bool,
+) -> Result<DeviceRuntimeView, String> {
+    host.spec01_toggle_device_enabled(&app_id, &device_id, enabled)
+        .await
+}
+
+#[tauri::command(rename_all = "snake_case")]
+async fn toggle_all_devices(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    app_id: String,
+    enabled: bool,
+) -> Result<Vec<DeviceRuntimeView>, String> {
+    host.spec01_toggle_all_devices(&app_id, enabled).await
+}
+
+#[tauri::command(rename_all = "snake_case")]
+async fn toggle_instance_task(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    app_id: String,
+    device_id: String,
+    task_id: String,
+    enabled: bool,
+) -> Result<DeviceRuntimeView, String> {
+    host.spec01_toggle_instance_task(&app_id, &device_id, &task_id, enabled)
+        .await
+}
+
+#[tauri::command(rename_all = "snake_case")]
+async fn get_instance_profile(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    app_id: String,
+    device_id: String,
+) -> Result<InstanceProfile, String> {
+    host.spec01_get_instance_profile(&app_id, &device_id).await
+}
+
+#[tauri::command(rename_all = "snake_case")]
+async fn arrange_emulator_windows(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+) -> Result<String, String> {
+    host.spec01_arrange_emulator_windows().await
+}
+
+#[tauri::command(rename_all = "snake_case")]
+fn get_device_logs(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    device_id: Option<String>,
+    limit: Option<usize>,
+) -> Vec<DeviceLogEntry> {
+    host.spec01_get_device_logs(device_id.as_deref(), limit)
+}
+
+#[tauri::command(rename_all = "snake_case")]
+fn clear_device_logs(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    device_id: Option<String>,
+) {
+    host.spec01_clear_device_logs(device_id.as_deref());
+}
 
 #[tauri::command]
 fn invoke_ipc(
@@ -36,7 +118,16 @@ fn load_app_profile(
     host: tauri::State<'_, Arc<DesktopAppHost>>,
     app_id: String,
 ) -> Result<AppProfile, String> {
-    host.profile_store.get_app_profile(&app_id)
+    let profile = host.profile_store.get_app_profile(&app_id)?;
+    host.log_hub.emit_system(
+        LogLevel::Info,
+        LogCategory::System,
+        format!(
+            "Đã nạp hồ sơ ứng dụng '{}' ({})",
+            profile.name, profile.package
+        ),
+    );
+    Ok(profile)
 }
 
 #[tauri::command]
@@ -136,17 +227,17 @@ async fn toggle_pause_runner(
 }
 
 #[tauri::command]
-fn window_minimize(window: tauri::Window) -> Result<(), String> {
+fn window_minimize(window: tauri::WebviewWindow) -> Result<(), String> {
     window.minimize().map_err(|e| e.to_string())
 }
 
 #[tauri::command]
-fn win_minimize(window: tauri::Window) -> Result<(), String> {
+fn win_minimize(window: tauri::WebviewWindow) -> Result<(), String> {
     window.minimize().map_err(|e| e.to_string())
 }
 
 #[tauri::command]
-fn window_toggle_maximize(window: tauri::Window) -> Result<(), String> {
+fn window_toggle_maximize(window: tauri::WebviewWindow) -> Result<(), String> {
     if window.is_maximized().unwrap_or(false) {
         window.unmaximize().map_err(|e| e.to_string())
     } else {
@@ -155,7 +246,7 @@ fn window_toggle_maximize(window: tauri::Window) -> Result<(), String> {
 }
 
 #[tauri::command]
-fn win_toggle_maximize(window: tauri::Window) -> Result<(), String> {
+fn win_toggle_maximize(window: tauri::WebviewWindow) -> Result<(), String> {
     if window.is_maximized().unwrap_or(false) {
         window.unmaximize().map_err(|e| e.to_string())
     } else {
@@ -164,7 +255,7 @@ fn win_toggle_maximize(window: tauri::Window) -> Result<(), String> {
 }
 
 #[tauri::command]
-fn window_close(window: tauri::Window) -> Result<(), String> {
+fn window_close(window: tauri::WebviewWindow) -> Result<(), String> {
     window.close().map_err(|e| e.to_string())
 }
 
@@ -176,7 +267,7 @@ fn app_exit(app_handle: tauri::AppHandle) {
 #[tauri::command]
 fn win_close_or_exit(
     app_handle: tauri::AppHandle,
-    window: tauri::Window,
+    window: tauri::WebviewWindow,
     mode: String,
 ) -> Result<(), String> {
     if mode == "launcher" {
@@ -209,6 +300,17 @@ fn ldplayer_save_settings(
 ) -> Result<(), String> {
     host.profile_store.save_ldplayer_settings(&settings)?;
     host.emulator_manager.update_ld_path(settings.custom_path.as_deref());
+    if let Some(detected) = LdPlayerController::detect_ldconsole_path(settings.custom_path.as_deref())
+    {
+        host.log_hub.emit_system(
+            LogLevel::Info,
+            LogCategory::Emulator,
+            format!(
+                "[LDPlayer] Đã nhận diện controller: {}",
+                detected.to_string_lossy()
+            ),
+        );
+    }
     Ok(())
 }
 
@@ -450,6 +552,14 @@ fn main() {
     tauri::Builder::default()
         .manage(host_state)
         .invoke_handler(tauri::generate_handler![
+            scan_devices,
+            toggle_device_enabled,
+            toggle_all_devices,
+            toggle_instance_task,
+            get_instance_profile,
+            arrange_emulator_windows,
+            get_device_logs,
+            clear_device_logs,
             invoke_ipc,
             get_profile_registry,
             load_app_profile,
@@ -501,15 +611,11 @@ fn main() {
         .setup(|app| {
             let handle = app.handle().clone();
 
-            // Lock horizontal width to 480px and safe minHeight 680px in Rust
+            // Default Compact V5 size 480x820 with safe min size (allow Maximize/Restore on Windows)
             if let Some(window) = handle.get_webview_window("main") {
                 let _ = window.set_min_size(Some(tauri::Size::Logical(tauri::LogicalSize {
                     width: 480.0,
                     height: 680.0,
-                })));
-                let _ = window.set_max_size(Some(tauri::Size::Logical(tauri::LogicalSize {
-                    width: 480.0,
-                    height: 2160.0,
                 })));
                 let _ = window.set_size(tauri::Size::Logical(tauri::LogicalSize {
                     width: 480.0,
@@ -525,63 +631,128 @@ fn main() {
                 }
             });
 
-            // Optional test control server
+            // SPEC_01: Forward DeviceReconciler events (`device:state-changed`, `device:list-updated`)
+            let host_for_reconciler = handle.state::<Arc<DesktopAppHost>>().inner().clone();
+            let handle_rec = handle.clone();
+            let mut rec_rx = host_for_reconciler.device_reconciler.subscribe();
+            tauri::async_runtime::spawn(async move {
+                while let Ok(ev) = rec_rx.recv().await {
+                    match ev {
+                        ReconcilerEvent::StateChanged(view) => {
+                            let _ = handle_rec.emit("device:state-changed", &view);
+                        }
+                        ReconcilerEvent::ListUpdated(list) => {
+                            let _ = handle_rec.emit("device:list-updated", &list);
+                        }
+                    }
+                }
+            });
+
+            // SPEC_01: Forward DeviceLogHub events (`log:entry`, `log:entry-updated`)
+            let handle_hub = handle.clone();
+            let mut hub_rx = host_for_reconciler.log_hub.subscribe();
+            tauri::async_runtime::spawn(async move {
+                while let Ok(ev) = hub_rx.recv().await {
+                    match ev {
+                        LogHubEvent::New(entry) => {
+                            let _ = handle_hub.emit("log:entry", &entry);
+                        }
+                        LogHubEvent::Updated(entry) => {
+                            let _ = handle_hub.emit("log:entry-updated", &entry);
+                        }
+                    }
+                }
+            });
+
+            // SPEC_01: Background Scanner every 2500ms with diff-only emit (Section 3.4)
+            let host_for_scanner = host_for_reconciler.clone();
+            tauri::async_runtime::spawn(async move {
+                host_for_scanner.register_known_apps_in_reconciler().await;
+                let default_app = host_for_scanner
+                    .profile_store
+                    .get_registry()
+                    .map(|r| r.default_app_id)
+                    .unwrap_or_else(|_| "kht2".to_string());
+                let _ = host_for_scanner.spec01_scan_devices(&default_app).await;
+                let mut interval =
+                    tokio::time::interval(std::time::Duration::from_millis(2500));
+                interval.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
+                interval.tick().await;
+                loop {
+                    interval.tick().await;
+                    let _ = host_for_scanner.spec01_scan_devices(&default_app).await;
+                }
+            });
+
+            // Optional test control server (includes SPEC_01 E2E inspection/control hooks)
+            let host_for_http = host_for_reconciler.clone();
             thread::spawn(move || {
                 if let Ok(listener) = TcpListener::bind("127.0.0.1:4820") {
                     println!("[ATFarm Control Server] Listening on http://127.0.0.1:4820");
-                    for stream in listener.incoming() {
-                        if let Ok(mut s) = stream {
-                            let mut buf = [0u8; 1024];
-                            if let Ok(n) = s.read(&mut buf) {
-                                let req = String::from_utf8_lossy(&buf[..n]);
-                                if let Some(first_line) = req.lines().next() {
-                                    let parts: Vec<&str> = first_line.split_whitespace().collect();
-                                    if parts.len() >= 2 {
-                                        let path = parts[1];
-                                        if let Some(action) = path.strip_prefix("/action/") {
-                                            println!("[ACTION RECEIVED]: {action}");
-                                            let mut eval_info = "window_not_found".to_string();
-                                            if let Some(window) = handle.get_webview_window("main") {
-                                                if action == "resize-window" {
-                                                    let _ = window.set_size(tauri::Size::Logical(tauri::LogicalSize {
-                                                        width: 780.0,
-                                                        height: 820.0,
-                                                    }));
-                                                } else if action == "win-minimize" {
-                                                    let _ = window.minimize();
-                                                } else if action == "win-maximize" {
-                                                    if window.is_maximized().unwrap_or(false) {
-                                                        let _ = window.unmaximize();
-                                                    } else {
-                                                        let _ = window.maximize();
-                                                    }
-                                                } else if action == "win-close" {
-                                                    let _ = window.emit("navigate_to_launcher", ());
+                    for mut s in listener.incoming().flatten() {
+                        let mut buf = [0u8; 4096];
+                        if let Ok(n) = s.read(&mut buf) {
+                            let req = String::from_utf8_lossy(&buf[..n]);
+                            if let Some(first_line) = req.lines().next() {
+                                let parts: Vec<&str> = first_line.split_whitespace().collect();
+                                if parts.len() >= 2 {
+                                    let path = parts[1];
+                                    if let Some(api_path) = path.strip_prefix("/api/spec01/") {
+                                        let json_body = handle_spec01_http_api(
+                                            &host_for_http,
+                                            api_path,
+                                        );
+                                        let resp = format!(
+                                            "HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                                            json_body.len(),
+                                            json_body
+                                        );
+                                        let _ = s.write_all(resp.as_bytes());
+                                        continue;
+                                    }
+                                    if let Some(action) = path.strip_prefix("/action/") {
+                                        println!("[ACTION RECEIVED]: {action}");
+                                        let mut eval_info = "window_not_found".to_string();
+                                        if let Some(window) = handle.get_webview_window("main") {
+                                            if action == "resize-window" {
+                                                let _ = window.set_size(tauri::Size::Logical(tauri::LogicalSize {
+                                                    width: 780.0,
+                                                    height: 820.0,
+                                                }));
+                                            } else if action == "win-minimize" {
+                                                let _ = window.minimize();
+                                            } else if action == "win-maximize" {
+                                                if window.is_maximized().unwrap_or(false) {
+                                                    let _ = window.unmaximize();
+                                                } else {
+                                                    let _ = window.maximize();
                                                 }
-                                                let is_min = window.is_minimized().unwrap_or(false);
-                                                let is_max = window.is_maximized().unwrap_or(false);
-                                                let sz = window.outer_size().unwrap_or_default();
-                                                let js = format!(
-                                                    "window.location.hash = '{action}'; window.dispatchEvent(new CustomEvent('atfarm-test-action', {{ detail: {{ type: '{action}' }} }}))"
-                                                );
-                                                let res = window.eval(&js);
-                                                eval_info = format!("res={res:?}, min={is_min}, max={is_max}, size={}x{}", sz.width, sz.height);
-                                                println!("[EVAL RESULT]: {eval_info}");
+                                            } else if action == "win-close" {
+                                                let _ = window.emit("navigate_to_launcher", ());
                                             }
-                                            let body = format!("Action: {action} | Eval: {eval_info}");
-                                            let resp = format!(
-                                                "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
-                                                body.len(),
-                                                body
+                                            let is_min = window.is_minimized().unwrap_or(false);
+                                            let is_max = window.is_maximized().unwrap_or(false);
+                                            let sz = window.outer_size().unwrap_or_default();
+                                            let js = format!(
+                                                "window.location.hash = '{action}'; window.dispatchEvent(new CustomEvent('atfarm-test-action', {{ detail: {{ type: '{action}' }} }}))"
                                             );
-                                            let _ = s.write_all(resp.as_bytes());
-                                            continue;
+                                            let res = window.eval(&js);
+                                            eval_info = format!("res={res:?}, min={is_min}, max={is_max}, size={}x{}", sz.width, sz.height);
+                                            println!("[EVAL RESULT]: {eval_info}");
                                         }
+                                        let body = format!("Action: {action} | Eval: {eval_info}");
+                                        let resp = format!(
+                                            "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                                            body.len(),
+                                            body
+                                        );
+                                        let _ = s.write_all(resp.as_bytes());
+                                        continue;
                                     }
                                 }
-                                let resp = "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nConnection: close\r\n\r\nOK";
-                                let _ = s.write_all(resp.as_bytes());
                             }
+                            let resp = "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nConnection: close\r\n\r\nOK";
+                            let _ = s.write_all(resp.as_bytes());
                         }
                     }
                 }
@@ -592,4 +763,91 @@ fn main() {
         .expect("error while running tauri application");
 
     host.runtime.shutdown();
+}
+
+fn parse_query_params(query: &str) -> std::collections::HashMap<String, String> {
+    let mut map = std::collections::HashMap::new();
+    for pair in query.split('&') {
+        if let Some((k, v)) = pair.split_once('=') {
+            map.insert(k.to_string(), v.to_string());
+        }
+    }
+    map
+}
+
+fn handle_spec01_http_api(host: &Arc<DesktopAppHost>, api_path: &str) -> String {
+    let (route, query) = api_path.split_once('?').unwrap_or((api_path, ""));
+    let params = parse_query_params(query);
+    let app_id = params
+        .get("app_id")
+        .cloned()
+        .unwrap_or_else(|| "kht2".to_string());
+
+    let result: Result<serde_json::Value, String> = match route {
+        "scan" => tauri::async_runtime::block_on(host.spec01_scan_devices(&app_id))
+            .map(|v| serde_json::to_value(v).unwrap_or_default()),
+        "devices" => {
+            let v = tauri::async_runtime::block_on(host.device_reconciler.list_device_views());
+            Ok(serde_json::to_value(v).unwrap_or_default())
+        }
+        "toggle-device" => {
+            let device_id = params
+                .get("device_id")
+                .cloned()
+                .unwrap_or_else(|| "ld-0".to_string());
+            let enabled = params
+                .get("enabled")
+                .map(|s| s == "true" || s == "1")
+                .unwrap_or(false);
+            tauri::async_runtime::block_on(
+                host.spec01_toggle_device_enabled(&app_id, &device_id, enabled),
+            )
+            .map(|v| serde_json::to_value(v).unwrap_or_default())
+        }
+        "toggle-task" => {
+            let device_id = params
+                .get("device_id")
+                .cloned()
+                .unwrap_or_else(|| "ld-0".to_string());
+            let task_id = params
+                .get("task_id")
+                .cloned()
+                .unwrap_or_else(|| "nv-chinhtuyen".to_string());
+            let enabled = params
+                .get("enabled")
+                .map(|s| s == "true" || s == "1")
+                .unwrap_or(false);
+            tauri::async_runtime::block_on(
+                host.spec01_toggle_instance_task(&app_id, &device_id, &task_id, enabled),
+            )
+            .map(|v| serde_json::to_value(v).unwrap_or_default())
+        }
+        "profile" => {
+            let device_id = params
+                .get("device_id")
+                .cloned()
+                .unwrap_or_else(|| "ld-0".to_string());
+            tauri::async_runtime::block_on(host.spec01_get_instance_profile(&app_id, &device_id))
+                .map(|v| serde_json::to_value(v).unwrap_or_default())
+        }
+        "logs" => {
+            let device_id = params.get("device_id").map(|s| s.as_str());
+            let limit = params.get("limit").and_then(|s| s.parse::<usize>().ok());
+            let logs = host.spec01_get_device_logs(device_id, limit);
+            Ok(serde_json::to_value(logs).unwrap_or_default())
+        }
+        "clear-logs" => {
+            let device_id = params.get("device_id").map(|s| s.as_str());
+            host.spec01_clear_device_logs(device_id);
+            Ok(serde_json::json!({ "ok": true }))
+        }
+        "arrange" => tauri::async_runtime::block_on(host.spec01_arrange_emulator_windows())
+            .map(|msg| serde_json::json!({ "message": msg })),
+        _ => Err(format!("Unknown SPEC_01 route: {route}")),
+    };
+
+    match result {
+        Ok(data) => serde_json::json!({ "ok": true, "data": data }).to_string(),
+        Err(err) => serde_json::json!({ "ok": false, "error": err }).to_string(),
+    }
 }

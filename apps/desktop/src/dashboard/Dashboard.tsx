@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   AccountDetails,
   AccountsConfig,
@@ -28,6 +28,9 @@ import {
   tauriClient,
 } from "../api/tauriClient";
 import { WindowControls } from "../shell/WindowControls";
+import { Spec01DeviceGrid } from "../devices/DeviceGrid";
+import { ActivityLogPanel } from "../logs/ActivityLogPanel";
+import type { DeviceLogEntry, DeviceRuntimeView } from "../contracts";
 import { UtilitiesTab, UtilSubPanel } from "./UtilitiesTab";
 
 interface DashboardProps {
@@ -47,6 +50,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
 }) => {
   const [profile, setProfile] = useState<AppProfile | null>(null);
   const [emulators, setEmulators] = useState<EmulatorDevice[]>([]);
+  const [runtimeDevices, setRuntimeDevices] = useState<DeviceRuntimeView[]>([]);
+  const [selectedDeviceId, setSelectedDeviceId] = useState<string | null>(null);
+  const [deviceLogs, setDeviceLogs] = useState<DeviceLogEntry[]>([]);
   const [selectedSerial, setSelectedSerial] = useState<string>("");
   const [activeTab, setActiveTab] = useState<TabType>("control");
 
@@ -253,39 +259,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
   // Runner & Logs
   const [isRunnerActive, setIsRunnerActive] = useState<boolean>(false);
-  const [logs, setLogs] = useState<RunnerLogEvent[]>([]);
-  const [logHeightDip, setLogHeightDip] = useState<number>(125);
+  const [_logs, setLogs] = useState<RunnerLogEvent[]>([]);
+  const [logHeightDip, setLogHeightDip] = useState<number>(128);
   const [telemetry, setTelemetry] = useState<any>(null);
-  const [deviceLiveStatus, setDeviceLiveStatus] = useState<Record<string, string>>({});
+  const [_deviceLiveStatus, setDeviceLiveStatus] = useState<Record<string, string>>({});
   const [draggedScenarioIdx, setDraggedScenarioIdx] = useState<number | null>(null);
   const [dragOverScenarioIdx, setDragOverScenarioIdx] = useState<number | null>(null);
-  const logScrollRef = useRef<HTMLDivElement | null>(null);
-  const isResizingLogRef = useRef(false);
-  const resizeStartYRef = useRef(0);
-  const resizeStartHeightRef = useRef(125);
-
-  const handleLogResizeMouseDown = (e: React.MouseEvent) => {
-    e.preventDefault();
-    isResizingLogRef.current = true;
-    resizeStartYRef.current = e.clientY;
-    resizeStartHeightRef.current = logHeightDip;
-
-    const onMouseMove = (moveEv: MouseEvent) => {
-      if (!isResizingLogRef.current) return;
-      const deltaY = resizeStartYRef.current - moveEv.clientY;
-      const nextHeight = Math.min(350, Math.max(80, resizeStartHeightRef.current + deltaY));
-      setLogHeightDip(nextHeight);
-    };
-
-    const onMouseUp = () => {
-      isResizingLogRef.current = false;
-      window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("mouseup", onMouseUp);
-    };
-
-    window.addEventListener("mousemove", onMouseMove);
-    window.addEventListener("mouseup", onMouseUp);
-  };
 
   const addLog = (
     message: string,
@@ -294,7 +273,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
     scenarioId?: string,
     runStatus?: "running" | "paused" | "completed" | "stopped" | "failed"
   ) => {
-    const timestamp = new Date().toTimeString().split(" ")[0];
+    const nowMs = Date.now();
+    const timestamp = new Date(nowMs).toTimeString().split(" ")[0];
     const logEv: RunnerLogEvent = {
       serial: serial || selectedSerial || "System",
       timestamp,
@@ -369,7 +349,53 @@ export const Dashboard: React.FC<DashboardProps> = ({
         if (!mounted) return;
         setTelemetry(telem);
 
-        // Scan emulators for this app package
+        // SPEC_01: Scan devices via DeviceReconciler + hydrate DeviceLogHub
+        const rtDevices = await tauriClient.scanDevices(appId);
+        if (!mounted) return;
+        setRuntimeDevices(rtDevices);
+        if (rtDevices.length > 0) {
+          const initialDevId = rtDevices[0].device_id;
+          setSelectedDeviceId(initialDevId);
+          try {
+            const instProfile = await tauriClient.getInstanceProfile(appId, initialDevId);
+            if (mounted && instProfile?.tasks) {
+              const taskMap = new Map(instProfile.tasks.map((t) => [t.task_id, t]));
+              setScenarios((prev) =>
+                prev.map((s) => {
+                  const found = taskMap.get(s.id);
+                  return found ? { ...s, enabled: found.enabled } : s;
+                })
+              );
+            }
+          } catch (e) {
+            console.warn("getInstanceProfile initial load warning:", e);
+          }
+        }
+
+        const initialLogs = await tauriClient.getDeviceLogs(undefined, 500);
+        if (mounted) {
+          setDeviceLogs((prev) => {
+            const byId = new Map<number, DeviceLogEntry>();
+            for (const entry of initialLogs) {
+              byId.set(entry.id, entry);
+            }
+            for (const entry of prev) {
+              const existing = byId.get(entry.id);
+              if (
+                !existing ||
+                entry.repeat_count > existing.repeat_count ||
+                entry.last_timestamp_ms > existing.last_timestamp_ms
+              ) {
+                byId.set(entry.id, entry);
+              }
+            }
+            return Array.from(byId.values())
+              .sort((a, b) => a.id - b.id)
+              .slice(-2000);
+          });
+        }
+
+        // Legacy emulator scan for context menu metadata (hwnd, resolution)
         const emus = await tauriClient.scanEmulators(p.package);
         if (!mounted) return;
         setEmulators(emus);
@@ -383,17 +409,53 @@ export const Dashboard: React.FC<DashboardProps> = ({
         setLdSettings(ld.settings);
         setDetectedLdPath(ld.detectedPath);
         setIsLdAvailable(ld.isAvailable);
-        if (ld.detectedPath) {
-          addLog(`[LDPlayer] Đã nhận diện controller: ${ld.detectedPath}`, "info");
-        }
-
-        addLog(`Đã nạp hồ sơ ứng dụng '${p.name}' (${p.package})`, "info");
       } catch (err: any) {
-        addLog(`Lỗi nạp hồ sơ: ${err}`, "error");
+        console.error("Lỗi nạp hồ sơ:", err);
       }
     }
 
     loadData();
+
+    // SPEC_01 real-time Tauri events (device:list-updated, device:state-changed, log:entry, log:entry-updated)
+    const unsubList = tauriClient.onDeviceListUpdated((views) => {
+      if (!mounted) return;
+      setRuntimeDevices(views);
+      setSelectedDeviceId((curr) => curr ?? (views[0]?.device_id ?? null));
+    });
+
+    const unsubState = tauriClient.onDeviceStateChanged((view) => {
+      if (!mounted) return;
+      setRuntimeDevices((prev) => {
+        const idx = prev.findIndex((d) => d.device_id === view.device_id);
+        if (idx >= 0) {
+          const next = [...prev];
+          next[idx] = view;
+          return next;
+        }
+        return [...prev, view].sort((a, b) => a.ld_index - b.ld_index);
+      });
+    });
+
+    const unsubLogNew = tauriClient.onLogEntry((entry) => {
+      if (!mounted) return;
+      setDeviceLogs((prev) => {
+        if (prev.some((e) => e.id === entry.id)) return prev;
+        return [...prev.slice(-1999), entry];
+      });
+    });
+
+    const unsubLogUpd = tauriClient.onLogEntryUpdated((entry) => {
+      if (!mounted) return;
+      setDeviceLogs((prev) => {
+        const idx = prev.findIndex((e) => e.id === entry.id);
+        if (idx >= 0) {
+          const next = [...prev];
+          next[idx] = entry;
+          return next;
+        }
+        return [...prev.slice(-1999), entry];
+      });
+    });
 
     // Listen to real-time runner logs from backend
     const unsub = tauriClient.onRunnerLog((ev) => {
@@ -443,6 +505,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
     return () => {
       mounted = false;
       unsub();
+      unsubList();
+      unsubState();
+      unsubLogNew();
+      unsubLogUpd();
       clearInterval(scanTimer);
     };
   }, [appId]);
@@ -522,45 +588,6 @@ export const Dashboard: React.FC<DashboardProps> = ({
     };
   }, [contextMenu]);
 
-  // Auto scroll logs
-  useEffect(() => {
-    if (logScrollRef.current) {
-      logScrollRef.current.scrollTop = logScrollRef.current.scrollHeight;
-    }
-  }, [logs]);
-
-  // Handle clicking emulator item -> auto launch package via ADB or select offline
-  const handleSelectEmulator = async (dev: EmulatorDevice) => {
-    setSelectedSerial(dev.serial);
-    if (dev.status === "online" && profile) {
-      addLog(
-        `Giả lập ${dev.serial} Online: Đang kiểm tra & khởi chạy ${profile.package}...`,
-        "info",
-        dev.serial
-      );
-      try {
-        await tauriClient.ensureAppLaunched(
-          dev.serial,
-          profile.package,
-          profile.mainActivity
-        );
-        addLog(
-          `Ứng dụng ${profile.package} đã sẵn sàng trên ${dev.serial}`,
-          "success",
-          dev.serial
-        );
-      } catch (err: any) {
-        addLog(`Lỗi khởi chạy ${profile.package}: ${err}`, "error", dev.serial);
-      }
-    } else if (dev.status === "offline") {
-      addLog(
-        `Đã chọn giả lập ${dev.label} (Offline). Bấm 'Chạy kịch bản' hệ thống sẽ tự động chuẩn hóa cấu hình, bật root và khởi chạy giả lập.`,
-        "info",
-        dev.serial
-      );
-    }
-  };
-
   const handleToggleEmulatorArmed = async (dev: EmulatorDevice, armed: boolean) => {
     setEmulators((prev) =>
       prev.map((e) => (e.serial === dev.serial ? { ...e, armed } : e))
@@ -628,10 +655,75 @@ export const Dashboard: React.FC<DashboardProps> = ({
     addLog(`Đã đổi thứ tự ưu tiên '${moved.title}' sang vị trí #${targetIdx + 1}.`, "info");
   };
 
-  const handleToggleScenario = (id: string, enabled: boolean) => {
+  // SPEC_01: Row click ONLY changes Focus & loads that device's isolated InstanceProfile (F01)
+  const handleSelectRuntimeDevice = async (deviceId: string) => {
+    setSelectedDeviceId(deviceId);
+    const matchedEmu = emulators.find(
+      (e) => `ld-${e.ldIndex ?? 0}` === deviceId || e.serial === deviceId
+    );
+    if (matchedEmu) {
+      setSelectedSerial(matchedEmu.serial);
+    }
+    try {
+      const instProfile = await tauriClient.getInstanceProfile(appId, deviceId);
+      if (instProfile?.tasks) {
+        const taskMap = new Map(instProfile.tasks.map((t) => [t.task_id, t]));
+        setScenarios((prev) =>
+          prev.map((s) => {
+            const found = taskMap.get(s.id);
+            return found ? { ...s, enabled: found.enabled } : { ...s, enabled: false };
+          })
+        );
+      }
+    } catch (err) {
+      console.warn("getInstanceProfile error:", err);
+    }
+  };
+
+  // SPEC_01: Checkbox drives DeviceReconciler (`toggle_device_enabled`)
+  const handleToggleRuntimeDevice = async (deviceId: string, enabled: boolean) => {
+    setRuntimeDevices((prev) =>
+      prev.map((d) => (d.device_id === deviceId ? { ...d, enabled } : d))
+    );
+    try {
+      const updated = await tauriClient.toggleDeviceEnabled(appId, deviceId, enabled);
+      setRuntimeDevices((prev) =>
+        prev.map((d) => (d.device_id === updated.device_id ? updated : d))
+      );
+    } catch (err: any) {
+      addLog(`Lỗi chuyển trạng thái ${deviceId}: ${err}`, "error", deviceId);
+    }
+  };
+
+  const handleToggleAllRuntimeDevices = async (enabled: boolean) => {
+    try {
+      const updated = await tauriClient.toggleAllDevices(appId, enabled);
+      setRuntimeDevices(updated);
+    } catch (err: any) {
+      addLog(`Lỗi bật/tắt toàn bộ thiết bị: ${err}`, "error");
+    }
+  };
+
+  const handleToggleScenario = async (id: string, enabled: boolean) => {
     setScenarios((prev) =>
       prev.map((s) => (s.id === id ? { ...s, enabled } : s))
     );
+    const targetDeviceId = selectedDeviceId || runtimeDevices[0]?.device_id;
+    if (targetDeviceId) {
+      try {
+        const updated = await tauriClient.toggleInstanceTask(
+          appId,
+          targetDeviceId,
+          id,
+          enabled
+        );
+        setRuntimeDevices((prev) =>
+          prev.map((d) => (d.device_id === updated.device_id ? updated : d))
+        );
+      } catch (err: any) {
+        addLog(`Lỗi cập nhật nhiệm vụ ${id} cho ${targetDeviceId}: ${err}`, "error", targetDeviceId);
+      }
+    }
   };
 
   // Open account modal for emulator
@@ -705,9 +797,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
         fontSize: "12px",
       }}
     >
-      {/* 1. Header with Draggable Region & Window Controls */}
+      {/* 1. Header with Strictly Separated Draggable Region & Window Controls */}
       <header
-        data-tauri-drag-region
         style={{
           height: "36px",
           display: "flex",
@@ -716,11 +807,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
           padding: "0 0 0 10px",
           borderBottom: "1px solid var(--atf-border)",
           background: "var(--atf-title-bg, #ffffff)",
-          WebkitAppRegion: "drag",
           cursor: "default",
           userSelect: "none",
           flexShrink: 0,
-        } as React.CSSProperties}
+        }}
       >
         <div
           data-tauri-drag-region
@@ -730,7 +820,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
             gap: "6px",
             minWidth: 0,
             flex: 1,
-          }}
+            height: "100%",
+            WebkitAppRegion: "drag",
+          } as React.CSSProperties}
         >
           <span
             style={{
@@ -790,267 +882,53 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
       </header>
 
-      {/* 2. Top Region: Minimalist Emulator List */}
-      <section
-        style={{
-          borderBottom: "1px solid var(--atf-border)",
-          background: "var(--atf-canvas-bg)",
-          padding: "4px 8px",
-          flexShrink: 0,
+      {/* 2. Top Region: SPEC_01 Compact V5 Device Grid */}
+      <Spec01DeviceGrid
+        devices={runtimeDevices.filter(
+          (d) => !hiddenSerials.includes(d.device_id)
+        )}
+        selectedDeviceId={selectedDeviceId}
+        onSelectDevice={handleSelectRuntimeDevice}
+        onToggleDeviceEnabled={handleToggleRuntimeDevice}
+        onToggleAllDevices={handleToggleAllRuntimeDevices}
+        onArrangeWindows={async () => {
+          try {
+            await tauriClient.arrangeEmulatorWindows();
+          } catch (e: any) {
+            addLog(`[LDPlayer] Lỗi sắp xếp cửa sổ: ${e}`, "error");
+          }
         }}
-      >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            marginBottom: "4px",
-            padding: "0 6px",
-          }}
-        >
-          <label
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              cursor: "pointer",
-              fontSize: "12px",
-              fontWeight: 600,
-              color: "var(--atf-text)",
-              userSelect: "none",
-            }}
-            title="Chọn hoặc bỏ chọn tất cả giả lập"
-          >
-            <input
-              type="checkbox"
-              className="atf-checkbox"
-              checked={emulators.length > 0 && emulators.every((e) => e.armed)}
-              onChange={(e) => {
-                const checked = e.target.checked;
-                for (const dev of emulators) {
-                  if (dev.armed !== checked) {
-                    handleToggleEmulatorArmed(dev, checked);
-                  }
-                }
-              }}
-            />
-            <span>All</span>
-          </label>
-          <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-            <button
-              type="button"
-              className="atf-btn-small"
-              onClick={async () => {
-                addLog("[LDPlayer] Đang gửi lệnh ldconsole sortWnd sắp xếp cửa sổ...", "info");
-                try {
-                  await tauriClient.sortLdPlayerWindows();
-                  addLog("[LDPlayer] Đã sắp xếp cửa sổ (sortWnd).", "success");
-                } catch (e: any) {
-                  addLog(`[LDPlayer] Lỗi sắp xếp cửa sổ: ${e}`, "error");
-                }
-              }}
-              title="Sắp xếp lại vị trí các cửa sổ LDPlayer trên màn hình"
-              style={{ fontWeight: 600, height: "22px", padding: "0 6px" }}
-            >
-              ⊞ Sắp xếp
-            </button>
-            <button
-              type="button"
-              className="atf-btn-small"
-              onClick={async () => {
-                addLog("Đang quét lại danh sách giả lập...", "info");
-                setHiddenSerials([]);
-                if (profile) {
-                  try {
-                    const emus = await tauriClient.scanEmulators(profile.package);
-                    setEmulators(emus);
-                    const onlines = emus.filter((e) => e.status === "online").length;
-                    const offlines = emus.filter((e) => e.status === "offline").length;
-                    addLog(
-                      `Đã quét lại: ${emus.length} thiết bị (${onlines} Online, ${offlines} Offline).`,
-                      "success"
-                    );
-                  } catch (err: any) {
-                    addLog(`Lỗi quét giả lập: ${err}`, "error");
-                  }
-                }
-              }}
-              title="Quét lại danh sách giả lập ADB & LDPlayer"
-              style={{ height: "22px", padding: "0 6px" }}
-            >
-              ↻ Quét lại
-            </button>
-          </div>
-        </div>
-
-        {/* Minimalist Emulators List (min 5 rows = 162px, max 10 rows = 322px before vertical scroll) */}
-        <div
-          style={{
-            minHeight: "162px",
-            maxHeight: "322px",
-            overflowY: "auto",
-            border: "1px solid var(--atf-border)",
-            borderRadius: "4px",
-            background: "var(--atf-surface-bg, #ffffff)",
-          }}
-        >
-          {emulators.filter((e) => !hiddenSerials.includes(e.serial)).length === 0 ? (
-            <div
-              style={{
-                textAlign: "center",
-                padding: "10px",
-                color: "var(--atf-text-muted)",
-                fontSize: "11.5px",
-              }}
-            >
-              Không tìm thấy giả lập LDPlayer nào.
-            </div>
-          ) : (
-            emulators
-              .filter((e) => !hiddenSerials.includes(e.serial))
-              .map((dev) => {
-              const isSelected = dev.serial === selectedSerial;
-              const liveText =
-                deviceLiveStatus[dev.serial] ||
-                (dev.status === "online"
-                  ? "Online"
-                  : dev.status === "booting"
-                  ? "Đang khởi động..."
-                  : "OFFLINE");
-
-              return (
-                <div
-                  key={dev.serial}
-                  onClick={() => handleSelectEmulator(dev)}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    height: "32px",
-                    padding: "0 6px",
-                    borderBottom: "1px solid var(--atf-border)",
-                    background: isSelected
-                      ? "var(--atf-row-focus, #e0e7ff)"
-                      : "transparent",
-                    cursor: "pointer",
-                  }}
-                >
-                  {/* 1. Checkbox (Auto-run on check) */}
-                  <div
-                    onClick={(e) => e.stopPropagation()}
-                    style={{ display: "flex", alignItems: "center", flexShrink: 0 }}
-                  >
-                    <input
-                      type="checkbox"
-                      className="atf-checkbox"
-                      checked={dev.armed}
-                      onChange={(e) =>
-                        handleToggleEmulatorArmed(dev, e.target.checked)
-                      }
-                      title="Tích để tự động chạy kịch bản trên giả lập này"
-                    />
-                  </div>
-
-                  {/* 2. Icon LDPlayer + Tên giả lập */}
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "5px",
-                      minWidth: "102px",
-                      maxWidth: "120px",
-                      flexShrink: 0,
-                    }}
-                  >
-                    <span
-                      style={{
-                        width: "18px",
-                        height: "18px",
-                        borderRadius: "4px",
-                        background:
-                          dev.status === "online"
-                            ? "linear-gradient(135deg, #f59e0b, #d97706)"
-                            : "#94a3b8",
-                        color: "#ffffff",
-                        fontSize: "9px",
-                        fontWeight: 800,
-                        display: "inline-flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
-                      }}
-                      title="LDPlayer"
-                    >
-                      LD
-                    </span>
-                    <span
-                      style={{
-                        fontWeight: 600,
-                        fontSize: "12px",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
-                      }}
-                      title={dev.label}
-                    >
-                      {dev.label.replace(/\s*\([^)]*\)$/, "")}
-                    </span>
-                  </div>
-
-                  {/* 3. Trạng thái / Tiến độ nhiệm vụ live */}
-                  <div
-                    style={{
-                      flex: 1,
-                      minWidth: 0,
-                      fontSize: "11.5px",
-                      fontWeight: dev.status === "online" ? 600 : 500,
-                      color: deviceLiveStatus[dev.serial]
-                        ? "var(--atf-primary)"
-                        : dev.status === "online"
-                        ? "var(--atf-online)"
-                        : dev.status === "booting"
-                        ? "var(--atf-warn)"
-                        : "var(--atf-text-muted)",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}
-                    title={liveText}
-                  >
-                    {liveText}
-                  </div>
-
-                  {/* 4. Nút ⋯ (to rõ >= 28x28px) */}
-                  <div
-                    onClick={(e) => e.stopPropagation()}
-                    style={{ flexShrink: 0 }}
-                  >
-                    <button
-                      type="button"
-                      className="atf-btn-icon-lg"
-                      title="Mở menu thao tác giả lập"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        const top = Math.min(rect.bottom + 2, window.innerHeight - 280);
-                        const right = Math.max(8, window.innerWidth - rect.right);
-                        setContextMenu((prev) =>
-                          prev?.dev.serial === dev.serial
-                            ? null
-                            : { dev, top, right }
-                        );
-                        setActiveSubmenu(null);
-                      }}
-                    >
-                      ⋯
-                    </button>
-                  </div>
-                </div>
-              );
-            })
-          )}
-        </div>
-      </section>
+        onRescanDevices={async () => {
+          setHiddenSerials([]);
+          try {
+            const views = await tauriClient.scanDevices(appId);
+            setRuntimeDevices(views);
+            if (profile) {
+              const emus = await tauriClient.scanEmulators(profile.package);
+              setEmulators(emus);
+            }
+          } catch (err: any) {
+            addLog(`Lỗi quét giả lập: ${err}`, "error");
+          }
+        }}
+        onOpenDeviceMenu={(dev, anchor) => {
+          const matchedEmu: EmulatorDevice =
+            emulators.find((e) => `ld-${e.ldIndex ?? 0}` === dev.device_id) || {
+              serial: `127.0.0.1:${5555 + dev.ld_index * 2}`,
+              label: dev.display_name,
+              status: dev.powered_on ? "online" : "offline",
+              isGameRunning: false,
+              armed: dev.enabled,
+              ldIndex: dev.ld_index,
+            };
+          setContextMenu((prev) =>
+            prev?.dev.serial === matchedEmu.serial
+              ? null
+              : { dev: matchedEmu, top: anchor.top, right: anchor.right }
+          );
+          setActiveSubmenu(null);
+        }}
+      />
 
       {/* 3. Middle Region: 3 Tabs (ĐIỀU KHIỂN | TIỆN ÍCH | THÔNG TIN) */}
       <nav className="atf-tabs-bar" style={{ height: "32px" }}>
@@ -3114,118 +2992,23 @@ export const Dashboard: React.FC<DashboardProps> = ({
         )}
       </main>
 
-      {/* 4. Bottom Region: Resizable High-Contrast Dark Live Log */}
-      <section
-        style={{
-          height: `${logHeightDip}px`,
-          minHeight: "80px",
-          maxHeight: "350px",
-          background: "#1e222a",
-          color: "#e2e8f0",
-          display: "flex",
-          flexDirection: "column",
-          flexShrink: 0,
+      {/* 4. Bottom Region: SPEC_01 Per-Device Real-Time Activity Log Panel */}
+      <ActivityLogPanel
+        deviceLogs={deviceLogs}
+        selectedDeviceId={selectedDeviceId}
+        selectedDeviceName={
+          runtimeDevices.find((d) => d.device_id === selectedDeviceId)
+            ?.display_name ?? selectedDeviceId
+        }
+        heightDip={logHeightDip}
+        onResizeHeightDip={setLogHeightDip}
+        onClearLogs={async (devId) => {
+          await tauriClient.clearDeviceLogs(devId);
+          setDeviceLogs((prev) =>
+            devId ? prev.filter((e) => e.device_id !== devId) : []
+          );
         }}
-      >
-        {/* Vertical Resize Handle */}
-        <div
-          className="atf-log-resize-handle"
-          onMouseDown={handleLogResizeMouseDown}
-          title="Kéo lên / xuống để thay đổi chiều cao khung Nhật ký (80px - 350px)"
-        />
-
-        <div
-          style={{
-            height: "24px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            padding: "0 8px",
-            borderBottom: "1px solid #334155",
-            fontSize: "11px",
-            fontWeight: 700,
-            color: "#cbd5e1",
-            flexShrink: 0,
-          }}
-        >
-          <span>Nhật ký thời gian thực ({logs.length})</span>
-          <div style={{ display: "flex", gap: "4px", alignItems: "center" }}>
-            <button
-              type="button"
-              className="atf-btn-icon"
-              title="Phóng to / Thu nhỏ vùng log"
-              onClick={() => setLogHeightDip((h) => (h > 150 ? 110 : 240))}
-              style={{
-                height: "20px",
-                width: "20px",
-                fontSize: "12px",
-                background: "transparent",
-                borderColor: "#475569",
-                color: "#cbd5e1",
-              }}
-            >
-              ⇕
-            </button>
-            <button
-              type="button"
-              className="atf-btn-icon"
-              title="Xóa sạch log"
-              onClick={() => setLogs([])}
-              style={{
-                height: "20px",
-                width: "20px",
-                fontSize: "12px",
-                background: "transparent",
-                borderColor: "#475569",
-                color: "#cbd5e1",
-              }}
-            >
-              ✕
-            </button>
-          </div>
-        </div>
-
-        <div
-          ref={logScrollRef}
-          style={{
-            flex: 1,
-            padding: "5px 8px",
-            overflowY: "auto",
-            fontFamily: "Consolas, monospace",
-            fontSize: "11px",
-            lineHeight: "1.45",
-          }}
-        >
-          {logs.length === 0 ? (
-            <span style={{ color: "#94a3b8" }}>
-              Chức năng được thực hiện từ trên xuống dưới. Kéo thả để sắp xếp thứ tự. Tích chọn giả lập để tự động chạy.
-            </span>
-          ) : (
-            logs.map((l, idx) => {
-              const color =
-                l.level === "error"
-                  ? "#f87171"
-                  : l.level === "success"
-                  ? "#4ade80"
-                  : l.level === "warn"
-                  ? "#fbbf24"
-                  : "#e2e8f0";
-
-              return (
-                <div key={idx} style={{ color, marginBottom: "2px" }}>
-                  <span style={{ color: "#94a3b8" }}>[{l.timestamp}]</span>{" "}
-                  {l.serial && l.serial !== "System" && (
-                    <span style={{ color: "#60a5fa", fontWeight: 600 }}>
-                      [{l.serial}]{" "}
-                    </span>
-                  )}
-                  {l.message}
-                </div>
-              );
-            })
-          )}
-        </div>
-      </section>
+      />
 
       {/* MODAL 1: CẤU HÌNH TÀI KHOẢN THEO TỪNG GIẢ LẬP */}
       {editingAccountModal && (
@@ -4076,10 +3859,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   onClick={async () => {
                     setContextMenu(null);
                     try {
-                      await tauriClient.sortLdPlayerWindows();
-                      addLog("[Toàn bộ] Đã sắp xếp toàn bộ cửa sổ LDPlayer.", "success");
+                      await tauriClient.arrangeEmulatorWindows();
                     } catch (e: any) {
-                      addLog(`[Toàn bộ] Lỗi sắp xếp cửa sổ: ${e}`, "error");
+                      console.error("[Toàn bộ] Lỗi sắp xếp cửa sổ:", e);
                     }
                   }}
                   style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 12px", cursor: "pointer" }}

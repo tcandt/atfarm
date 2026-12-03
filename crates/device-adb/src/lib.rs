@@ -801,6 +801,258 @@ impl AdbTransport for FakeAdbTransport {
     }
 }
 
+// =========================================================================
+// SPEC_01: Silent Subprocess Runner + 4-Gate ADB & Root Readiness Pipeline
+// =========================================================================
+
+#[derive(Debug, Clone)]
+pub struct SilentCommandOutput {
+    pub exit_code: i32,
+    pub stdout: Vec<u8>,
+    pub stderr: Vec<u8>,
+}
+
+impl SilentCommandOutput {
+    pub fn stdout_lossy(&self) -> String {
+        String::from_utf8_lossy(&self.stdout).to_string()
+    }
+
+    pub fn stderr_lossy(&self) -> String {
+        String::from_utf8_lossy(&self.stderr).to_string()
+    }
+
+    pub fn success(&self) -> bool {
+        self.exit_code == 0
+    }
+}
+
+/// Executes an external process completely hidden on Windows (`CREATE_NO_WINDOW = 0x08000000`)
+/// with a strict hard timeout. On timeout, explicitly kills and reaps the child to prevent zombies.
+pub async fn run_silent_command(
+    program: &std::path::Path,
+    args: &[String],
+    cwd: Option<&std::path::Path>,
+    timeout: Duration,
+) -> Result<SilentCommandOutput, String> {
+    use std::process::Stdio;
+    use tokio::io::AsyncReadExt;
+
+    let mut cmd = tokio::process::Command::new(program);
+    #[cfg(target_os = "windows")]
+    {
+        const CREATE_NO_WINDOW: u32 = 0x08000000;
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+    if let Some(dir) = cwd {
+        if dir.is_dir() {
+            cmd.current_dir(dir);
+        }
+    }
+    cmd.args(args)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .kill_on_drop(true);
+
+    let mut child = cmd
+        .spawn()
+        .map_err(|e| format!("Không thể chạy {:?}: {e}", program))?;
+
+    let mut stdout_pipe = child.stdout.take();
+    let mut stderr_pipe = child.stderr.take();
+
+    let wait_fut = async {
+        let stdout_task = tokio::spawn(async move {
+            let mut buf = Vec::new();
+            if let Some(ref mut pipe) = stdout_pipe {
+                let _ = pipe.read_to_end(&mut buf).await;
+            }
+            buf
+        });
+        let stderr_task = tokio::spawn(async move {
+            let mut buf = Vec::new();
+            if let Some(ref mut pipe) = stderr_pipe {
+                let _ = pipe.read_to_end(&mut buf).await;
+            }
+            buf
+        });
+
+        let status = child
+            .wait()
+            .await
+            .map_err(|e| format!("Lỗi chờ tiến trình {:?}: {e}", program))?;
+        // Guard against GUI grandchildren (e.g. dnplayer.exe) inheriting stdout/stderr handles
+        let stdout = tokio::time::timeout(Duration::from_millis(250), stdout_task)
+            .await
+            .ok()
+            .and_then(|r| r.ok())
+            .unwrap_or_default();
+        let stderr = tokio::time::timeout(Duration::from_millis(250), stderr_task)
+            .await
+            .ok()
+            .and_then(|r| r.ok())
+            .unwrap_or_default();
+        Ok::<SilentCommandOutput, String>(SilentCommandOutput {
+            exit_code: status.code().unwrap_or(-1),
+            stdout,
+            stderr,
+        })
+    };
+
+    match tokio::time::timeout(timeout, wait_fut).await {
+        Ok(res) => res,
+        Err(_) => {
+            let _ = child.kill().await;
+            let _ = child.wait().await;
+            Err(format!(
+                "Lệnh {:?} quá thời gian chờ ({}ms) và đã được hủy tiến trình",
+                program,
+                timeout.as_millis()
+            ))
+        }
+    }
+}
+
+/// Deterministic + Live serial mapping for LDPlayer index `i` (Section 3.3).
+/// Priority: exact `emulator-(5554+2i)` in `device` state -> `127.0.0.1:(5555+2i)` in `device` state.
+pub fn resolve_ld_adb_serial(ld_index: u32, adb_entries: &[AdbDeviceEntry]) -> Option<String> {
+    let (serial_emu, serial_tcp) = atfarm_contracts::InstanceProfile::ld_adb_candidates(ld_index);
+    if adb_entries
+        .iter()
+        .any(|d| d.serial == serial_emu && d.status == DeviceStatus::Online)
+    {
+        return Some(serial_emu);
+    }
+    if adb_entries
+        .iter()
+        .any(|d| d.serial == serial_tcp && d.status == DeviceStatus::Online)
+    {
+        return Some(serial_tcp);
+    }
+    None
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum AdbTransportState {
+    Device,
+    Unauthorized,
+    Offline,
+    NotFound,
+}
+
+#[async_trait::async_trait]
+pub trait AdbReadinessProbe: Send + Sync {
+    async fn list_adb_devices(&self) -> Result<Vec<AdbDeviceEntry>, String>;
+    async fn get_state(&self, serial: &str) -> Result<AdbTransportState, String>;
+    async fn connect(&self, tcp_serial: &str) -> Result<String, String>;
+    async fn get_prop(&self, serial: &str, prop: &str) -> Result<String, String>;
+    async fn check_root_id(&self, serial: &str) -> Result<String, String>;
+    async fn check_package_path(&self, serial: &str, package_name: &str) -> Result<String, String>;
+}
+
+#[derive(Debug, Clone)]
+pub struct RealAdbReadinessProbe {
+    pub adb_binary: std::path::PathBuf,
+    pub quick_timeout: Duration,
+    pub connect_timeout: Duration,
+}
+
+impl Default for RealAdbReadinessProbe {
+    fn default() -> Self {
+        let adb_path = std::env::var("ADB_PATH").unwrap_or_else(|_| "adb".to_string());
+        Self {
+            adb_binary: std::path::PathBuf::from(adb_path),
+            quick_timeout: Duration::from_secs(5),
+            connect_timeout: Duration::from_secs(8),
+        }
+    }
+}
+
+impl RealAdbReadinessProbe {
+    pub fn with_binary(adb_binary: impl Into<std::path::PathBuf>) -> Self {
+        Self {
+            adb_binary: adb_binary.into(),
+            ..Self::default()
+        }
+    }
+}
+
+#[async_trait::async_trait]
+impl AdbReadinessProbe for RealAdbReadinessProbe {
+    async fn list_adb_devices(&self) -> Result<Vec<AdbDeviceEntry>, String> {
+        let args = vec!["devices".to_string(), "-l".to_string()];
+        let out = run_silent_command(&self.adb_binary, &args, None, self.quick_timeout).await?;
+        let text = out.stdout_lossy();
+        parse_adb_devices_output(&text, out.exit_code, "readiness").map_err(|e| e.to_string())
+    }
+
+    async fn get_state(&self, serial: &str) -> Result<AdbTransportState, String> {
+        let args = vec!["-s".to_string(), serial.to_string(), "get-state".to_string()];
+        let out = run_silent_command(&self.adb_binary, &args, None, self.quick_timeout).await?;
+        let stdout = out.stdout_lossy().trim().to_lowercase();
+        let stderr = out.stderr_lossy().trim().to_lowercase();
+        if stdout == "device" {
+            Ok(AdbTransportState::Device)
+        } else if stdout.contains("unauthorized") || stderr.contains("unauthorized") {
+            Ok(AdbTransportState::Unauthorized)
+        } else if stdout.contains("offline") || stderr.contains("offline") {
+            Ok(AdbTransportState::Offline)
+        } else {
+            Ok(AdbTransportState::NotFound)
+        }
+    }
+
+    async fn connect(&self, tcp_serial: &str) -> Result<String, String> {
+        let args = vec!["connect".to_string(), tcp_serial.to_string()];
+        let out = run_silent_command(&self.adb_binary, &args, None, self.connect_timeout).await?;
+        Ok(out.stdout_lossy().trim().to_string())
+    }
+
+    async fn get_prop(&self, serial: &str, prop: &str) -> Result<String, String> {
+        let args = vec![
+            "-s".to_string(),
+            serial.to_string(),
+            "shell".to_string(),
+            "getprop".to_string(),
+            prop.to_string(),
+        ];
+        let out = run_silent_command(&self.adb_binary, &args, None, self.quick_timeout).await?;
+        if !out.success() {
+            return Err(format!("getprop {prop} lỗi: {}", out.stderr_lossy().trim()));
+        }
+        Ok(out.stdout_lossy().trim().to_string())
+    }
+
+    async fn check_root_id(&self, serial: &str) -> Result<String, String> {
+        let args = vec![
+            "-s".to_string(),
+            serial.to_string(),
+            "shell".to_string(),
+            "su -c id".to_string(),
+        ];
+        let out = run_silent_command(&self.adb_binary, &args, None, self.quick_timeout).await?;
+        let combined = format!(
+            "{} {}",
+            out.stdout_lossy().trim(),
+            out.stderr_lossy().trim()
+        );
+        Ok(combined.trim().to_string())
+    }
+
+    async fn check_package_path(&self, serial: &str, package_name: &str) -> Result<String, String> {
+        let args = vec![
+            "-s".to_string(),
+            serial.to_string(),
+            "shell".to_string(),
+            "pm".to_string(),
+            "path".to_string(),
+            package_name.to_string(),
+        ];
+        let out = run_silent_command(&self.adb_binary, &args, None, self.quick_timeout).await?;
+        Ok(out.stdout_lossy().trim().to_string())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

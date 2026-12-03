@@ -337,10 +337,20 @@ pub struct ProfileStore {
     base_dir: PathBuf,
 }
 
+impl Default for ProfileStore {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl ProfileStore {
     pub fn new() -> Self {
         let base_dir = Self::find_profiles_dir();
         Self { base_dir }
+    }
+
+    pub fn base_dir(&self) -> &std::path::Path {
+        &self.base_dir
     }
 
     fn find_profiles_dir() -> PathBuf {

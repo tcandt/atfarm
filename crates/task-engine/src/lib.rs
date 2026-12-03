@@ -94,6 +94,7 @@ pub struct TaskEngineRunner {
 }
 
 impl TaskEngineRunner {
+    #[allow(clippy::too_many_arguments)]
     pub fn new_preflight(
         run_id: impl Into<String>,
         device_id: impl Into<String>,

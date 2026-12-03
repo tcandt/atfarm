@@ -21,6 +21,8 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 tauri = { version = "2", features = [] }
 tokio.workspace = true
+tokio-util.workspace = true
+async-trait.workspace = true
 atfarm-contracts = { path = "../../../crates/contracts" }
 atfarm-store = { path = "../../../crates/store" }
 atfarm-device-adb = { path = "../../../crates/device-adb" }

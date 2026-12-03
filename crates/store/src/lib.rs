@@ -1,3 +1,6 @@
+pub mod instance_store;
+pub use instance_store::InstanceStore;
+
 use atfarm_contracts::{
     AppSettings, CheckpointRecord, DeviceCapabilities, DeviceRecord, DeviceStatus, EventEnvelope,
     GoldHistoryEntry, ObservationQuality, ObservationSource, RunStatus, ServiceError,
@@ -960,6 +963,7 @@ impl SqliteStore {
     }
 
     /// Records an observation. Unknown values MUST be stored as SQL NULL (`value_text = None`), never numeric zero (Section 09).
+    #[allow(clippy::too_many_arguments)]
     pub fn insert_observation(
         &self,
         device_id: &str,

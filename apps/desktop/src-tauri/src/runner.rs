@@ -158,6 +158,7 @@ impl ScenarioRunner {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
     async fn execute_session(
         &self,
         app_id: String,

@@ -1,3 +1,11 @@
+pub mod device;
+pub mod logging;
+
+pub use device::{
+    DeviceRuntimeView, DeviceState, EmulatorRecord, InstanceProfile, InstanceTaskToggle,
+};
+pub use logging::{DeviceLogEntry, LogCategory, LogLevel};
+
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -638,10 +646,10 @@ impl<T> StateField<T> {
     }
 
     pub fn check_expiration(&mut self, now_ms: u64, observed_ms: u64) {
-        if self.validity == FieldValidity::Valid {
-            if now_ms.saturating_sub(observed_ms) > self.ttl_seconds * 1000 {
-                self.validity = FieldValidity::Expired;
-            }
+        if self.validity == FieldValidity::Valid
+            && now_ms.saturating_sub(observed_ms) > self.ttl_seconds * 1000
+        {
+            self.validity = FieldValidity::Expired;
         }
     }
 }

@@ -8,6 +8,12 @@ pub struct CheckpointManager {
     pub last_evidence_sha256: Option<String>,
 }
 
+impl Default for CheckpointManager {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl CheckpointManager {
     pub fn new() -> Self {
         Self {

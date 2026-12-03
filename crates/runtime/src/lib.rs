@@ -1,4 +1,12 @@
 pub mod providers;
+pub mod reconciler;
+pub mod session_hook;
+
+pub use reconciler::{DeviceReconciler, EmulatorController, ReconcilerConfig, ReconcilerEvent};
+pub use session_hook::{
+    DeviceReadyContext, DeviceSessionHook, NoopHeartbeatHook, ReadyHeartbeatSessionHook,
+    SessionExitReason,
+};
 
 use atfarm_capture::{decode_and_verify_png, CapturePipeline, CapturedFrame};
 use atfarm_contracts::{
@@ -1144,6 +1152,7 @@ impl AtfarmRuntimeService {
 
     /// Observes character HUD fields via bounded vision worker and updates CharacterSnapshot & SQLite observations
     /// (ATF-06-03, ATF-06-05, ATF-12-01..12-05, ATF-26-02).
+    #[allow(clippy::too_many_arguments)]
     pub fn observe_character_from_crops(
         &self,
         device_id: &str,

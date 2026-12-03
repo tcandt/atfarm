@@ -37,14 +37,30 @@ pub struct EmulatorManager {
     pub ld_controller: Arc<RwLock<LdPlayerController>>,
 }
 
+impl Default for EmulatorManager {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl EmulatorManager {
     pub fn new() -> Self {
         Self::new_with_ld(None)
     }
 
     pub fn new_with_ld(custom_ld_path: Option<&str>) -> Self {
-        let adb_path = std::env::var("ADB_PATH").unwrap_or_else(|_| "adb".to_string());
-        let ld_controller = Arc::new(RwLock::new(LdPlayerController::new(custom_ld_path)));
+        let controller = LdPlayerController::new(custom_ld_path);
+        let adb_path = std::env::var("ADB_PATH").unwrap_or_else(|_| {
+            if let Some(ref ld_exe) = controller.ldconsole_path {
+                if let Some(sibling_adb) = ld_exe.parent().map(|d| d.join("adb.exe")) {
+                    if sibling_adb.exists() {
+                        return sibling_adb.to_string_lossy().to_string();
+                    }
+                }
+            }
+            "adb".to_string()
+        });
+        let ld_controller = Arc::new(RwLock::new(controller));
         Self {
             adb_path,
             ld_controller,

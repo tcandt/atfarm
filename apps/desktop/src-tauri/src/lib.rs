@@ -5,12 +5,18 @@ pub mod runner;
 
 use atfarm_capture::CapturePipeline;
 use atfarm_contracts::{
-    AppSettings, DeviceRecord, GoldHistoryEntry, IntentMutationResult, RuntimeSnapshot,
-    ServiceError, TaskConfigRecord, TaskManifest, TaskPreferenceRecord, TutorialTaskConfig,
+    AppSettings, DeviceLogEntry, DeviceRecord, DeviceRuntimeView, GoldHistoryEntry,
+    InstanceProfile, InstanceTaskToggle, IntentMutationResult, LogCategory, LogLevel,
+    RuntimeSnapshot, ServiceError, TaskConfigRecord, TaskManifest, TaskPreferenceRecord,
+    TutorialTaskConfig,
 };
-use atfarm_device_adb::RealAdbTransport;
-use atfarm_runtime::{validate_ipc_method_allowed, AtfarmRuntimeService};
-use atfarm_store::SqliteStore;
+use atfarm_device_adb::{RealAdbReadinessProbe, RealAdbTransport};
+use atfarm_diagnostics::{DeviceLogHub, DeviceLogHubConfig};
+use atfarm_runtime::{
+    validate_ipc_method_allowed, AtfarmRuntimeService, DeviceReconciler, EmulatorController,
+    ReadyHeartbeatSessionHook, ReconcilerConfig,
+};
+use atfarm_store::{InstanceStore, SqliteStore};
 use atfarm_task_engine::SystemClock;
 use atfarm_vision_client::SupervisedPythonVisionClient;
 use std::path::{Path, PathBuf};
@@ -18,7 +24,9 @@ use std::sync::Arc;
 use tokio::sync::mpsc;
 
 pub use emulator_manager::{EmulatorDevice, EmulatorManager};
-pub use ldplayer::{LdInstanceInfo, LdPlayerController, LdPlayerSettings};
+pub use ldplayer::{
+    LdInstanceInfo, LdPlayerController, LdPlayerEmulatorController, LdPlayerSettings,
+};
 pub use profile_store::{
     AccountDetails, AccountsConfig, AppProfile, AppRegistry, CoordEntry, FactionManifest,
     NvBatNhaLonConfig, NvBnctConfig, NvChinhTuyenConfig, NvPhuConfig, NvSuMonConfig,
@@ -32,6 +40,8 @@ pub struct DesktopAppHost {
     pub profile_store: Arc<ProfileStore>,
     pub emulator_manager: Arc<EmulatorManager>,
     pub scenario_runner: Arc<ScenarioRunner>,
+    pub device_reconciler: Arc<DeviceReconciler>,
+    pub log_hub: DeviceLogHub,
 }
 
 impl DesktopAppHost {
@@ -62,12 +72,157 @@ impl DesktopAppHost {
             log_sender,
         ));
 
+        // SPEC_01 core wiring: InstanceStore + DeviceLogHub + DeviceReconciler + ReadyHeartbeatSessionHook
+        let logs_dir = std::env::var("ATFARM_LOGS_DIR")
+            .map(PathBuf::from)
+            .unwrap_or_else(|_| {
+                profile_store
+                    .base_dir()
+                    .parent()
+                    .map(|p| p.join("logs").join("devices"))
+                    .unwrap_or_else(|| PathBuf::from("logs").join("devices"))
+            });
+        let log_hub = DeviceLogHub::new(DeviceLogHubConfig {
+            logs_dir,
+            ..Default::default()
+        });
+
+        let instance_store = InstanceStore::new(profile_store.base_dir());
+        let ld_emu_ctrl = Arc::new(LdPlayerEmulatorController::new(
+            emulator_manager.ld_controller.clone(),
+        ));
+        if let Some(detected) = ld_emu_ctrl.controller_path() {
+            log_hub.emit_system(
+                LogLevel::Info,
+                LogCategory::Emulator,
+                format!("[LDPlayer] Đã nhận diện controller: {detected}"),
+            );
+        } else {
+            log_hub.emit_system(
+                LogLevel::Error,
+                LogCategory::Emulator,
+                "[LDPlayer] Không tìm thấy ldconsole.exe. Vui lòng chọn đường dẫn thủ công trong Cài đặt.",
+            );
+        }
+
+        let adb_probe = Arc::new(RealAdbReadinessProbe::with_binary(
+            &emulator_manager.adb_path,
+        ));
+        let session_hook = Arc::new(ReadyHeartbeatSessionHook::new(log_hub.clone()));
+        let device_reconciler = Arc::new(DeviceReconciler::new(
+            ReconcilerConfig::default(),
+            instance_store,
+            log_hub.clone(),
+            ld_emu_ctrl,
+            adb_probe,
+            session_hook,
+        ));
+
         Ok(Self {
             runtime,
             profile_store,
             emulator_manager,
             scenario_runner,
+            device_reconciler,
+            log_hub,
         })
+    }
+
+    /// Registers all known apps from `profiles/registry.json` into `DeviceReconciler`
+    /// so every app has its package name and default task list ready for Gate 4 and per-account profiles.
+    pub async fn register_known_apps_in_reconciler(&self) {
+        if let Ok(registry) = self.profile_store.get_registry() {
+            for app in registry.apps {
+                if let Ok(profile) = self.profile_store.get_app_profile(&app.id) {
+                    let default_tasks: Vec<InstanceTaskToggle> = profile
+                        .scenarios
+                        .iter()
+                        .map(|s| InstanceTaskToggle {
+                            task_id: s.id.clone(),
+                            enabled: false,
+                            status: "NOT_STARTED".to_string(),
+                        })
+                        .collect();
+                    self.device_reconciler
+                        .register_app(&profile.id, &profile.package, default_tasks)
+                        .await;
+                }
+            }
+        }
+    }
+
+    pub async fn spec01_scan_devices(&self, app_id: &str) -> Result<Vec<DeviceRuntimeView>, String> {
+        self.register_known_apps_in_reconciler().await;
+        self.device_reconciler
+            .scan_devices(app_id)
+            .await
+            .map_err(|e| e.to_string())
+    }
+
+    pub async fn spec01_toggle_device_enabled(
+        &self,
+        app_id: &str,
+        device_id: &str,
+        enabled: bool,
+    ) -> Result<DeviceRuntimeView, String> {
+        self.device_reconciler
+            .toggle_device_enabled(app_id, device_id, enabled)
+            .await
+            .map_err(|e| e.to_string())
+    }
+
+    pub async fn spec01_toggle_all_devices(
+        &self,
+        app_id: &str,
+        enabled: bool,
+    ) -> Result<Vec<DeviceRuntimeView>, String> {
+        self.device_reconciler
+            .toggle_all_devices(app_id, enabled)
+            .await
+            .map_err(|e| e.to_string())
+    }
+
+    pub async fn spec01_toggle_instance_task(
+        &self,
+        app_id: &str,
+        device_id: &str,
+        task_id: &str,
+        enabled: bool,
+    ) -> Result<DeviceRuntimeView, String> {
+        self.device_reconciler
+            .toggle_instance_task(app_id, device_id, task_id, enabled)
+            .await
+            .map_err(|e| e.to_string())
+    }
+
+    pub async fn spec01_get_instance_profile(
+        &self,
+        app_id: &str,
+        device_id: &str,
+    ) -> Result<InstanceProfile, String> {
+        self.device_reconciler
+            .get_instance_profile(app_id, device_id)
+            .await
+            .map_err(|e| e.to_string())
+    }
+
+    pub async fn spec01_arrange_emulator_windows(&self) -> Result<String, String> {
+        self.device_reconciler
+            .arrange_emulator_windows()
+            .await
+            .map_err(|e| e.to_string())
+    }
+
+    pub fn spec01_get_device_logs(
+        &self,
+        device_id: Option<&str>,
+        limit: Option<usize>,
+    ) -> Vec<DeviceLogEntry> {
+        self.log_hub.get_device_logs(device_id, limit)
+    }
+
+    pub fn spec01_clear_device_logs(&self, device_id: Option<&str>) {
+        self.log_hub.clear_device_logs(device_id);
     }
 
     /// Dispatches a typed local IPC invocation from the desktop UI, enforcing capability allowlist (Section 05, ATF-22-02, ATF-V5-12).
@@ -95,6 +250,14 @@ impl DesktopAppHost {
                     .profile_store
                     .get_app_profile(app_id)
                     .map_err(|e| ServiceError::new("PROFILE_ERROR", e, false, correlation_id))?;
+                self.log_hub.emit_system(
+                    LogLevel::Info,
+                    LogCategory::System,
+                    format!(
+                        "Đã nạp hồ sơ ứng dụng '{}' ({})",
+                        profile.name, profile.package
+                    ),
+                );
                 return Ok(serde_json::to_value(profile).unwrap_or_default());
             }
             "get_accounts_config" => {

@@ -16,7 +16,6 @@
         "width": 480,
         "height": 820,
         "minWidth": 480,
-        "maxWidth": 480,
         "minHeight": 680,
         "decorations": false,
         "resizable": true

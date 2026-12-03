@@ -3,6 +3,8 @@ target/
 node_modules/
 dist/
 /artifacts/
+/logs/
+profiles/*/instances/
 /research/vhtk2/pulled_apk/
 /research/vhtk2/extracted/
 /research/vhtk2/official_cdn/
