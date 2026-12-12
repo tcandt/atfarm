@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "generated_by": "qa/build_sumon_v2_artifacts.cjs",
+  "status": "PARTIAL",
+  "sources": {
+    "profiles/kht2/kb/maps_catalog.json": "d2edde6c90b49410b2dbc4ac267734a8a0e6c32d9092d194574d4419bb8e4044",
+    "profiles/kht2/kb/xaphu_routes.json": "73deaeae95a9bd269af3a3ebbbcf97764dbb99a55ceecdb9111efb3e75f7aaec",
+    "profiles/kht2/kb/minimap_npcs.json": "b3579bb9a9e4018e6357b4afb7793df7a698ed9f614630ef22e3c51ff763634c",
+    "profiles/kht2/kb/dialogs_catalog.json": "4cbfa2e1ccbfff6099de4ca851d76813d0b4411b2e73cf54e9a0a6d06dca3b01",
+    "profiles/kht2/data/route-dialogs.json": "958a1a12d808faf1b20d087fd37739fd8d1b14b341e1b279602ef1c512177bfc",
+    "profiles/kht2/data/QUEST_TARGET_MAPPING.json": "3a61341062600fb2517bda679028ffc55ecf049f2c8fc5a4101ba98fa2881b40"
+  },
+  "live_verified": false,
+  "before": null,
+  "after": null,
+  "comparable_conditions": false,
+  "improvement_claim": null,
+  "reason": "Different start maps and open dialogs; no matched before/after experiment.",
+  "samples": [
+    {
+      "run": "live-r3-attached",
+      "evidence": "qa/verify-sumon-v2-20261212/live-r3-attached/observations.jsonl",
+      "duration_ms": 43176,
+      "observer_samples": 22,
+      "map_transitions": [
+        {
+          "at_ms": 1797051099476,
+          "map": 300
+        }
+      ],
+      "processes": [
+        {
+          "process": "atfarm:20484",
+          "samples": 22,
+          "cpu_percent_one_logical_core": 17.66,
+          "peak_working_set_bytes": 54923264,
+          "peak_private_bytes": 15478784
+        },
+        {
+          "process": "dnplayer:31332",
+          "samples": 22,
+          "cpu_percent_one_logical_core": 1.52,
+          "peak_working_set_bytes": 322691072,
+          "peak_private_bytes": 196206592
+        },
+        {
+          "process": "Ld9BoxHeadless:38728",
+          "samples": 22,
+          "cpu_percent_one_logical_core": 179.93,
+          "peak_working_set_bytes": 2300534784,
+          "peak_private_bytes": 6408740864
+        }
+      ],
+      "move_commands_per_second": null,
+      "clicks_per_second": null,
+      "runtime_reads_per_second": null,
+      "processing_latency_ms": null,
+      "path_recalculations": null,
+      "duplicate_dispatches": null,
+      "unsupported_metrics_reason": "Observer samples snapshots/process counters, not all native sends or internal reads."
+    },
+    {
+      "run": "live-r4",
+      "evidence": "qa/verify-sumon-v2-20261212/live-r4/observations.jsonl",
+      "duration_ms": 31020,
+      "observer_samples": 16,
+      "map_transitions": [
+        {
+          "at_ms": 1797051465720,
+          "map": 300
+        }
+      ],
+      "processes": [
+        {
+          "process": "atfarm:9100",
+          "samples": 16,
+          "cpu_percent_one_logical_core": 23.77,
+          "peak_working_set_bytes": 55631872,
+          "peak_private_bytes": 16175104
+        },
+        {
+          "process": "dnplayer:31332",
+          "samples": 16,
+          "cpu_percent_one_logical_core": 2.57,
+          "peak_working_set_bytes": 322691072,
+          "peak_private_bytes": 196206592
+        },
+        {
+          "process": "Ld9BoxHeadless:38728",
+          "samples": 16,
+          "cpu_percent_one_logical_core": 175.89,
+          "peak_working_set_bytes": 2312929280,
+          "peak_private_bytes": 6475063296
+        }
+      ],
+      "move_commands_per_second": null,
+      "clicks_per_second": null,
+      "runtime_reads_per_second": null,
+      "processing_latency_ms": null,
+      "path_recalculations": null,
+      "duplicate_dispatches": null,
+      "unsupported_metrics_reason": "Observer samples snapshots/process counters, not all native sends or internal reads."
+    },
+    {
+      "run": "live-r5",
+      "evidence": "qa/verify-sumon-v2-20261212/live-r5/observations.jsonl",
+      "duration_ms": 88534,
+      "observer_samples": 44,
+      "map_transitions": [
+        {
+          "at_ms": 1797052163524,
+          "map": 300
+        },
+        {
+          "at_ms": 1797052167719,
+          "map": 312
+        },
+        {
+          "at_ms": 1797052178055,
+          "map": 350
+        },
+        {
+          "at_ms": 1797052211022,
+          "map": 312
+        }
+      ],
+      "processes": [
+        {
+          "process": "atfarm:35960",
+          "samples": 44,
+          "cpu_percent_one_logical_core": 21.43,
+          "peak_working_set_bytes": 56758272,
+          "peak_private_bytes": 16515072
+        },
+        {
+          "process": "dnplayer:31332",
+          "samples": 44,
+          "cpu_percent_one_logical_core": 1.75,
+          "peak_working_set_bytes": 322695168,
+          "peak_private_bytes": 196206592
+        },
+        {
+          "process": "Ld9BoxHeadless:38728",
+          "samples": 44,
+          "cpu_percent_one_logical_core": 158.1,
+          "peak_working_set_bytes": 2378964992,
+          "peak_private_bytes": 6697132032
+        }
+      ],
+      "move_commands_per_second": null,
+      "clicks_per_second": null,
+      "runtime_reads_per_second": null,
+      "processing_latency_ms": null,
+      "path_recalculations": null,
+      "duplicate_dispatches": null,
+      "unsupported_metrics_reason": "Observer samples snapshots/process counters, not all native sends or internal reads."
+    },
+    {
+      "run": "live-r6",
+      "evidence": "qa/verify-sumon-v2-20261212/live-r6/observations.jsonl",
+      "duration_ms": 22804,
+      "observer_samples": 12,
+      "map_transitions": [
+        {
+          "at_ms": 1797052752114,
+          "map": 312
+        }
+      ],
+      "processes": [
+        {
+          "process": "atfarm:31656",
+          "samples": 12,
+          "cpu_percent_one_logical_core": 17.61,
+          "peak_working_set_bytes": 55652352,
+          "peak_private_bytes": 16547840
+        },
+        {
+          "process": "dnplayer:31332",
+          "samples": 12,
+          "cpu_percent_one_logical_core": 1.92,
+          "peak_working_set_bytes": 322646016,
+          "peak_private_bytes": 196063232
+        },
+        {
+          "process": "Ld9BoxHeadless:38728",
+          "samples": 12,
+          "cpu_percent_one_logical_core": 158.21,
+          "peak_working_set_bytes": 2427084800,
+          "peak_private_bytes": 6693687296
+        }
+      ],
+      "move_commands_per_second": null,
+      "clicks_per_second": null,
+      "runtime_reads_per_second": null,
+      "processing_latency_ms": null,
+      "path_recalculations": null,
+      "duplicate_dispatches": null,
+      "unsupported_metrics_reason": "Observer samples snapshots/process counters, not all native sends or internal reads."
+    },
+    {
+      "run": "live-r6-resume",
+      "evidence": "qa/verify-sumon-v2-20261212/live-r6-resume/observations.jsonl",
+      "duration_ms": 35040,
+      "observer_samples": 18,
+      "map_transitions": [
+        {
+          "at_ms": 1797052879459,
+          "map": 312
+        },
+        {
+          "at_ms": 1797052881552,
+          "map": 350
+        }
+      ],
+      "processes": [
+        {
+          "process": "atfarm:31656",
+          "samples": 18,
+          "cpu_percent_one_logical_core": 25.91,
+          "peak_working_set_bytes": 57581568,
+          "peak_private_bytes": 17350656
+        },
+        {
+          "process": "dnplayer:31332",
+          "samples": 18,
+          "cpu_percent_one_logical_core": 1.43,
+          "peak_working_set_bytes": 322682880,
+          "peak_private_bytes": 196141056
+        },
+        {
+          "process": "Ld9BoxHeadless:38728",
+          "samples": 18,
+          "cpu_percent_one_logical_core": 179.79,
+          "peak_working_set_bytes": 2423242752,
+          "peak_private_bytes": 6691651584
+        }
+      ],
+      "move_commands_per_second": null,
+      "clicks_per_second": null,
+      "runtime_reads_per_second": null,
+      "processing_latency_ms": null,
+      "path_recalculations": null,
+      "duplicate_dispatches": null,
+      "unsupported_metrics_reason": "Observer samples snapshots/process counters, not all native sends or internal reads."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "mappings": [
+    {
+      "mission_id": 1729,
+      "description_label": "Phi tặc",
+      "actual_target_name": "Trộm vặt",
+      "runtime_authorized": true,
+      "verification_status": "OPERATOR_REPORTED",
+      "provenance": "Operator observation supplied on 2026-12-12: progress increases only after killing Trộm vặt. Independent ATFarm kill/progress verification pending.",
+      "confirmation_rule": "Same mission/session/map, exact Kind 0 target identity, observed death and subsequent positive quest progress delta."
+    }
+  ]
+}

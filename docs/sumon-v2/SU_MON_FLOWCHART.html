@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Sư Môn V2 — luồng và trạng thái kiểm chứng</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.5 system-ui,sans-serif;background:#101827;color:#e8edf5}
+body{max-width:1180px;margin:0 auto;padding:28px}h1{margin:0 0 8px;font-size:28px}
+p{color:#bac8da}main{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+section{min-width:0;overflow-wrap:anywhere;border:1px solid #38465c;border-radius:8px;padding:20px;background:#172237}
+.step{border-left:4px solid #49d1b4;border-radius:6px;padding:12px 16px;margin:10px 0;background:#21324a}
+.branch{border-color:#eabb60}.stop{border-color:#f08d8d}
+.arrow{text-align:center;color:#7fd5c7}summary{cursor:pointer;font-weight:650}
+details{margin:14px 0;border-top:1px solid #38465c;padding-top:14px}
+small{color:#b8c7db}.tag{display:inline-block;padding:3px 8px;background:#644b20;border-radius:5px;color:#ffe2a6}
+button{border:1px solid #52647e;border-radius:6px;background:#22354f;color:inherit;padding:8px 14px;cursor:pointer}
+@media(max-width:800px){main{grid-template-columns:1fr}body{padding:16px}}
+@media print{button{display:none}:root,section,.step{background:white;color:black}p,small{color:#333}}
+</style>
+<h1>Auto Sư Môn V2</h1>
+<p><span class="tag">PARTIAL — chưa nghiệm thu toàn chuỗi</span>
+ Sơ đồ thiết kế đối chiếu mã hiện có. Các nhánh chưa có bằng chứng RAM/live giữ trạng thái chưa xác minh.</p>
+<button onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">Mở các nhánh</button>
+<button onclick="window.print()">In / lưu PDF</button>
+<main>
+<section aria-label="Vòng nhiệm vụ">
+<h2>Vòng lặp tối đa 10 lượt</h2>
+<div class="step">INIT → SYNC_PLAYER → SYNC_DAILY_COUNTER<br><small>Đúng nhân vật, phiên pin, nhiệm vụ và bộ đếm game.</small></div>
+<div class="arrow">↓</div>
+<div class="step branch">CHECK_ACTIVE_QUEST<br><strong>Có nhiệm vụ:</strong> tiếp tục ngay, kể cả lượt thứ 10.<br><strong>Chưa có:</strong> qua CHECK_DAILY_LIMIT.</div>
+<div class="step branch">CHECK_DAILY_LIMIT<br>Hoàn thành 10 → DAILY_COMPLETED.<br>Đã nhận 10 → không nhận thêm.<br>Thiếu lượt nhận/ngày server → tạm dừng nhận mới.<br>Còn lượt đã xác minh → về môn phái, ACCEPT_QUEST → VERIFY_ACCEPT.</div>
+<div class="arrow">↓ nhiệm vụ xuất hiện trong RAM</div>
+<div class="step">READ_QUEST → CLASSIFY_QUEST → VALIDATE_TARGET<br><small>Tách mô tả khỏi tên mục tiêu. Mapping #1729: Phi tặc → đúng “Trộm vặt”. Mapping hiện do người vận hành xác nhận; cần witness tiến độ live độc lập.</small></div>
+<div class="arrow">↓ đúng tên / Kind / danh tính / map</div>
+<div class="step">EXECUTE_QUEST → VERIFY_PROGRESS → CHECK_COMPLETION<br><small>Hạ mục tiêu đang khóa → nhặt đồ hợp lệ theo cấu hình → quét tiếp. Ba lần chết có quan sát nhưng không có credit → dừng chẩn đoán. Không coi mất khỏi pool là đã chết.</small></div>
+<div class="arrow">↓ đủ tiến độ; nếu chưa đủ, quay lại EXECUTE_QUEST</div>
+<div class="step">PLAN_RETURN_ROUTE → RETURN_TO_SCHOOL<br><small>Chọn nhánh theo bản đồ và điều kiện hiện tại ở cột bên.</small></div>
+<div class="arrow">↓ đúng map / NPC / trang thoại</div>
+<div class="step">SUBMIT_QUEST → VERIFY_REWARD<br><small>Chỉ một lần gửi; chờ nhiệm vụ cũ mất, completed +1 và cống hiến tăng. Hết 15 giây không có ACK → lỗi; không tự bấm trả lặp.</small></div>
+<div class="arrow">↺ đồng bộ lại counter; chưa đủ 10 → vòng tiếp theo</div>
+<div class="step stop">DAILY_COMPLETED: HOÀN THÀNH 10/10<br><small>Dừng riêng Sư Môn. Không dùng giờ máy để giả lập reset server.</small></div>
+</section>
+<section aria-label="Nhánh di chuyển và phục hồi">
+<h2>Quay về Sư Môn</h2>
+<details open><summary>Đúng môn phái</summary><p>Tiếp cận trực tiếp Chưởng môn/NPC nhiệm vụ bằng tọa độ và danh tính có nguồn. Không vòng qua thành.</p></details>
+<details open><summary>Môn phái khác</summary><p>NPC xuống núi có thoại đã duyệt → xác nhận thành thị → Sứ giả đúng phái → xác nhận map môn phái → Chưởng môn. Thoại từng phái cần bằng chứng riêng.</p></details>
+<details open><summary>Thành thị</summary><p>Sứ giả khả dụng → lựa chọn về đúng môn phái đã whitelist → map ACK → NPC trả/nhận nhiệm vụ.</p></details>
+<details open><summary>Bãi quái / bản đồ trung gian</summary><p>Chỉ dùng phương thức đã xác minh và đang khả dụng: native ActionPoint, tuyến cổng, Xa Phu hoặc phù có binding hợp lệ. Kỹ năng/phù chưa xác minh không tự mở khóa.</p></details>
+<h2>Timeout và dự phòng</h2>
+<div class="step branch">ActionPoint không có tiến triển → hết ngân sách thử → đồ thị tới bãi quái đã xác định. Chỉ dùng tuyến Chưởng môn khi chưa có đích bãi. Cạnh tuyến thất bại → tìm cạnh dự phòng hợp lệ. Không có tuyến → UNKNOWN.</div>
+<div class="step stop">RECOVERY → PAUSED / NEEDS_ATTENTION<br><small>Map chưa ổn định, sai danh tính mục tiêu, thoại ngoài whitelist, mất kết nối hoặc không có ACK: ngừng hành động tương ứng và giữ bằng chứng. Chỉ tiếp tục từ snapshot tươi đã xác minh.</small></div>
+<details open><summary>Mức triển khai</summary><p>FSM hiện bọc planner Rust đã có. Không phải mọi nhãn trong sơ đồ đều là một state thực thi độc lập. Accepted counter/ngày/reset chưa có binding; full 10/10, mọi môn phái và Phi tặc cần kiểm thử live riêng.</p></details>
+<small>Bản HTML thủ công dùng bố cục luồng dọc. Bản ứng viên Archify không đạt kiểm tra đường nối; không công bố là Archify showcase PASS.</small>
+</section>
+</main>
+</html>

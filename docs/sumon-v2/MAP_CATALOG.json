@@ -1,0 +1,5984 @@
+{
+  "schema_version": 1,
+  "generated_by": "qa/build_sumon_v2_artifacts.cjs",
+  "status": "PARTIAL",
+  "sources": {
+    "profiles/kht2/kb/maps_catalog.json": "d2edde6c90b49410b2dbc4ac267734a8a0e6c32d9092d194574d4419bb8e4044",
+    "profiles/kht2/kb/xaphu_routes.json": "73deaeae95a9bd269af3a3ebbbcf97764dbb99a55ceecdb9111efb3e75f7aaec",
+    "profiles/kht2/kb/minimap_npcs.json": "b3579bb9a9e4018e6357b4afb7793df7a698ed9f614630ef22e3c51ff763634c",
+    "profiles/kht2/kb/dialogs_catalog.json": "d85ffae754a9437aada4f0f6462dfa17391880b5886bb721870e5aa39c39d4ed",
+    "profiles/kht2/data/route-dialogs.json": "958a1a12d808faf1b20d087fd37739fd8d1b14b341e1b279602ef1c512177bfc",
+    "profiles/kht2/data/sumon-dialogs.json": "267b3c876cc9f6a66920bb46e248ad00b2b59a0f4138df80985d2ed02e358464",
+    "profiles/kht2/data/QUEST_TARGET_MAPPING.json": "3a61341062600fb2517bda679028ffc55ecf049f2c8fc5a4101ba98fa2881b40"
+  },
+  "live_verified": false,
+  "maps": [
+    {
+      "map_id": 100,
+      "name": "Tuyền Châu",
+      "pinyin": "qz",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "CITY",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 102,
+      "name": "Đào Hoa đảo",
+      "pinyin": "thd",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 109,
+          "target_map_name": "Thanh Âm động_1",
+          "via_npc": "",
+          "npc_x": 174,
+          "npc_y": 173
+        },
+        {
+          "target_map_id": 104,
+          "target_map_name": "Đông Hải Hải Tân 2",
+          "via_npc": "Thuyền Phu Đào Hoa đảo",
+          "npc_x": 182,
+          "npc_y": 197
+        },
+        {
+          "target_map_id": 6009,
+          "target_map_name": "Đào Hoa Tiểu Sạn",
+          "via_npc": "Môn Đồng",
+          "npc_x": 182,
+          "npc_y": 191
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 103,
+      "name": "Đông Hải Hải Tân 1",
+      "pinyin": "dhhby",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 108,
+          "target_map_name": "Bắc Tuyền Châu",
+          "via_npc": "",
+          "npc_x": 206,
+          "npc_y": 189
+        },
+        {
+          "target_map_id": 104,
+          "target_map_name": "Đông Hải Hải Tân 2",
+          "via_npc": "",
+          "npc_x": 233,
+          "npc_y": 197
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 104,
+      "name": "Đông Hải Hải Tân 2",
+      "pinyin": "dhhbe",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 103,
+          "target_map_name": "Đông Hải Hải Tân 1",
+          "via_npc": "",
+          "npc_x": 160,
+          "npc_y": 195
+        },
+        {
+          "target_map_id": 102,
+          "target_map_name": "Đào Hoa đảo",
+          "via_npc": "Thuyền phu Hải Tân",
+          "npc_x": 196,
+          "npc_y": 185
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 105,
+      "name": "Tây Tuyền Châu",
+      "pinyin": "qzfx",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 1001,
+          "target_map_name": "Tuyền Châu",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 200
+        },
+        {
+          "target_map_id": 407,
+          "target_map_name": "Ngũ Độc Giáo",
+          "via_npc": "",
+          "npc_x": 174,
+          "npc_y": 179
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 106,
+      "name": "Long Tuyền Thôn",
+      "pinyin": "lqc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 108,
+          "target_map_name": "Bắc Tuyền Châu",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 1601,
+          "target_map_name": "Dương Châu",
+          "via_npc": "",
+          "npc_x": 195,
+          "npc_y": 179
+        },
+        {
+          "target_map_id": 111,
+          "target_map_name": "Thanh Khê động",
+          "via_npc": "",
+          "npc_x": 194,
+          "npc_y": 184
+        },
+        {
+          "target_map_id": 118,
+          "target_map_name": "Dao Tiên động",
+          "via_npc": "Lâm Tịch",
+          "npc_x": 194,
+          "npc_y": 191
+        },
+        {
+          "target_map_id": 6016,
+          "target_map_name": "Mai Trang",
+          "via_npc": "Mai Trang Thư Đồng",
+          "npc_x": 162,
+          "npc_y": 193
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 107,
+      "name": "Vũ Di sơn",
+      "pinyin": "wys",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 112,
+          "target_map_name": "Lưỡng Thủy động_1",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 184
+        },
+        {
+          "target_map_id": 108,
+          "target_map_name": "Bắc Tuyền Châu",
+          "via_npc": "",
+          "npc_x": 160,
+          "npc_y": 197
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 108,
+      "name": "Bắc Tuyền Châu",
+      "pinyin": "qzfb",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 103,
+          "target_map_name": "Đông Hải Hải Tân 1",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 200
+        },
+        {
+          "target_map_id": 107,
+          "target_map_name": "Vũ Di sơn",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 179
+        },
+        {
+          "target_map_id": 1001,
+          "target_map_name": "Tuyền Châu",
+          "via_npc": "",
+          "npc_x": 174,
+          "npc_y": 200
+        },
+        {
+          "target_map_id": 106,
+          "target_map_name": "Long Tuyền Thôn",
+          "via_npc": "",
+          "npc_x": 173,
+          "npc_y": 179
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 109,
+      "name": "Thanh Âm động_1",
+      "pinyin": "qydyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 102,
+          "target_map_name": "Đào Hoa đảo",
+          "via_npc": "",
+          "npc_x": 198,
+          "npc_y": 171
+        },
+        {
+          "target_map_id": 110,
+          "target_map_name": "Thanh Âm động_2",
+          "via_npc": "",
+          "npc_x": 164,
+          "npc_y": 197
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 110,
+      "name": "Thanh Âm động_2",
+      "pinyin": "qydec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 109,
+          "target_map_name": "Thanh Âm động_1",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 167
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 111,
+      "name": "Thanh Khê động",
+      "pinyin": "qxd",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 106,
+          "target_map_name": "Long Tuyền Thôn",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 200
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 112,
+      "name": "Lưỡng Thủy động_1",
+      "pinyin": "lsdyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 107,
+          "target_map_name": "Vũ Di sơn",
+          "via_npc": "",
+          "npc_x": 194,
+          "npc_y": 168
+        },
+        {
+          "target_map_id": 113,
+          "target_map_name": "Lưỡng Thủy động_2",
+          "via_npc": "",
+          "npc_x": 211,
+          "npc_y": 185
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 113,
+      "name": "Lưỡng Thủy động_2",
+      "pinyin": "lsdec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 112,
+          "target_map_name": "Lưỡng Thủy động_1",
+          "via_npc": "",
+          "npc_x": 192,
+          "npc_y": 207
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 114,
+      "name": "Vương Mẫu động_1",
+      "pinyin": "wmdyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 151,
+          "target_map_name": "Vân Mộng Trạch",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 218
+        },
+        {
+          "target_map_id": 115,
+          "target_map_name": "Vương Mẫu động_2",
+          "via_npc": "",
+          "npc_x": 210,
+          "npc_y": 228
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 115,
+      "name": "Vương Mẫu động_2",
+      "pinyin": "wmdec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 114,
+          "target_map_name": "Vương Mẫu động_1",
+          "via_npc": "",
+          "npc_x": 209,
+          "npc_y": 201
+        },
+        {
+          "target_map_id": 116,
+          "target_map_name": "Vương Mẫu động-3",
+          "via_npc": "",
+          "npc_x": 220,
+          "npc_y": 209
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 116,
+      "name": "Vương Mẫu động-3",
+      "pinyin": "wmdsc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 115,
+          "target_map_name": "Vương Mẫu động_2",
+          "via_npc": "",
+          "npc_x": 215,
+          "npc_y": 191
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 118,
+      "name": "Dao Tiên động",
+      "pinyin": "yxd",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 106,
+          "target_map_name": "Long Tuyền Thôn",
+          "via_npc": "",
+          "npc_x": 201,
+          "npc_y": 200
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 150,
+      "name": "Dương Châu",
+      "pinyin": "yz",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "CITY",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 151,
+      "name": "Vân Mộng Trạch",
+      "pinyin": "ymz",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 114,
+          "target_map_name": "Vương Mẫu động_1",
+          "via_npc": "",
+          "npc_x": 169,
+          "npc_y": 169
+        },
+        {
+          "target_map_id": 1601,
+          "target_map_name": "Dương Châu",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 193
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 152,
+      "name": "Minh Giáo",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "SCHOOL",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 200,
+      "name": "Biện Kinh",
+      "pinyin": "bj",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [
+        {
+          "target_map_id": 203,
+          "label": "Tây Biện Kinh",
+          "minimap_x": 244,
+          "minimap_y": 190
+        },
+        {
+          "target_map_id": 205,
+          "label": "Đông Biện Kinh",
+          "minimap_x": 1030,
+          "minimap_y": 603
+        },
+        {
+          "target_map_id": 201,
+          "label": "Nam Biện Kinh",
+          "minimap_x": 247,
+          "minimap_y": 583
+        }
+      ],
+      "teleport_routes": [],
+      "classification": "CITY",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 201,
+      "name": "Nam Biện Kinh",
+      "pinyin": "bjfn",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 200,
+          "label": "Biện Kinh",
+          "minimap_x": 402,
+          "minimap_y": 28
+        },
+        {
+          "target_map_id": 207,
+          "label": "Nhị Long sơn",
+          "minimap_x": 366,
+          "minimap_y": 413
+        },
+        {
+          "target_map_id": 202,
+          "label": "Hạnh Hoa thôn",
+          "minimap_x": 35,
+          "minimap_y": 410
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 2001,
+          "target_map_name": "Biện Kinh",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 173
+        },
+        {
+          "target_map_id": 207,
+          "target_map_name": "Nhị Long sơn",
+          "via_npc": "",
+          "npc_x": 195,
+          "npc_y": 198
+        },
+        {
+          "target_map_id": 202,
+          "target_map_name": "Hạnh Hoa thôn",
+          "via_npc": "",
+          "npc_x": 175,
+          "npc_y": 198
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 202,
+      "name": "Hạnh Hoa thôn",
+      "pinyin": "xhc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 201,
+          "label": "Nam Biện Kinh",
+          "minimap_x": 542,
+          "minimap_y": 62
+        },
+        {
+          "target_map_id": 210,
+          "label": "Dương Trung động",
+          "minimap_x": 79,
+          "minimap_y": 435
+        },
+        {
+          "target_map_id": 209,
+          "label": "Dương Châu",
+          "minimap_x": 59,
+          "minimap_y": 508
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 201,
+          "target_map_name": "Nam Biện Kinh",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 169
+        },
+        {
+          "target_map_id": 210,
+          "target_map_name": "Dương Trung động-1",
+          "via_npc": "",
+          "npc_x": 169,
+          "npc_y": 194
+        },
+        {
+          "target_map_id": 1601,
+          "target_map_name": "Dương Châu",
+          "via_npc": "",
+          "npc_x": 168,
+          "npc_y": 197
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 203,
+      "name": "Tây Biện Kinh",
+      "pinyin": "bjfx",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 200,
+          "label": "Biện Kinh",
+          "minimap_x": 447,
+          "minimap_y": 441
+        },
+        {
+          "target_map_id": 204,
+          "label": "Thiếu Lâm",
+          "minimap_x": 47,
+          "minimap_y": 21
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 2001,
+          "target_map_name": "Biện Kinh",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 197
+        },
+        {
+          "target_map_id": 204,
+          "target_map_name": "Thiếu Lâm",
+          "via_npc": "",
+          "npc_x": 171,
+          "npc_y": 171
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 204,
+      "name": "Thiếu Lâm",
+      "pinyin": "sl",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [
+        {
+          "target_map_id": 350,
+          "label": "Linh Bảo sơn",
+          "minimap_x": 207,
+          "minimap_y": 668
+        },
+        {
+          "target_map_id": 203,
+          "label": "Tây Biện Kinh",
+          "minimap_x": 977,
+          "minimap_y": 646
+        },
+        {
+          "target_map_id": 213,
+          "label": "Thiếu Lâm mật thất",
+          "minimap_x": 1016,
+          "minimap_y": 248
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 2001,
+          "target_map_name": "Biện Kinh",
+          "via_npc": "Tịnh Viên",
+          "npc_x": 188,
+          "npc_y": 206
+        },
+        {
+          "target_map_id": 203,
+          "target_map_name": "Tây Biện Kinh",
+          "via_npc": "",
+          "npc_x": 221,
+          "npc_y": 220
+        },
+        {
+          "target_map_id": 218,
+          "target_map_name": "Linh Bảo sơn",
+          "via_npc": "",
+          "npc_x": 172,
+          "npc_y": 221
+        },
+        {
+          "target_map_id": 213,
+          "target_map_name": "Thiếu Lâm mật thất-1",
+          "via_npc": "",
+          "npc_x": 223,
+          "npc_y": 196
+        }
+      ],
+      "classification": "SCHOOL",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 205,
+      "name": "Đông Biện Kinh",
+      "pinyin": "bjfd",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 200,
+          "label": "Biện Kinh",
+          "minimap_x": 37,
+          "minimap_y": 30
+        },
+        {
+          "target_map_id": 207,
+          "label": "Nhị Long sơn",
+          "minimap_x": 37,
+          "minimap_y": 423
+        },
+        {
+          "target_map_id": 604,
+          "label": "Nhạn Môn quan",
+          "minimap_x": 517,
+          "minimap_y": 31
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 604,
+          "target_map_name": "Nhạn Môn quan",
+          "via_npc": "",
+          "npc_x": 225,
+          "npc_y": 178
+        },
+        {
+          "target_map_id": 219,
+          "target_map_name": "Thiên Ba Dương phủ",
+          "via_npc": "",
+          "npc_x": 221,
+          "npc_y": 214
+        },
+        {
+          "target_map_id": 207,
+          "target_map_name": "Nhị Long sơn",
+          "via_npc": "",
+          "npc_x": 195,
+          "npc_y": 202
+        },
+        {
+          "target_map_id": 2001,
+          "target_map_name": "Biện Kinh",
+          "via_npc": "",
+          "npc_x": 195,
+          "npc_y": 178
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 207,
+      "name": "Nhị Long sơn",
+      "pinyin": "els",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 205,
+          "label": "Đông Biện Kinh",
+          "minimap_x": 642,
+          "minimap_y": 93
+        },
+        {
+          "target_map_id": 201,
+          "label": "Nam Biện Kinh",
+          "minimap_x": 43,
+          "minimap_y": 58
+        },
+        {
+          "target_map_id": 208,
+          "label": "Lương Sơn Bạc",
+          "minimap_x": 638,
+          "minimap_y": 493
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 201,
+          "target_map_name": "Nam Biện Kinh",
+          "via_npc": "",
+          "npc_x": 161,
+          "npc_y": 171
+        },
+        {
+          "target_map_id": 208,
+          "target_map_name": "Lương Sơn Bạc",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 199
+        },
+        {
+          "target_map_id": 205,
+          "target_map_name": "Đông Biện Kinh",
+          "via_npc": "",
+          "npc_x": 198,
+          "npc_y": 173
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 208,
+      "name": "Lương Sơn Bạc",
+      "pinyin": "lsb",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 207,
+          "label": "Nhị Long sơn",
+          "minimap_x": 217,
+          "minimap_y": 638
+        },
+        {
+          "target_map_id": 209,
+          "label": "Dã Trư lâm",
+          "minimap_x": 377,
+          "minimap_y": 648
+        },
+        {
+          "target_map_id": 215,
+          "label": "Hắc Phong động",
+          "minimap_x": 372,
+          "minimap_y": 183
+        },
+        {
+          "target_map_id": 215,
+          "label": "Hắc Phong động",
+          "minimap_x": 123,
+          "minimap_y": 288
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 215,
+          "target_map_name": "Hắc Phong động",
+          "via_npc": "",
+          "npc_x": 182,
+          "npc_y": 184
+        },
+        {
+          "target_map_id": 207,
+          "target_map_name": "Nhị Long sơn",
+          "via_npc": "",
+          "npc_x": 187,
+          "npc_y": 206
+        },
+        {
+          "target_map_id": 217,
+          "target_map_name": "Dã Trư lâm",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 206
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 209,
+      "name": "Cái Bang",
+      "pinyin": "gb",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [
+        {
+          "target_map_id": 208,
+          "label": "Dã Trư lâm",
+          "minimap_x": 657,
+          "minimap_y": 63
+        },
+        {
+          "target_map_id": 216,
+          "label": "Tường Vân động",
+          "minimap_x": 187,
+          "minimap_y": 58
+        },
+        {
+          "target_map_id": 202,
+          "label": "Dương Châu",
+          "minimap_x": 72,
+          "minimap_y": 303
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 1601,
+          "target_map_name": "Dương Châu",
+          "via_npc": "Hồng Thất",
+          "npc_x": 190,
+          "npc_y": 202
+        },
+        {
+          "target_map_id": 217,
+          "target_map_name": "Dã Trư lâm",
+          "via_npc": "",
+          "npc_x": 214,
+          "npc_y": 191
+        },
+        {
+          "target_map_id": 1601,
+          "target_map_name": "Dương Châu",
+          "via_npc": "",
+          "npc_x": 178,
+          "npc_y": 205
+        },
+        {
+          "target_map_id": 216,
+          "target_map_name": "Tường Vân động",
+          "via_npc": "",
+          "npc_x": 185,
+          "npc_y": 192
+        }
+      ],
+      "classification": "SCHOOL",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 210,
+      "name": "Dương Trung động-1",
+      "pinyin": "yzdyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 202,
+          "label": "Hạnh Hoa thôn",
+          "minimap_x": 687,
+          "minimap_y": 324
+        },
+        {
+          "target_map_id": 211,
+          "label": "Dương Trung động-2",
+          "minimap_x": 37,
+          "minimap_y": 112
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 211,
+          "target_map_name": "Dương Trung động-2",
+          "via_npc": "",
+          "npc_x": 160,
+          "npc_y": 186
+        },
+        {
+          "target_map_id": 202,
+          "target_map_name": "Hạnh Hoa thôn",
+          "via_npc": "",
+          "npc_x": 200,
+          "npc_y": 199
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 211,
+      "name": "Dương Trung động-2",
+      "pinyin": "yzdec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 210,
+          "label": "Dương Trung động-1",
+          "minimap_x": 1157,
+          "minimap_y": 173
+        },
+        {
+          "target_map_id": 212,
+          "label": "Dương Trung động-3",
+          "minimap_x": 153,
+          "minimap_y": 130
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 210,
+          "target_map_name": "Dương Trung động-1",
+          "via_npc": "",
+          "npc_x": 249,
+          "npc_y": 197
+        },
+        {
+          "target_map_id": 212,
+          "target_map_name": "Dương Trung động-3",
+          "via_npc": "",
+          "npc_x": 187,
+          "npc_y": 195
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 212,
+      "name": "Dương Trung động-3",
+      "pinyin": "yzdsc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 211,
+          "label": "Dương Trung động-2",
+          "minimap_x": 726,
+          "minimap_y": 326
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 211,
+          "target_map_name": "Dương Trung động-2",
+          "via_npc": "",
+          "npc_x": 200,
+          "npc_y": 199
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 213,
+      "name": "Thiếu Lâm mật thất-1",
+      "pinyin": "slmsyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 204,
+          "label": "Thiếu Lâm",
+          "minimap_x": 479,
+          "minimap_y": 311
+        },
+        {
+          "target_map_id": 214,
+          "label": "Thiếu Lâm mật thất-2",
+          "minimap_x": 77,
+          "minimap_y": 361
+        },
+        {
+          "target_map_id": 214,
+          "label": "Thiếu Lâm mật thất-2",
+          "minimap_x": 645,
+          "minimap_y": 506
+        },
+        {
+          "target_map_id": 214,
+          "label": "Thiếu Lâm mật thất-2",
+          "minimap_x": 860,
+          "minimap_y": 221
+        },
+        {
+          "target_map_id": 214,
+          "label": "Thiếu Lâm mật thất-2",
+          "minimap_x": 457,
+          "minimap_y": 23
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 214,
+          "target_map_name": "Thiếu Lâm mật thất-2",
+          "via_npc": "",
+          "npc_x": 178,
+          "npc_y": 203
+        },
+        {
+          "target_map_id": 204,
+          "target_map_name": "Thiếu Lâm",
+          "via_npc": "",
+          "npc_x": 203,
+          "npc_y": 200
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 214,
+      "name": "Thiếu Lâm mật thất-2",
+      "pinyin": "slmsec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 213,
+          "label": "Thiếu Lâm mật thất-1",
+          "minimap_x": 432,
+          "minimap_y": 208
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 213,
+          "target_map_name": "Thiếu Lâm mật thất-1",
+          "via_npc": "",
+          "npc_x": 204,
+          "npc_y": 199
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 215,
+      "name": "Hắc Phong động",
+      "pinyin": "hfd",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 208,
+          "label": "Lương Sơn Bạc",
+          "minimap_x": 522,
+          "minimap_y": 471
+        },
+        {
+          "target_map_id": 208,
+          "label": "Lương Sơn Bạc",
+          "minimap_x": 162,
+          "minimap_y": 392
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 208,
+          "target_map_name": "Lương Sơn Bạc",
+          "via_npc": "",
+          "npc_x": 217,
+          "npc_y": 208
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 216,
+      "name": "Tường Vân động",
+      "pinyin": "xyd",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 209,
+          "label": "Cái Bang",
+          "minimap_x": 128,
+          "minimap_y": 23
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 209,
+          "target_map_name": "Cái Bang",
+          "via_npc": "",
+          "npc_x": 198,
+          "npc_y": 200
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 217,
+      "name": "Dã Trư lâm",
+      "pinyin": "yzl",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 350,
+          "label": "Cái Bang",
+          "minimap_x": 66,
+          "minimap_y": 525
+        },
+        {
+          "target_map_id": 350,
+          "label": "Lương Sơn Bạc",
+          "minimap_x": 952,
+          "minimap_y": 83
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 208,
+          "target_map_name": "Lương Sơn Bạc",
+          "via_npc": "",
+          "npc_x": 255,
+          "npc_y": 174
+        },
+        {
+          "target_map_id": 209,
+          "target_map_name": "Cái Bang",
+          "via_npc": "",
+          "npc_x": 200,
+          "npc_y": 202
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 218,
+      "name": "Linh Bảo sơn",
+      "pinyin": "lbs",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 350,
+          "label": "Thiếu Lâm",
+          "minimap_x": 665,
+          "minimap_y": 64
+        },
+        {
+          "target_map_id": 350,
+          "label": "Tương Dương",
+          "minimap_x": 77,
+          "minimap_y": 468
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 204,
+          "target_map_name": "Thiếu Lâm",
+          "via_npc": "",
+          "npc_x": 237,
+          "npc_y": 202
+        },
+        {
+          "target_map_id": 3501,
+          "target_map_name": "Tương Dương",
+          "via_npc": "",
+          "npc_x": 200,
+          "npc_y": 228
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 219,
+      "name": "Dương Môn",
+      "pinyin": "ym",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 205,
+          "target_map_name": "Đông Biện Kinh",
+          "via_npc": "",
+          "npc_x": 137,
+          "npc_y": 189
+        },
+        {
+          "target_map_id": 2001,
+          "target_map_name": "Biện Kinh",
+          "via_npc": "Dương Hồng",
+          "npc_x": 204,
+          "npc_y": 204
+        }
+      ],
+      "classification": "SCHOOL",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 300,
+      "name": "Thành Đô",
+      "pinyin": "cd",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [
+        {
+          "target_map_id": 301,
+          "label": "Tây Thành Đô",
+          "minimap_x": 227,
+          "minimap_y": 228
+        },
+        {
+          "target_map_id": 308,
+          "label": "Bắc Thành Đô",
+          "minimap_x": 875,
+          "minimap_y": 209
+        },
+        {
+          "target_map_id": 304,
+          "label": "Nam Thành Đô",
+          "minimap_x": 200,
+          "minimap_y": 563
+        }
+      ],
+      "teleport_routes": [],
+      "classification": "CITY",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 301,
+      "name": "Tây Thành Đô",
+      "pinyin": "cdfx",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 300,
+          "label": "Thành Đô",
+          "minimap_x": 444,
+          "minimap_y": 438
+        },
+        {
+          "target_map_id": 302,
+          "label": "Thanh Thành sơn",
+          "minimap_x": 32,
+          "minimap_y": 23
+        },
+        {
+          "target_map_id": 303,
+          "label": "Nga My",
+          "minimap_x": 157,
+          "minimap_y": 448
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 3001,
+          "target_map_name": "Thành Đô",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 199
+        },
+        {
+          "target_map_id": 303,
+          "target_map_name": "Nga My",
+          "via_npc": "",
+          "npc_x": 181,
+          "npc_y": 200
+        },
+        {
+          "target_map_id": 302,
+          "target_map_name": "Thanh Thành sơn",
+          "via_npc": "",
+          "npc_x": 173,
+          "npc_y": 174
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 302,
+      "name": "Thanh Thành sơn",
+      "pinyin": "qcs",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 301,
+          "label": "Tây Thành Đô",
+          "minimap_x": 615,
+          "minimap_y": 376
+        },
+        {
+          "target_map_id": 313,
+          "label": "Thiên Sư động",
+          "minimap_x": 85,
+          "minimap_y": 25
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 313,
+          "target_map_name": "Thiên Sư động-1",
+          "via_npc": "",
+          "npc_x": 164,
+          "npc_y": 176
+        },
+        {
+          "target_map_id": 301,
+          "target_map_name": "Tây Thành Đô",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 198
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 303,
+      "name": "Nga My",
+      "pinyin": "em",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [
+        {
+          "target_map_id": 301,
+          "label": "Tây Thành Đô",
+          "minimap_x": 875,
+          "minimap_y": 423
+        },
+        {
+          "target_map_id": 304,
+          "label": "Nam Thành Đô",
+          "minimap_x": 358,
+          "minimap_y": 553
+        },
+        {
+          "target_map_id": 315,
+          "label": "Băng Tâm động",
+          "minimap_x": 724,
+          "minimap_y": 48
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 3001,
+          "target_map_name": "Thành Đô",
+          "via_npc": "Nghi Hòa",
+          "npc_x": 199,
+          "npc_y": 201
+        },
+        {
+          "target_map_id": 301,
+          "target_map_name": "Tây Thành Đô",
+          "via_npc": "",
+          "npc_x": 235,
+          "npc_y": 207
+        },
+        {
+          "target_map_id": 315,
+          "target_map_name": "Băng Tâm động_1",
+          "via_npc": "",
+          "npc_x": 227,
+          "npc_y": 186
+        },
+        {
+          "target_map_id": 304,
+          "target_map_name": "Nam Thành Đô",
+          "via_npc": "",
+          "npc_x": 203,
+          "npc_y": 216
+        }
+      ],
+      "classification": "SCHOOL",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 304,
+      "name": "Nam Thành Đô",
+      "pinyin": "cdfn",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 300,
+          "label": "Thành Đô",
+          "minimap_x": 410,
+          "minimap_y": 23
+        },
+        {
+          "target_map_id": 303,
+          "label": "Nga My",
+          "minimap_x": 42,
+          "minimap_y": 26
+        },
+        {
+          "target_map_id": 305,
+          "label": "Đường Môn",
+          "minimap_x": 59,
+          "minimap_y": 406
+        },
+        {
+          "target_map_id": 306,
+          "label": "Giang Tân Thôn",
+          "minimap_x": 409,
+          "minimap_y": 403
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 303,
+          "target_map_name": "Nga My",
+          "via_npc": "",
+          "npc_x": 173,
+          "npc_y": 176
+        },
+        {
+          "target_map_id": 3001,
+          "target_map_name": "Thành Đô",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 175
+        },
+        {
+          "target_map_id": 305,
+          "target_map_name": "Đường Môn",
+          "via_npc": "",
+          "npc_x": 175,
+          "npc_y": 200
+        },
+        {
+          "target_map_id": 306,
+          "target_map_name": "Giang Tân Thôn",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 199
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 305,
+      "name": "Đường Môn",
+      "pinyin": "tm",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [
+        {
+          "target_map_id": 304,
+          "label": "Nam Thành Đô",
+          "minimap_x": 680,
+          "minimap_y": 436
+        },
+        {
+          "target_map_id": 317,
+          "label": "Trúc Ty động",
+          "minimap_x": 101,
+          "minimap_y": 433
+        },
+        {
+          "target_map_id": 317,
+          "label": "Ô Mông Bộ",
+          "minimap_x": 324,
+          "minimap_y": 595
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 3001,
+          "target_map_name": "Thành Đô",
+          "via_npc": "Đường Uyển Nhi",
+          "npc_x": 194,
+          "npc_y": 180
+        },
+        {
+          "target_map_id": 304,
+          "target_map_name": "Nam Thành Đô",
+          "via_npc": "",
+          "npc_x": 216,
+          "npc_y": 193
+        },
+        {
+          "target_map_id": 327,
+          "target_map_name": "Ô Mông Bộ",
+          "via_npc": "",
+          "npc_x": 193,
+          "npc_y": 204
+        },
+        {
+          "target_map_id": 317,
+          "target_map_name": "Trúc Ty động_1",
+          "via_npc": "",
+          "npc_x": 179,
+          "npc_y": 193
+        }
+      ],
+      "classification": "SCHOOL",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 306,
+      "name": "Giang Tân Thôn",
+      "pinyin": "jjc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 304,
+          "label": "Nam Thành Đô",
+          "minimap_x": 32,
+          "minimap_y": 208
+        },
+        {
+          "target_map_id": 307,
+          "label": "Phong Đô",
+          "minimap_x": 577,
+          "minimap_y": 148
+        },
+        {
+          "target_map_id": 319,
+          "label": "Phong Ma động",
+          "minimap_x": 154,
+          "minimap_y": 543
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 319,
+          "target_map_name": "Phong Ma động-1",
+          "via_npc": "",
+          "npc_x": 172,
+          "npc_y": 198
+        },
+        {
+          "target_map_id": 4001,
+          "target_map_name": "Đại Lý phủ",
+          "via_npc": "",
+          "npc_x": 170,
+          "npc_y": 200
+        },
+        {
+          "target_map_id": 307,
+          "target_map_name": "Phong Đô",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 172
+        },
+        {
+          "target_map_id": 304,
+          "target_map_name": "Nam Thành Đô",
+          "via_npc": "",
+          "npc_x": 166,
+          "npc_y": 176
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 307,
+      "name": "Phong Đô",
+      "pinyin": "fd",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 306,
+          "label": "Giang Tân Thôn",
+          "minimap_x": 312,
+          "minimap_y": 598
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 306,
+          "target_map_name": "Giang Tân Thôn",
+          "via_npc": "",
+          "npc_x": 182,
+          "npc_y": 200
+        },
+        {
+          "target_map_id": 328,
+          "target_map_name": "Quỷ Môn Hồi Lang",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 167
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 308,
+      "name": "Bắc Thành Đô",
+      "pinyin": "cdfb",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 300,
+          "label": "Thành Đô",
+          "minimap_x": 42,
+          "minimap_y": 313
+        },
+        {
+          "target_map_id": 309,
+          "label": "Kiếm Các Thục đạo",
+          "minimap_x": 442,
+          "minimap_y": 23
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 309,
+          "target_map_name": "Kiếm Các Thục đạo",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 183
+        },
+        {
+          "target_map_id": 3001,
+          "target_map_name": "Thành Đô",
+          "via_npc": "",
+          "npc_x": 173,
+          "npc_y": 202
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 309,
+      "name": "Kiếm Các Thục đạo",
+      "pinyin": "jgsd",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 308,
+          "label": "Bắc Thành Đô",
+          "minimap_x": 57,
+          "minimap_y": 448
+        },
+        {
+          "target_map_id": 310,
+          "label": "Kiếm Môn quan",
+          "minimap_x": 1062,
+          "minimap_y": 343
+        },
+        {
+          "target_map_id": 321,
+          "label": "Kim Quang động",
+          "minimap_x": 118,
+          "minimap_y": 63
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 321,
+          "target_map_name": "Kim Quang động",
+          "via_npc": "",
+          "npc_x": 139,
+          "npc_y": 182
+        },
+        {
+          "target_map_id": 310,
+          "target_map_name": "Kiếm Môn quan",
+          "via_npc": "",
+          "npc_x": 198,
+          "npc_y": 199
+        },
+        {
+          "target_map_id": 308,
+          "target_map_name": "Bắc Thành Đô",
+          "via_npc": "",
+          "npc_x": 135,
+          "npc_y": 205
+        },
+        {
+          "target_map_id": 501,
+          "target_map_name": "Nam Phụng Tường",
+          "via_npc": "",
+          "npc_x": 198,
+          "npc_y": 184
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 310,
+      "name": "Kiếm Môn quan",
+      "pinyin": "jmg",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 309,
+          "label": "Kiếm Các Thục đạo",
+          "minimap_x": 91,
+          "minimap_y": 216
+        },
+        {
+          "target_map_id": 311,
+          "label": "Phục Ngưu sơn",
+          "minimap_x": 697,
+          "minimap_y": 188
+        },
+        {
+          "target_map_id": 312,
+          "label": "Mộ Tuyết sơn trang",
+          "minimap_x": 537,
+          "minimap_y": 523
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 309,
+          "target_map_name": "Kiếm Các Thục đạo",
+          "via_npc": "",
+          "npc_x": 159,
+          "npc_y": 181
+        },
+        {
+          "target_map_id": 311,
+          "target_map_name": "Phục Ngưu sơn",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 179
+        },
+        {
+          "target_map_id": 326,
+          "target_map_name": "Mộ Tuyết sơn trang",
+          "via_npc": "",
+          "npc_x": 185,
+          "npc_y": 200
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 311,
+      "name": "Phục Ngưu sơn",
+      "pinyin": "fns",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 312,
+          "label": "Võ Đang",
+          "minimap_x": 173,
+          "minimap_y": 581
+        },
+        {
+          "target_map_id": 310,
+          "label": "Kiếm Môn quan",
+          "minimap_x": 27,
+          "minimap_y": 106
+        },
+        {
+          "target_map_id": 322,
+          "label": "Long Hổ động",
+          "minimap_x": 424,
+          "minimap_y": 523
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 322,
+          "target_map_name": "Long Hổ động-1",
+          "via_npc": "",
+          "npc_x": 192,
+          "npc_y": 198
+        },
+        {
+          "target_map_id": 312,
+          "target_map_name": "Võ Đang",
+          "via_npc": "",
+          "npc_x": 176,
+          "npc_y": 200
+        },
+        {
+          "target_map_id": 310,
+          "target_map_name": "Kiếm Môn quan",
+          "via_npc": "",
+          "npc_x": 167,
+          "npc_y": 170
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 312,
+      "name": "Võ Đang",
+      "pinyin": "wd",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [
+        {
+          "target_map_id": 350,
+          "label": "Tương Dương",
+          "minimap_x": 1187,
+          "minimap_y": 836
+        },
+        {
+          "target_map_id": 310,
+          "label": "Mộ Tuyết sơn trang",
+          "minimap_x": 137,
+          "minimap_y": 123
+        },
+        {
+          "target_map_id": 311,
+          "label": "Phục Ngưu sơn",
+          "minimap_x": 727,
+          "minimap_y": 43
+        },
+        {
+          "target_map_id": 324,
+          "label": "Thất Tinh động",
+          "minimap_x": 71,
+          "minimap_y": 298
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 3501,
+          "target_map_name": "Tương Dương",
+          "via_npc": "Mạc Thu Phong",
+          "npc_x": 218,
+          "npc_y": 213
+        },
+        {
+          "target_map_id": 3501,
+          "target_map_name": "Tương Dương",
+          "via_npc": "",
+          "npc_x": 251,
+          "npc_y": 241
+        },
+        {
+          "target_map_id": 311,
+          "target_map_name": "Phục Ngưu sơn",
+          "via_npc": "",
+          "npc_x": 223,
+          "npc_y": 190
+        },
+        {
+          "target_map_id": 326,
+          "target_map_name": "Mộ Tuyết sơn trang",
+          "via_npc": "",
+          "npc_x": 185,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 324,
+          "target_map_name": "Thất Tinh động-1",
+          "via_npc": "",
+          "npc_x": 182,
+          "npc_y": 207
+        }
+      ],
+      "classification": "SCHOOL",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 313,
+      "name": "Thiên Sư động-1",
+      "pinyin": "tsdyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 302,
+          "label": "Thanh Thành sơn",
+          "minimap_x": 157,
+          "minimap_y": 373
+        },
+        {
+          "target_map_id": 314,
+          "label": "Thiên Sư động-2",
+          "minimap_x": 912,
+          "minimap_y": 42
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 302,
+          "target_map_name": "Thanh Thành sơn",
+          "via_npc": "",
+          "npc_x": 175,
+          "npc_y": 218
+        },
+        {
+          "target_map_id": 314,
+          "target_map_name": "Thiên Sư động-2",
+          "via_npc": "",
+          "npc_x": 222,
+          "npc_y": 197
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 314,
+      "name": "Thiên Sư động-2",
+      "pinyin": "tsdec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 313,
+          "label": "Thiên Sư động-1",
+          "minimap_x": 487,
+          "minimap_y": 228
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 313,
+          "target_map_name": "Thiên Sư động-1",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 190
+        },
+        {
+          "target_map_id": 329,
+          "target_map_name": "Thiên sư bí cảnh",
+          "via_npc": "Đệ tử Côn Lôn thần bí",
+          "npc_x": 198,
+          "npc_y": 178
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 315,
+      "name": "Băng Tâm động_1",
+      "pinyin": "bxdyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 303,
+          "label": "Nga My",
+          "minimap_x": 67,
+          "minimap_y": 420
+        },
+        {
+          "target_map_id": 316,
+          "label": "Băng Tâm động_2",
+          "minimap_x": 579,
+          "minimap_y": 76
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 316,
+          "target_map_name": "Băng Tâm động_2",
+          "via_npc": "",
+          "npc_x": 230,
+          "npc_y": 177
+        },
+        {
+          "target_map_id": 303,
+          "target_map_name": "Nga My",
+          "via_npc": "",
+          "npc_x": 198,
+          "npc_y": 198
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 316,
+      "name": "Băng Tâm động_2",
+      "pinyin": "bxdec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 315,
+          "label": "Băng Tâm động_1",
+          "minimap_x": 102,
+          "minimap_y": 611
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 315,
+          "target_map_name": "Băng Tâm động_1",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 214
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 317,
+      "name": "Trúc Ty động_1",
+      "pinyin": "zsdyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 305,
+          "label": "Đường Môn",
+          "minimap_x": 97,
+          "minimap_y": 383
+        },
+        {
+          "target_map_id": 318,
+          "label": "Trúc Ty động-2",
+          "minimap_x": 524,
+          "minimap_y": 31
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 305,
+          "target_map_name": "Đường Môn",
+          "via_npc": "",
+          "npc_x": 166,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 318,
+          "target_map_name": "Trúc Ty động-2",
+          "via_npc": "",
+          "npc_x": 193,
+          "npc_y": 174
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 318,
+      "name": "Trúc Ty động-2",
+      "pinyin": "zsdec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 317,
+          "label": "Trúc Ty động_1",
+          "minimap_x": 162,
+          "minimap_y": 453
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 317,
+          "target_map_name": "Trúc Ty động_1",
+          "via_npc": "",
+          "npc_x": 165,
+          "npc_y": 196
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 319,
+      "name": "Phong Ma động-1",
+      "pinyin": "fmdyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 306,
+          "label": "Giang Tân Thôn",
+          "minimap_x": 64,
+          "minimap_y": 377
+        },
+        {
+          "target_map_id": 320,
+          "label": "Phong Ma động-2",
+          "minimap_x": 912,
+          "minimap_y": 83
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 320,
+          "target_map_name": "Phong Ma động-2",
+          "via_npc": "",
+          "npc_x": 252,
+          "npc_y": 181
+        },
+        {
+          "target_map_id": 306,
+          "target_map_name": "Giang Tân Thôn",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 200
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 320,
+      "name": "Phong Ma động-2",
+      "pinyin": "fmdec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 319,
+          "label": "Phong Ma động-1",
+          "minimap_x": 62,
+          "minimap_y": 409
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 319,
+          "target_map_name": "Phong Ma động-1",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 200
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 321,
+      "name": "Kim Quang động",
+      "pinyin": "jgd",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 309,
+          "label": "Kiếm Các Thục đạo",
+          "minimap_x": 72,
+          "minimap_y": 498
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 309,
+          "target_map_name": "Kiếm Các Thục đạo",
+          "via_npc": "",
+          "npc_x": 202,
+          "npc_y": 226
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 322,
+      "name": "Long Hổ động-1",
+      "pinyin": "lhdyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 311,
+          "label": "Phục Ngưu sơn",
+          "minimap_x": 177,
+          "minimap_y": 405
+        },
+        {
+          "target_map_id": 323,
+          "label": "Long Hổ động-2",
+          "minimap_x": 860,
+          "minimap_y": 30
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 323,
+          "target_map_name": "Long Hổ động-2",
+          "via_npc": "",
+          "npc_x": 225,
+          "npc_y": 186
+        },
+        {
+          "target_map_id": 311,
+          "target_map_name": "Phục Ngưu sơn",
+          "via_npc": "",
+          "npc_x": 182,
+          "npc_y": 209
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 323,
+      "name": "Long Hổ động-2",
+      "pinyin": "lhdec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 322,
+          "label": "Long Hổ động-1",
+          "minimap_x": 132,
+          "minimap_y": 436
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 322,
+          "target_map_name": "Long Hổ động-1",
+          "via_npc": "",
+          "npc_x": 178,
+          "npc_y": 211
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 324,
+      "name": "Thất Tinh động-1",
+      "pinyin": "qxdyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 312,
+          "label": "Võ Đang",
+          "minimap_x": 1215,
+          "minimap_y": 38
+        },
+        {
+          "target_map_id": 325,
+          "label": "Thất Tinh động-2",
+          "minimap_x": 97,
+          "minimap_y": 370
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 325,
+          "target_map_name": "Thất Tinh động-2",
+          "via_npc": "",
+          "npc_x": 198,
+          "npc_y": 200
+        },
+        {
+          "target_map_id": 312,
+          "target_map_name": "Võ Đang",
+          "via_npc": "",
+          "npc_x": 267,
+          "npc_y": 179
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 325,
+      "name": "Thất Tinh động-2",
+      "pinyin": "qxdec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 324,
+          "label": "Thất Tinh động-1",
+          "minimap_x": 797,
+          "minimap_y": 290
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 324,
+          "target_map_name": "Thất Tinh động-1",
+          "via_npc": "",
+          "npc_x": 200,
+          "npc_y": 199
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 326,
+      "name": "Mộ Tuyết sơn trang",
+      "pinyin": "mxsz",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 350,
+          "label": "Kiếm Môn quan",
+          "minimap_x": 179,
+          "minimap_y": 82
+        },
+        {
+          "target_map_id": 350,
+          "label": "Võ Đang",
+          "minimap_x": 683,
+          "minimap_y": 388
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 310,
+          "target_map_name": "Kiếm Môn quan",
+          "via_npc": "",
+          "npc_x": 176,
+          "npc_y": 177
+        },
+        {
+          "target_map_id": 312,
+          "target_map_name": "Võ Đang",
+          "via_npc": "",
+          "npc_x": 209,
+          "npc_y": 196
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 327,
+      "name": "Ô Mông Bộ",
+      "pinyin": "wmb",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 305,
+          "label": "Đường Môn",
+          "minimap_x": 137,
+          "minimap_y": 7
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 305,
+          "target_map_name": "Đường Môn",
+          "via_npc": "",
+          "npc_x": 165,
+          "npc_y": 171
+        },
+        {
+          "target_map_id": 401,
+          "target_map_name": "Điểm Thương sơn",
+          "via_npc": "",
+          "npc_x": 198,
+          "npc_y": 188
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 328,
+      "name": "Quỷ Môn Hồi Lang",
+      "pinyin": "gmhl",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 307,
+          "target_map_name": "Phong Đô",
+          "via_npc": "",
+          "npc_x": 201,
+          "npc_y": 250
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 329,
+      "name": "Thiên sư bí cảnh",
+      "pinyin": "tsmj",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 314,
+          "target_map_name": "Thiên Sư động-2",
+          "via_npc": "",
+          "npc_x": 237,
+          "npc_y": 234
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 350,
+      "name": "Tương Dương",
+      "pinyin": "xy",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [
+        {
+          "target_map_id": 312,
+          "label": "Võ Đang",
+          "minimap_x": 100,
+          "minimap_y": 108
+        },
+        {
+          "target_map_id": 204,
+          "label": "Linh Bảo sơn",
+          "minimap_x": 627,
+          "minimap_y": 141
+        }
+      ],
+      "teleport_routes": [],
+      "classification": "CITY",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 400,
+      "name": "Đại Lý",
+      "pinyin": "dl",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "CITY",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 401,
+      "name": "Điểm Thương sơn",
+      "pinyin": "dcs",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 327,
+          "target_map_name": "Ô Mông Bộ",
+          "via_npc": "",
+          "npc_x": 184,
+          "npc_y": 187
+        },
+        {
+          "target_map_id": 414,
+          "target_map_name": "Phụng Nhãn động",
+          "via_npc": "",
+          "npc_x": 206,
+          "npc_y": 172
+        },
+        {
+          "target_map_id": 412,
+          "target_map_name": "Long Nhãn động-1",
+          "via_npc": "",
+          "npc_x": 183,
+          "npc_y": 180
+        },
+        {
+          "target_map_id": 402,
+          "target_map_name": "Tây Song Bản Nạp bắc",
+          "via_npc": "",
+          "npc_x": 195,
+          "npc_y": 203
+        },
+        {
+          "target_map_id": 4001,
+          "target_map_name": "Đại Lý phủ",
+          "via_npc": "",
+          "npc_x": 219,
+          "npc_y": 184
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 402,
+      "name": "Tây Song Bản Nạp bắc",
+      "pinyin": "xsbnbb",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 401,
+          "target_map_name": "Điểm Thương sơn",
+          "via_npc": "",
+          "npc_x": 194,
+          "npc_y": 169
+        },
+        {
+          "target_map_id": 403,
+          "target_map_name": "Tây Song Bản Nạp nam",
+          "via_npc": "",
+          "npc_x": 161,
+          "npc_y": 198
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 403,
+      "name": "Tây Song Bản Nạp nam",
+      "pinyin": "xsbnnb",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 402,
+          "target_map_name": "Tây Song Bản Nạp bắc",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 183
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 404,
+      "name": "Thúy Yên",
+      "pinyin": "cy",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 4001,
+          "target_map_name": "Đại Lý phủ",
+          "via_npc": "",
+          "npc_x": 163,
+          "npc_y": 169
+        },
+        {
+          "target_map_id": 405,
+          "target_map_name": "Chân núi Vũ Lăng",
+          "via_npc": "",
+          "npc_x": 207,
+          "npc_y": 200
+        }
+      ],
+      "classification": "SCHOOL",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 405,
+      "name": "Chân núi Vũ Lăng",
+      "pinyin": "wlsj",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 404,
+          "target_map_name": "Thúy Yên",
+          "via_npc": "",
+          "npc_x": 159,
+          "npc_y": 175
+        },
+        {
+          "target_map_id": 407,
+          "target_map_name": "Ngũ Độc Giáo",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 190
+        },
+        {
+          "target_map_id": 408,
+          "target_map_name": "Miêu Lĩnh",
+          "via_npc": "",
+          "npc_x": 159,
+          "npc_y": 199
+        },
+        {
+          "target_map_id": 406,
+          "target_map_name": "Vũ Lăng sơn",
+          "via_npc": "",
+          "npc_x": 195,
+          "npc_y": 171
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 406,
+      "name": "Vũ Lăng sơn",
+      "pinyin": "wls",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 3501,
+          "target_map_name": "Tương Dương",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 175
+        },
+        {
+          "target_map_id": 416,
+          "target_map_name": "Bạch Thủy động-1",
+          "via_npc": "",
+          "npc_x": 163,
+          "npc_y": 170
+        },
+        {
+          "target_map_id": 405,
+          "target_map_name": "Chân núi Vũ Lăng",
+          "via_npc": "",
+          "npc_x": 159,
+          "npc_y": 198
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 407,
+      "name": "Ngũ Độc",
+      "pinyin": "wd",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 418,
+          "target_map_name": "Ngũ Độc mê cung tầng 1",
+          "via_npc": "",
+          "npc_x": 179,
+          "npc_y": 192
+        },
+        {
+          "target_map_id": 405,
+          "target_map_name": "Chân núi Vũ Lăng",
+          "via_npc": "",
+          "npc_x": 193,
+          "npc_y": 191
+        },
+        {
+          "target_map_id": 105,
+          "target_map_name": "Tây Tuyền Châu",
+          "via_npc": "",
+          "npc_x": 222,
+          "npc_y": 190
+        },
+        {
+          "target_map_id": 1001,
+          "target_map_name": "Tuyền Châu",
+          "via_npc": "Hùng Lập",
+          "npc_x": 193,
+          "npc_y": 204
+        }
+      ],
+      "classification": "SCHOOL",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 408,
+      "name": "Miêu Lĩnh",
+      "pinyin": "ml",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 420,
+          "target_map_name": "Yến Tử động-1",
+          "via_npc": "",
+          "npc_x": 161,
+          "npc_y": 168
+        },
+        {
+          "target_map_id": 405,
+          "target_map_name": "Chân núi Vũ Lăng",
+          "via_npc": "",
+          "npc_x": 196,
+          "npc_y": 171
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 409,
+      "name": "Thiên Tầm tháp_1",
+      "pinyin": "qxtyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 410,
+          "target_map_name": "Thiên Tầm tháp_2",
+          "via_npc": "",
+          "npc_x": 224,
+          "npc_y": 220
+        },
+        {
+          "target_map_id": 4001,
+          "target_map_name": "Đại Lý phủ",
+          "via_npc": "",
+          "npc_x": 193,
+          "npc_y": 202
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 410,
+      "name": "Thiên Tầm tháp_2",
+      "pinyin": "qxtec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 409,
+          "target_map_name": "Thiên Tầm tháp_1",
+          "via_npc": "",
+          "npc_x": 180,
+          "npc_y": 194
+        },
+        {
+          "target_map_id": 411,
+          "target_map_name": "Thiên Tầm tháp_3",
+          "via_npc": "",
+          "npc_x": 231,
+          "npc_y": 188
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 411,
+      "name": "Thiên Tầm tháp_3",
+      "pinyin": "qxtsc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 410,
+          "target_map_name": "Thiên Tầm tháp_2",
+          "via_npc": "",
+          "npc_x": 171,
+          "npc_y": 217
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 412,
+      "name": "Long Nhãn động-1",
+      "pinyin": "lydyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 401,
+          "target_map_name": "Điểm Thương sơn",
+          "via_npc": "",
+          "npc_x": 233,
+          "npc_y": 198
+        },
+        {
+          "target_map_id": 413,
+          "target_map_name": "Long Nhãn động-2",
+          "via_npc": "",
+          "npc_x": 192,
+          "npc_y": 194
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 413,
+      "name": "Long Nhãn động-2",
+      "pinyin": "lydec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 412,
+          "target_map_name": "Long Nhãn động-1",
+          "via_npc": "",
+          "npc_x": 237,
+          "npc_y": 212
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 414,
+      "name": "Phụng Nhãn động",
+      "pinyin": "fyd",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 401,
+          "target_map_name": "Điểm Thương sơn",
+          "via_npc": "",
+          "npc_x": 202,
+          "npc_y": 221
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 416,
+      "name": "Bạch Thủy động-1",
+      "pinyin": "bsdyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 406,
+          "target_map_name": "Vũ Lăng sơn",
+          "via_npc": "",
+          "npc_x": 194,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 417,
+          "target_map_name": "Bạch Thủy động-2",
+          "via_npc": "",
+          "npc_x": 236,
+          "npc_y": 175
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 417,
+      "name": "Bạch Thủy động-2",
+      "pinyin": "bsdec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 416,
+          "target_map_name": "Bạch Thủy động-1",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 226
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 418,
+      "name": "Ngũ Độc mê cung tầng 1",
+      "pinyin": "rmmgyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 419,
+          "target_map_name": "Ngũ Độc mê cung 2",
+          "via_npc": "",
+          "npc_x": 213,
+          "npc_y": 165
+        },
+        {
+          "target_map_id": 407,
+          "target_map_name": "Ngũ Độc Giáo",
+          "via_npc": "",
+          "npc_x": 193,
+          "npc_y": 200
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 419,
+      "name": "Ngũ Độc cung tầng 2",
+      "pinyin": "rmmgec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 418,
+          "target_map_name": "Ngũ Độc mê cung tầng 1",
+          "via_npc": "",
+          "npc_x": 215,
+          "npc_y": 215
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 420,
+      "name": "Yến Tử động-1",
+      "pinyin": "yzdyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 421,
+          "target_map_name": "Yến Tử động-2",
+          "via_npc": "",
+          "npc_x": 204,
+          "npc_y": 215
+        },
+        {
+          "target_map_id": 408,
+          "target_map_name": "Miêu Lĩnh",
+          "via_npc": "",
+          "npc_x": 175,
+          "npc_y": 232
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 421,
+      "name": "Yến Tử động-2",
+      "pinyin": "yzdec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 420,
+          "target_map_name": "Yến Tử động-1",
+          "via_npc": "",
+          "npc_x": 194,
+          "npc_y": 215
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 428,
+      "name": "Map_428",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 500,
+      "name": "Phụng Tường",
+      "pinyin": "fx",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "CITY",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 501,
+      "name": "Nam Phụng Tường",
+      "pinyin": "fxfn",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 5001,
+          "target_map_name": "Phụng Tường phủ",
+          "via_npc": "",
+          "npc_x": 194,
+          "npc_y": 176
+        },
+        {
+          "target_map_id": 309,
+          "target_map_name": "Kiếm Các Thục đạo",
+          "via_npc": "",
+          "npc_x": 163,
+          "npc_y": 199
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 502,
+      "name": "Map_502",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 5001,
+          "target_map_name": "Phụng Tường phủ",
+          "via_npc": "Nhạc Linh San",
+          "npc_x": 228,
+          "npc_y": 203
+        },
+        {
+          "target_map_id": 6024,
+          "target_map_name": "Thiết Chưởng Sơn Trang",
+          "via_npc": "Lâm Thanh Hải",
+          "npc_x": 206,
+          "npc_y": 193
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 503,
+      "name": "Tần Lăng",
+      "pinyin": "qshl",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 513,
+          "target_map_name": "Hoàng Lăng mộ thất tầng 1",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 172
+        },
+        {
+          "target_map_id": 504,
+          "target_map_name": "Bắc Phụng Tường",
+          "via_npc": "",
+          "npc_x": 159,
+          "npc_y": 178
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 504,
+      "name": "Bắc Phụng Tường",
+      "pinyin": "fxfb",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 5001,
+          "target_map_name": "Phụng Tường phủ",
+          "via_npc": "",
+          "npc_x": 160,
+          "npc_y": 197
+        },
+        {
+          "target_map_id": 505,
+          "target_map_name": "Dược Vương cốc",
+          "via_npc": "",
+          "npc_x": 189,
+          "npc_y": 177
+        },
+        {
+          "target_map_id": 503,
+          "target_map_name": "Tần Lăng",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 197
+        },
+        {
+          "target_map_id": 6015,
+          "target_map_name": "Hắc Mộc Nhai",
+          "via_npc": "Giáo đồ thần bí",
+          "npc_x": 167,
+          "npc_y": 177
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 505,
+      "name": "Dược Vương cốc",
+      "pinyin": "ywg",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 509,
+          "target_map_name": "Côn Lôn",
+          "via_npc": "",
+          "npc_x": 158,
+          "npc_y": 177
+        },
+        {
+          "target_map_id": 504,
+          "target_map_name": "Bắc Phụng Tường",
+          "via_npc": "",
+          "npc_x": 160,
+          "npc_y": 194
+        },
+        {
+          "target_map_id": 506,
+          "target_map_name": "Mê cung sa mạc",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 174
+        },
+        {
+          "target_map_id": 510,
+          "target_map_name": "Dược Vương động",
+          "via_npc": "",
+          "npc_x": 163,
+          "npc_y": 179
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 506,
+      "name": "Mê cung sa mạc",
+      "pinyin": "smmg",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 505,
+          "target_map_name": "Dược Vương cốc",
+          "via_npc": "",
+          "npc_x": 187,
+          "npc_y": 197
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 507,
+      "name": "Long Môn trấn",
+      "pinyin": "lmz",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 5001,
+          "target_map_name": "Phụng Tường phủ",
+          "via_npc": "",
+          "npc_x": 236,
+          "npc_y": 216
+        },
+        {
+          "target_map_id": 511,
+          "target_map_name": "Cổ Dương động_1",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 199
+        },
+        {
+          "target_map_id": 509,
+          "target_map_name": "Côn Lôn",
+          "via_npc": "",
+          "npc_x": 231,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 508,
+          "target_map_name": "Quang Minh đỉnh",
+          "via_npc": "",
+          "npc_x": 195,
+          "npc_y": 218
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 508,
+      "name": "Quang Minh đỉnh",
+      "pinyin": "gmd",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 507,
+          "target_map_name": "Long Môn trấn",
+          "via_npc": "",
+          "npc_x": 225,
+          "npc_y": 209
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 509,
+      "name": "Côn Lôn",
+      "pinyin": "kl",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 3001,
+          "target_map_name": "Thành Đô",
+          "via_npc": "Vương Bất Phàm",
+          "npc_x": 178,
+          "npc_y": 215
+        },
+        {
+          "target_map_id": 507,
+          "target_map_name": "Long Môn trấn",
+          "via_npc": "",
+          "npc_x": 167,
+          "npc_y": 214
+        }
+      ],
+      "classification": "SCHOOL",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 510,
+      "name": "Dược Vương động",
+      "pinyin": "ywd",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 505,
+          "target_map_name": "Dược Vương cốc",
+          "via_npc": "",
+          "npc_x": 159,
+          "npc_y": 183
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 511,
+      "name": "Cổ Dương động_1",
+      "pinyin": "gydyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 507,
+          "target_map_name": "Long Môn trấn",
+          "via_npc": "",
+          "npc_x": 259,
+          "npc_y": 211
+        },
+        {
+          "target_map_id": 512,
+          "target_map_name": "Cổ Dương động_2",
+          "via_npc": "",
+          "npc_x": 251,
+          "npc_y": 218
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 512,
+      "name": "Cổ Dương động_2",
+      "pinyin": "gydec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 511,
+          "target_map_name": "Cổ Dương động_1",
+          "via_npc": "",
+          "npc_x": 209,
+          "npc_y": 193
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 513,
+      "name": "Hoàng Lăng mộ thất tầng 1",
+      "pinyin": "hlmsyc",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 503,
+          "target_map_name": "Tần Lăng",
+          "via_npc": "",
+          "npc_x": 217,
+          "npc_y": 177
+        },
+        {
+          "target_map_id": 514,
+          "target_map_name": "Hoàng Lăng mộ thất tầng 2",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 197
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 514,
+      "name": "Hoàng Lăng mộ thất tầng 2",
+      "pinyin": "hlmsec",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 513,
+          "target_map_name": "Hoàng Lăng mộ thất tầng 1",
+          "via_npc": "",
+          "npc_x": 188,
+          "npc_y": 195
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 600,
+      "name": "Bộ lạc Vương Kỳ",
+      "pinyin": "wqbl",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 601,
+          "label": "Đại Thảo Nguyên 1",
+          "minimap_x": 62,
+          "minimap_y": 483
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 601,
+          "target_map_name": "Đại Thảo Nguyên 1",
+          "via_npc": "",
+          "npc_x": 167,
+          "npc_y": 200
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 601,
+      "name": "Đại Thảo Nguyên 1",
+      "pinyin": "dcyy",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 600,
+          "label": "Bộ lạc Vương Kỳ",
+          "minimap_x": 580,
+          "minimap_y": 70
+        },
+        {
+          "target_map_id": 602,
+          "label": "Đại Thảo Nguyên 2",
+          "minimap_x": 580,
+          "minimap_y": 403
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 602,
+          "target_map_name": "Đại Thảo Nguyên 2",
+          "via_npc": "",
+          "npc_x": 199,
+          "npc_y": 199
+        },
+        {
+          "target_map_id": 600,
+          "target_map_name": "Bộ lạc Vương Kỳ",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 178
+        },
+        {
+          "target_map_id": 102,
+          "target_map_name": "Đào Hoa đảo",
+          "via_npc": "Môn Đồng",
+          "npc_x": 197,
+          "npc_y": 201
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 602,
+      "name": "Đại Thảo Nguyên 2",
+      "pinyin": "dcye",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 604,
+          "label": "Nhạn Môn quan",
+          "minimap_x": 230,
+          "minimap_y": 510
+        },
+        {
+          "target_map_id": 601,
+          "label": "Đại Thảo Nguyên 1",
+          "minimap_x": 65,
+          "minimap_y": 163
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 601,
+          "target_map_name": "Đại Thảo Nguyên 1",
+          "via_npc": "",
+          "npc_x": 171,
+          "npc_y": 182
+        },
+        {
+          "target_map_id": 604,
+          "target_map_name": "Nhạn Môn quan",
+          "via_npc": "",
+          "npc_x": 181,
+          "npc_y": 204
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 604,
+      "name": "Nhạn Môn quan",
+      "pinyin": "ymg",
+      "map_type": "combat",
+      "fight_state": true,
+      "portals": [
+        {
+          "target_map_id": 205,
+          "label": "Đông Biện Kinh",
+          "minimap_x": 152,
+          "minimap_y": 513
+        },
+        {
+          "target_map_id": 602,
+          "label": "Đại Thảo Nguyên 2",
+          "minimap_x": 517,
+          "minimap_y": 18
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 205,
+          "target_map_name": "Đông Biện Kinh",
+          "via_npc": "",
+          "npc_x": 162,
+          "npc_y": 198
+        },
+        {
+          "target_map_id": 602,
+          "target_map_name": "Đại Thảo Nguyên 2",
+          "via_npc": "",
+          "npc_x": 184,
+          "npc_y": 170
+        }
+      ],
+      "classification": "HUNTING",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 701,
+      "name": "Map_701",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 704,
+      "name": "Map_704",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 604,
+          "label": "Nông dân (về thành)",
+          "minimap_x": 230,
+          "minimap_y": 510
+        },
+        {
+          "target_map_id": 601,
+          "label": "Nông dân (về thành)",
+          "minimap_x": 65,
+          "minimap_y": 163
+        },
+        {
+          "target_map_id": 601,
+          "label": "Nông dân (về thành)",
+          "minimap_x": 65,
+          "minimap_y": 163
+        }
+      ],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 705,
+      "name": "Map_705",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 205,
+          "label": "Thợ mỏ (về thành)",
+          "minimap_x": 152,
+          "minimap_y": 513
+        },
+        {
+          "target_map_id": 602,
+          "label": "Thợ mỏ (về thành)",
+          "minimap_x": 517,
+          "minimap_y": 18
+        },
+        {
+          "target_map_id": 602,
+          "label": "Thợ mỏ (về thành)",
+          "minimap_x": 517,
+          "minimap_y": 18
+        }
+      ],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 706,
+      "name": "Map_706",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 604,
+          "label": "Người hái dâu (về thành)",
+          "minimap_x": 230,
+          "minimap_y": 510
+        },
+        {
+          "target_map_id": 601,
+          "label": "Người hái dâu (về thành)",
+          "minimap_x": 65,
+          "minimap_y": 163
+        },
+        {
+          "target_map_id": 601,
+          "label": "Người hái dâu (về thành)",
+          "minimap_x": 65,
+          "minimap_y": 163
+        }
+      ],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 707,
+      "name": "Map_707",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 205,
+          "label": "Thôn dân miền núi (về thành)",
+          "minimap_x": 152,
+          "minimap_y": 513
+        },
+        {
+          "target_map_id": 602,
+          "label": "Tạp hóa Bì (về thành)",
+          "minimap_x": 517,
+          "minimap_y": 18
+        },
+        {
+          "target_map_id": 602,
+          "label": "Liệp Hộ (về thành)",
+          "minimap_x": 517,
+          "minimap_y": 18
+        }
+      ],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 710,
+      "name": "Map_710",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 711,
+      "name": "Map_711",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 712,
+      "name": "Map_712",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 713,
+      "name": "Map_713",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 714,
+      "name": "Map_714",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 715,
+      "name": "Map_715",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 716,
+      "name": "Map_716",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 717,
+      "name": "Map_717",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 718,
+      "name": "Map_718",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 719,
+      "name": "Map_719",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 720,
+      "name": "Map_720",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 721,
+      "name": "Map_721",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 722,
+      "name": "Map_722",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 723,
+      "name": "Map_723",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 724,
+      "name": "Map_724",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 806,
+      "name": "Tống anh hùng lệnh (sơ)",
+      "pinyin": "",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "CITY",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 807,
+      "name": "Map_807",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 808,
+      "name": "Tống anh hùng lệnh (cao)",
+      "pinyin": "",
+      "map_type": "safe_town",
+      "fight_state": false,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "CITY",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 809,
+      "name": "Map_809",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 902,
+      "name": "Map_902",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 961,
+      "name": "Map_961",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 962,
+      "name": "Map_962",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 963,
+      "name": "Map_963",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 964,
+      "name": "Map_964",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 965,
+      "name": "Map_965",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 966,
+      "name": "Map_966",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 967,
+      "name": "Map_967",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 968,
+      "name": "Map_968",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 969,
+      "name": "Map_969",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 974,
+      "name": "Map_974",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 975,
+      "name": "Map_975",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 976,
+      "name": "Map_976",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 1001,
+      "name": "Map_1001",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 204,
+          "target_map_name": "Thiếu Lâm",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 183,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 312,
+          "target_map_name": "Võ Đang",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 183,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 303,
+          "target_map_name": "Nga My",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 183,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 209,
+          "target_map_name": "Cái Bang",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 183,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 305,
+          "target_map_name": "Đường Môn",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 183,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 219,
+          "target_map_name": "Thiên Ba Dương phủ",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 183,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 407,
+          "target_map_name": "Ngũ Độc Giáo",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 183,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 509,
+          "target_map_name": "Côn Lôn",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 183,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 404,
+          "target_map_name": "Thúy Yên",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 183,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 152,
+          "target_map_name": "Minh Giáo",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 183,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 2001,
+          "target_map_name": "Biện Kinh",
+          "via_npc": "Xa phu Tuyền Châu",
+          "npc_x": 171,
+          "npc_y": 180
+        },
+        {
+          "target_map_id": 3001,
+          "target_map_name": "Thành Đô",
+          "via_npc": "Xa phu Tuyền Châu",
+          "npc_x": 171,
+          "npc_y": 180
+        },
+        {
+          "target_map_id": 4001,
+          "target_map_name": "Đại Lý phủ",
+          "via_npc": "Xa phu Tuyền Châu",
+          "npc_x": 171,
+          "npc_y": 180
+        },
+        {
+          "target_map_id": 5001,
+          "target_map_name": "Phụng Tường phủ",
+          "via_npc": "Xa phu Tuyền Châu",
+          "npc_x": 171,
+          "npc_y": 180
+        },
+        {
+          "target_map_id": 3501,
+          "target_map_name": "Tương Dương",
+          "via_npc": "Xa phu Tuyền Châu",
+          "npc_x": 171,
+          "npc_y": 180
+        },
+        {
+          "target_map_id": 1601,
+          "target_map_name": "Dương Châu",
+          "via_npc": "Xa phu Tuyền Châu",
+          "npc_x": 171,
+          "npc_y": 180
+        },
+        {
+          "target_map_id": 105,
+          "target_map_name": "Tây Tuyền Châu",
+          "via_npc": "",
+          "npc_x": 163,
+          "npc_y": 175
+        },
+        {
+          "target_map_id": 108,
+          "target_map_name": "Bắc Tuyền Châu",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 175
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 1002,
+      "name": "Map_1002",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 1003,
+      "name": "Map_1003",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 1601,
+      "name": "Map_1601",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 2001,
+          "target_map_name": "Biện Kinh",
+          "via_npc": "Xa phu",
+          "npc_x": 203,
+          "npc_y": 190
+        },
+        {
+          "target_map_id": 3001,
+          "target_map_name": "Thành Đô",
+          "via_npc": "Xa phu",
+          "npc_x": 203,
+          "npc_y": 190
+        },
+        {
+          "target_map_id": 4001,
+          "target_map_name": "Đại Lý phủ",
+          "via_npc": "Xa phu",
+          "npc_x": 203,
+          "npc_y": 190
+        },
+        {
+          "target_map_id": 5001,
+          "target_map_name": "Phụng Tường phủ",
+          "via_npc": "Xa phu",
+          "npc_x": 203,
+          "npc_y": 190
+        },
+        {
+          "target_map_id": 1001,
+          "target_map_name": "Tuyền Châu",
+          "via_npc": "Xa phu",
+          "npc_x": 203,
+          "npc_y": 190
+        },
+        {
+          "target_map_id": 3501,
+          "target_map_name": "Tương Dương",
+          "via_npc": "Xa phu",
+          "npc_x": 203,
+          "npc_y": 190
+        },
+        {
+          "target_map_id": 202,
+          "target_map_name": "Hạnh Hoa thôn",
+          "via_npc": "",
+          "npc_x": 220,
+          "npc_y": 189
+        },
+        {
+          "target_map_id": 209,
+          "target_map_name": "Cái Bang",
+          "via_npc": "",
+          "npc_x": 225,
+          "npc_y": 202
+        },
+        {
+          "target_map_id": 151,
+          "target_map_name": "Vân Mộng Trạch",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 187
+        },
+        {
+          "target_map_id": 106,
+          "target_map_name": "Long Tuyền Thôn",
+          "via_npc": "",
+          "npc_x": 194,
+          "npc_y": 203
+        },
+        {
+          "target_map_id": 204,
+          "target_map_name": "Thiếu Lâm",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 215,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 312,
+          "target_map_name": "Võ Đang",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 215,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 303,
+          "target_map_name": "Nga My",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 215,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 209,
+          "target_map_name": "Cái Bang",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 215,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 305,
+          "target_map_name": "Đường Môn",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 215,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 219,
+          "target_map_name": "Thiên Ba Dương phủ",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 215,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 407,
+          "target_map_name": "Ngũ Độc Giáo",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 215,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 509,
+          "target_map_name": "Côn Lôn",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 215,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 404,
+          "target_map_name": "Thúy Yên",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 215,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 152,
+          "target_map_name": "Minh Giáo",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 215,
+          "npc_y": 196
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 1602,
+      "name": "Map_1602",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 1603,
+      "name": "Map_1603",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 2001,
+      "name": "Map_2001",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 203,
+          "label": "Tây Biện Kinh",
+          "minimap_x": 244,
+          "minimap_y": 190
+        },
+        {
+          "target_map_id": 205,
+          "label": "Đông Biện Kinh",
+          "minimap_x": 1030,
+          "minimap_y": 603
+        },
+        {
+          "target_map_id": 201,
+          "label": "Nam Biện Kinh",
+          "minimap_x": 247,
+          "minimap_y": 583
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 204,
+          "target_map_name": "Thiếu Lâm",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 175,
+          "npc_y": 176
+        },
+        {
+          "target_map_id": 312,
+          "target_map_name": "Võ Đang",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 175,
+          "npc_y": 176
+        },
+        {
+          "target_map_id": 303,
+          "target_map_name": "Nga My",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 175,
+          "npc_y": 176
+        },
+        {
+          "target_map_id": 209,
+          "target_map_name": "Cái Bang",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 175,
+          "npc_y": 176
+        },
+        {
+          "target_map_id": 305,
+          "target_map_name": "Đường Môn",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 175,
+          "npc_y": 176
+        },
+        {
+          "target_map_id": 219,
+          "target_map_name": "Thiên Ba Dương phủ",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 175,
+          "npc_y": 176
+        },
+        {
+          "target_map_id": 407,
+          "target_map_name": "Ngũ Độc Giáo",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 175,
+          "npc_y": 176
+        },
+        {
+          "target_map_id": 509,
+          "target_map_name": "Côn Lôn",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 175,
+          "npc_y": 176
+        },
+        {
+          "target_map_id": 404,
+          "target_map_name": "Thúy Yên",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 175,
+          "npc_y": 176
+        },
+        {
+          "target_map_id": 152,
+          "target_map_name": "Minh Giáo",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 175,
+          "npc_y": 176
+        },
+        {
+          "target_map_id": 3001,
+          "target_map_name": "Thành Đô",
+          "via_npc": "Xa phu",
+          "npc_x": 157,
+          "npc_y": 184
+        },
+        {
+          "target_map_id": 4001,
+          "target_map_name": "Đại Lý phủ",
+          "via_npc": "Xa phu",
+          "npc_x": 157,
+          "npc_y": 184
+        },
+        {
+          "target_map_id": 5001,
+          "target_map_name": "Phụng Tường phủ",
+          "via_npc": "Xa phu",
+          "npc_x": 157,
+          "npc_y": 184
+        },
+        {
+          "target_map_id": 1001,
+          "target_map_name": "Tuyền Châu",
+          "via_npc": "Xa phu",
+          "npc_x": 157,
+          "npc_y": 184
+        },
+        {
+          "target_map_id": 3501,
+          "target_map_name": "Tương Dương",
+          "via_npc": "Xa phu",
+          "npc_x": 157,
+          "npc_y": 184
+        },
+        {
+          "target_map_id": 1601,
+          "target_map_name": "Dương Châu",
+          "via_npc": "Xa phu",
+          "npc_x": 157,
+          "npc_y": 184
+        },
+        {
+          "target_map_id": 203,
+          "target_map_name": "Tây Biện Kinh",
+          "via_npc": "",
+          "npc_x": 149,
+          "npc_y": 166
+        },
+        {
+          "target_map_id": 201,
+          "target_map_name": "Nam Biện Kinh",
+          "via_npc": "",
+          "npc_x": 149,
+          "npc_y": 190
+        },
+        {
+          "target_map_id": 205,
+          "target_map_name": "Đông Biện Kinh",
+          "via_npc": "",
+          "npc_x": 197,
+          "npc_y": 191
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 2002,
+      "name": "Map_2002",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 203,
+          "label": "Tây Biện Kinh",
+          "minimap_x": 244,
+          "minimap_y": 190
+        },
+        {
+          "target_map_id": 205,
+          "label": "Đông Biện Kinh",
+          "minimap_x": 1030,
+          "minimap_y": 603
+        },
+        {
+          "target_map_id": 201,
+          "label": "Nam Biện Kinh",
+          "minimap_x": 247,
+          "minimap_y": 583
+        }
+      ],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 2003,
+      "name": "Map_2003",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 203,
+          "label": "Tây Biện Kinh",
+          "minimap_x": 244,
+          "minimap_y": 190
+        },
+        {
+          "target_map_id": 205,
+          "label": "Đông Biện Kinh",
+          "minimap_x": 1030,
+          "minimap_y": 603
+        },
+        {
+          "target_map_id": 201,
+          "label": "Nam Biện Kinh",
+          "minimap_x": 247,
+          "minimap_y": 583
+        }
+      ],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 3001,
+      "name": "Map_3001",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 301,
+          "label": "Tây Thành Đô",
+          "minimap_x": 227,
+          "minimap_y": 228
+        },
+        {
+          "target_map_id": 308,
+          "label": "Bắc Thành Đô",
+          "minimap_x": 875,
+          "minimap_y": 209
+        },
+        {
+          "target_map_id": 304,
+          "label": "Nam Thành Đô",
+          "minimap_x": 200,
+          "minimap_y": 563
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 204,
+          "target_map_name": "Thiếu Lâm",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 224,
+          "npc_y": 220
+        },
+        {
+          "target_map_id": 312,
+          "target_map_name": "Võ Đang",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 224,
+          "npc_y": 220
+        },
+        {
+          "target_map_id": 303,
+          "target_map_name": "Nga My",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 224,
+          "npc_y": 220
+        },
+        {
+          "target_map_id": 209,
+          "target_map_name": "Cái Bang",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 224,
+          "npc_y": 220
+        },
+        {
+          "target_map_id": 305,
+          "target_map_name": "Đường Môn",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 224,
+          "npc_y": 220
+        },
+        {
+          "target_map_id": 219,
+          "target_map_name": "Thiên Ba Dương phủ",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 224,
+          "npc_y": 220
+        },
+        {
+          "target_map_id": 407,
+          "target_map_name": "Ngũ Độc Giáo",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 224,
+          "npc_y": 220
+        },
+        {
+          "target_map_id": 509,
+          "target_map_name": "Côn Lôn",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 224,
+          "npc_y": 220
+        },
+        {
+          "target_map_id": 404,
+          "target_map_name": "Thúy Yên",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 224,
+          "npc_y": 220
+        },
+        {
+          "target_map_id": 152,
+          "target_map_name": "Minh Giáo",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 224,
+          "npc_y": 220
+        },
+        {
+          "target_map_id": 2001,
+          "target_map_name": "Biện Kinh",
+          "via_npc": "Xa phu",
+          "npc_x": 209,
+          "npc_y": 218
+        },
+        {
+          "target_map_id": 4001,
+          "target_map_name": "Đại Lý phủ",
+          "via_npc": "Xa phu",
+          "npc_x": 209,
+          "npc_y": 218
+        },
+        {
+          "target_map_id": 5001,
+          "target_map_name": "Phụng Tường phủ",
+          "via_npc": "Xa phu",
+          "npc_x": 209,
+          "npc_y": 218
+        },
+        {
+          "target_map_id": 1001,
+          "target_map_name": "Tuyền Châu",
+          "via_npc": "Xa phu",
+          "npc_x": 209,
+          "npc_y": 218
+        },
+        {
+          "target_map_id": 3501,
+          "target_map_name": "Tương Dương",
+          "via_npc": "Xa phu",
+          "npc_x": 209,
+          "npc_y": 218
+        },
+        {
+          "target_map_id": 1601,
+          "target_map_name": "Dương Châu",
+          "via_npc": "Xa phu",
+          "npc_x": 209,
+          "npc_y": 218
+        },
+        {
+          "target_map_id": 301,
+          "target_map_name": "Tây Thành Đô",
+          "via_npc": "",
+          "npc_x": 203,
+          "npc_y": 212
+        },
+        {
+          "target_map_id": 308,
+          "target_map_name": "Bắc Thành Đô",
+          "via_npc": "",
+          "npc_x": 244,
+          "npc_y": 211
+        },
+        {
+          "target_map_id": 304,
+          "target_map_name": "Nam Thành Đô",
+          "via_npc": "",
+          "npc_x": 202,
+          "npc_y": 233
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 3002,
+      "name": "Map_3002",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 301,
+          "label": "Tây Thành Đô",
+          "minimap_x": 227,
+          "minimap_y": 228
+        },
+        {
+          "target_map_id": 308,
+          "label": "Bắc Thành Đô",
+          "minimap_x": 875,
+          "minimap_y": 209
+        },
+        {
+          "target_map_id": 304,
+          "label": "Nam Thành Đô",
+          "minimap_x": 200,
+          "minimap_y": 563
+        }
+      ],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 3003,
+      "name": "Map_3003",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 301,
+          "label": "Tây Thành Đô",
+          "minimap_x": 227,
+          "minimap_y": 228
+        },
+        {
+          "target_map_id": 308,
+          "label": "Bắc Thành Đô",
+          "minimap_x": 875,
+          "minimap_y": 209
+        },
+        {
+          "target_map_id": 304,
+          "label": "Nam Thành Đô",
+          "minimap_x": 200,
+          "minimap_y": 563
+        }
+      ],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 3501,
+      "name": "Map_3501",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 312,
+          "label": "Võ Đang",
+          "minimap_x": 100,
+          "minimap_y": 108
+        },
+        {
+          "target_map_id": 204,
+          "label": "Linh Bảo sơn",
+          "minimap_x": 627,
+          "minimap_y": 141
+        }
+      ],
+      "teleport_routes": [
+        {
+          "target_map_id": 2001,
+          "target_map_name": "Biện Kinh",
+          "via_npc": "Xa phu",
+          "npc_x": 165,
+          "npc_y": 180
+        },
+        {
+          "target_map_id": 3001,
+          "target_map_name": "Thành Đô",
+          "via_npc": "Xa phu",
+          "npc_x": 165,
+          "npc_y": 180
+        },
+        {
+          "target_map_id": 4001,
+          "target_map_name": "Đại Lý phủ",
+          "via_npc": "Xa phu",
+          "npc_x": 165,
+          "npc_y": 180
+        },
+        {
+          "target_map_id": 5001,
+          "target_map_name": "Phụng Tường phủ",
+          "via_npc": "Xa phu",
+          "npc_x": 165,
+          "npc_y": 180
+        },
+        {
+          "target_map_id": 1001,
+          "target_map_name": "Tuyền Châu",
+          "via_npc": "Xa phu",
+          "npc_x": 165,
+          "npc_y": 180
+        },
+        {
+          "target_map_id": 1601,
+          "target_map_name": "Dương Châu",
+          "via_npc": "Xa phu",
+          "npc_x": 165,
+          "npc_y": 180
+        },
+        {
+          "target_map_id": 406,
+          "target_map_name": "Vũ Lăng sơn",
+          "via_npc": "",
+          "npc_x": 166,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 218,
+          "target_map_name": "Linh Bảo sơn",
+          "via_npc": "",
+          "npc_x": 196,
+          "npc_y": 174
+        },
+        {
+          "target_map_id": 312,
+          "target_map_name": "Võ Đang",
+          "via_npc": "",
+          "npc_x": 164,
+          "npc_y": 172
+        },
+        {
+          "target_map_id": 204,
+          "target_map_name": "Thiếu Lâm",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 179,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 312,
+          "target_map_name": "Võ Đang",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 179,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 303,
+          "target_map_name": "Nga My",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 179,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 209,
+          "target_map_name": "Cái Bang",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 179,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 305,
+          "target_map_name": "Đường Môn",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 179,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 219,
+          "target_map_name": "Thiên Ba Dương phủ",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 179,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 407,
+          "target_map_name": "Ngũ Độc Giáo",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 179,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 509,
+          "target_map_name": "Côn Lôn",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 179,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 404,
+          "target_map_name": "Thúy Yên",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 179,
+          "npc_y": 185
+        },
+        {
+          "target_map_id": 152,
+          "target_map_name": "Minh Giáo",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 179,
+          "npc_y": 185
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 3502,
+      "name": "Map_3502",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 312,
+          "label": "Võ Đang",
+          "minimap_x": 100,
+          "minimap_y": 108
+        },
+        {
+          "target_map_id": 204,
+          "label": "Linh Bảo sơn",
+          "minimap_x": 627,
+          "minimap_y": 141
+        }
+      ],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 3503,
+      "name": "Map_3503",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [
+        {
+          "target_map_id": 312,
+          "label": "Võ Đang",
+          "minimap_x": 100,
+          "minimap_y": 108
+        },
+        {
+          "target_map_id": 204,
+          "label": "Linh Bảo sơn",
+          "minimap_x": 627,
+          "minimap_y": 141
+        }
+      ],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 4001,
+      "name": "Map_4001",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 404,
+          "target_map_name": "Thúy Yên",
+          "via_npc": "",
+          "npc_x": 201,
+          "npc_y": 198
+        },
+        {
+          "target_map_id": 306,
+          "target_map_name": "Giang Tân Thôn",
+          "via_npc": "",
+          "npc_x": 201,
+          "npc_y": 176
+        },
+        {
+          "target_map_id": 409,
+          "target_map_name": "Thiên Tầm tháp_1",
+          "via_npc": "",
+          "npc_x": 177,
+          "npc_y": 178
+        },
+        {
+          "target_map_id": 401,
+          "target_map_name": "Điểm Thương sơn",
+          "via_npc": "",
+          "npc_x": 172,
+          "npc_y": 198
+        },
+        {
+          "target_map_id": 2001,
+          "target_map_name": "Biện Kinh",
+          "via_npc": "Xa phu Đại Lý",
+          "npc_x": 183,
+          "npc_y": 194
+        },
+        {
+          "target_map_id": 3001,
+          "target_map_name": "Thành Đô",
+          "via_npc": "Xa phu Đại Lý",
+          "npc_x": 183,
+          "npc_y": 194
+        },
+        {
+          "target_map_id": 5001,
+          "target_map_name": "Phụng Tường phủ",
+          "via_npc": "Xa phu Đại Lý",
+          "npc_x": 183,
+          "npc_y": 194
+        },
+        {
+          "target_map_id": 1001,
+          "target_map_name": "Tuyền Châu",
+          "via_npc": "Xa phu Đại Lý",
+          "npc_x": 183,
+          "npc_y": 194
+        },
+        {
+          "target_map_id": 3501,
+          "target_map_name": "Tương Dương",
+          "via_npc": "Xa phu Đại Lý",
+          "npc_x": 183,
+          "npc_y": 194
+        },
+        {
+          "target_map_id": 1601,
+          "target_map_name": "Dương Châu",
+          "via_npc": "Xa phu Đại Lý",
+          "npc_x": 183,
+          "npc_y": 194
+        },
+        {
+          "target_map_id": 204,
+          "target_map_name": "Thiếu Lâm",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 193,
+          "npc_y": 186
+        },
+        {
+          "target_map_id": 312,
+          "target_map_name": "Võ Đang",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 193,
+          "npc_y": 186
+        },
+        {
+          "target_map_id": 303,
+          "target_map_name": "Nga My",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 193,
+          "npc_y": 186
+        },
+        {
+          "target_map_id": 209,
+          "target_map_name": "Cái Bang",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 193,
+          "npc_y": 186
+        },
+        {
+          "target_map_id": 305,
+          "target_map_name": "Đường Môn",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 193,
+          "npc_y": 186
+        },
+        {
+          "target_map_id": 219,
+          "target_map_name": "Thiên Ba Dương phủ",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 193,
+          "npc_y": 186
+        },
+        {
+          "target_map_id": 407,
+          "target_map_name": "Ngũ Độc Giáo",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 193,
+          "npc_y": 186
+        },
+        {
+          "target_map_id": 509,
+          "target_map_name": "Côn Lôn",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 193,
+          "npc_y": 186
+        },
+        {
+          "target_map_id": 404,
+          "target_map_name": "Thúy Yên",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 193,
+          "npc_y": 186
+        },
+        {
+          "target_map_id": 152,
+          "target_map_name": "Minh Giáo",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 193,
+          "npc_y": 186
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 4002,
+      "name": "Map_4002",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 4003,
+      "name": "Map_4003",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 5001,
+      "name": "Map_5001",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 504,
+          "target_map_name": "Bắc Phụng Tường",
+          "via_npc": "",
+          "npc_x": 235,
+          "npc_y": 187
+        },
+        {
+          "target_map_id": 501,
+          "target_map_name": "Nam Phụng Tường",
+          "via_npc": "",
+          "npc_x": 203,
+          "npc_y": 204
+        },
+        {
+          "target_map_id": 507,
+          "target_map_name": "Long Môn trấn",
+          "via_npc": "",
+          "npc_x": 202,
+          "npc_y": 189
+        },
+        {
+          "target_map_id": 2001,
+          "target_map_name": "Biện Kinh",
+          "via_npc": "Xa phu Phụng Tường",
+          "npc_x": 231,
+          "npc_y": 191
+        },
+        {
+          "target_map_id": 3001,
+          "target_map_name": "Thành Đô",
+          "via_npc": "Xa phu Phụng Tường",
+          "npc_x": 231,
+          "npc_y": 191
+        },
+        {
+          "target_map_id": 4001,
+          "target_map_name": "Đại Lý phủ",
+          "via_npc": "Xa phu Phụng Tường",
+          "npc_x": 231,
+          "npc_y": 191
+        },
+        {
+          "target_map_id": 1001,
+          "target_map_name": "Tuyền Châu",
+          "via_npc": "Xa phu Phụng Tường",
+          "npc_x": 231,
+          "npc_y": 191
+        },
+        {
+          "target_map_id": 3501,
+          "target_map_name": "Tương Dương",
+          "via_npc": "Xa phu Phụng Tường",
+          "npc_x": 231,
+          "npc_y": 191
+        },
+        {
+          "target_map_id": 1601,
+          "target_map_name": "Dương Châu",
+          "via_npc": "Xa phu Phụng Tường",
+          "npc_x": 231,
+          "npc_y": 191
+        },
+        {
+          "target_map_id": 204,
+          "target_map_name": "Thiếu Lâm",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 218,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 312,
+          "target_map_name": "Võ Đang",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 218,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 303,
+          "target_map_name": "Nga My",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 218,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 209,
+          "target_map_name": "Cái Bang",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 218,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 305,
+          "target_map_name": "Đường Môn",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 218,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 219,
+          "target_map_name": "Thiên Ba Dương phủ",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 218,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 407,
+          "target_map_name": "Ngũ Độc Giáo",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 218,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 502,
+          "target_map_name": "Hoa Sơn",
+          "via_npc": "",
+          "npc_x": 229,
+          "npc_y": 204
+        },
+        {
+          "target_map_id": 509,
+          "target_map_name": "Côn Lôn",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 218,
+          "npc_y": 196
+        },
+        {
+          "target_map_id": 404,
+          "target_map_name": "Thúy Yên",
+          "via_npc": "Sứ giả môn phái",
+          "npc_x": 218,
+          "npc_y": 196
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 5002,
+      "name": "Map_5002",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 5003,
+      "name": "Map_5003",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6009,
+      "name": "Map_6009",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 102,
+          "target_map_name": "Đào Hoa đảo",
+          "via_npc": "Môn Đồng",
+          "npc_x": 197,
+          "npc_y": 201
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6011,
+      "name": "Map_6011",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 102,
+          "target_map_name": "Đào Hoa đảo",
+          "via_npc": "Môn Đồng",
+          "npc_x": 197,
+          "npc_y": 201
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6012,
+      "name": "Map_6012",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6013,
+      "name": "Map_6013",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 6016,
+          "target_map_name": "Mai Trang",
+          "via_npc": "Canh giữ",
+          "npc_x": 200,
+          "npc_y": 200
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6014,
+      "name": "Map_6014",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 104,
+          "target_map_name": "Đông Hải Hải Tân 2",
+          "via_npc": "Thuyền phu",
+          "npc_x": 192,
+          "npc_y": 205
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6015,
+      "name": "Map_6015",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 504,
+          "target_map_name": "Bắc Phụng Tường",
+          "via_npc": "Thần giáo giáo đồ mới",
+          "npc_x": 204,
+          "npc_y": 202
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6016,
+      "name": "Map_6016",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 106,
+          "target_map_name": "Long Tuyền Thôn",
+          "via_npc": "Mai Trang Thư Đồng",
+          "npc_x": 186,
+          "npc_y": 193
+        },
+        {
+          "target_map_id": 6013,
+          "target_map_name": "Mai Trang đại lao",
+          "via_npc": "Canh giữ",
+          "npc_x": 198,
+          "npc_y": 196
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6017,
+      "name": "Map_6017",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 504,
+          "target_map_name": "Bắc Phụng Tường",
+          "via_npc": "Thần giáo giáo đồ mới",
+          "npc_x": 204,
+          "npc_y": 202
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6018,
+      "name": "Map_6018",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 504,
+          "target_map_name": "Bắc Phụng Tường",
+          "via_npc": "Thần giáo giáo đồ mới",
+          "npc_x": 204,
+          "npc_y": 202
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6021,
+      "name": "Map_6021",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6022,
+      "name": "Map_6022",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6023,
+      "name": "Map_6023",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6024,
+      "name": "Map_6024",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 502,
+          "target_map_name": "Hoa Sơn",
+          "via_npc": "(Nhạc Bất Quần)",
+          "npc_x": 197,
+          "npc_y": 201
+        },
+        {
+          "target_map_id": 6025,
+          "target_map_name": "Thần điện",
+          "via_npc": "(Nhạc Bất Quần)",
+          "npc_x": 198,
+          "npc_y": 198
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6025,
+      "name": "Map_6025",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [
+        {
+          "target_map_id": 502,
+          "target_map_name": "Hoa Sơn",
+          "via_npc": "(Nhạc Linh San)",
+          "npc_x": 197,
+          "npc_y": 201
+        }
+      ],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6026,
+      "name": "Map_6026",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6027,
+      "name": "Map_6027",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6034,
+      "name": "Map_6034",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6035,
+      "name": "Map_6035",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6036,
+      "name": "Map_6036",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6037,
+      "name": "Map_6037",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6038,
+      "name": "Map_6038",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 6039,
+      "name": "Map_6039",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 7100,
+      "name": "Map_7100",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 8000,
+      "name": "Map_8000",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 8009,
+      "name": "Map_8009",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 8011,
+      "name": "Map_8011",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 8100,
+      "name": "Map_8100",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 8201,
+      "name": "Map_8201",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 8202,
+      "name": "Map_8202",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 8203,
+      "name": "Map_8203",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 8204,
+      "name": "Map_8204",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 8205,
+      "name": "Map_8205",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 8211,
+      "name": "Map_8211",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 8212,
+      "name": "Map_8212",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 8213,
+      "name": "Map_8213",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 8214,
+      "name": "Map_8214",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 8215,
+      "name": "Map_8215",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 9010,
+      "name": "Map_9010",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 9020,
+      "name": "Map_9020",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 9030,
+      "name": "Map_9030",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 9040,
+      "name": "Map_9040",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "map_id": 9050,
+      "name": "Map_9050",
+      "pinyin": "",
+      "map_type": "world",
+      "fight_state": null,
+      "portals": [],
+      "teleport_routes": [],
+      "classification": "UNKNOWN",
+      "status": "STATIC_CATALOG"
+    }
+  ]
+}

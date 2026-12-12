@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "generated_by": "qa/build_sumon_v2_artifacts.cjs",
+  "status": "PARTIAL",
+  "sources": {
+    "profiles/kht2/kb/maps_catalog.json": "d2edde6c90b49410b2dbc4ac267734a8a0e6c32d9092d194574d4419bb8e4044",
+    "profiles/kht2/kb/xaphu_routes.json": "73deaeae95a9bd269af3a3ebbbcf97764dbb99a55ceecdb9111efb3e75f7aaec",
+    "profiles/kht2/kb/minimap_npcs.json": "b3579bb9a9e4018e6357b4afb7793df7a698ed9f614630ef22e3c51ff763634c",
+    "profiles/kht2/kb/dialogs_catalog.json": "d85ffae754a9437aada4f0f6462dfa17391880b5886bb721870e5aa39c39d4ed",
+    "profiles/kht2/data/route-dialogs.json": "958a1a12d808faf1b20d087fd37739fd8d1b14b341e1b279602ef1c512177bfc",
+    "profiles/kht2/data/sumon-dialogs.json": "267b3c876cc9f6a66920bb46e248ad00b2b59a0f4138df80985d2ed02e358464",
+    "profiles/kht2/data/QUEST_TARGET_MAPPING.json": "3a61341062600fb2517bda679028ffc55ecf049f2c8fc5a4101ba98fa2881b40"
+  },
+  "live_verified": false,
+  "overall": "PARTIAL",
+  "cases": [
+    {
+      "id": 1,
+      "initial_state": "0/10",
+      "action": "Sync RAM before accepting",
+      "expected": "No acceptance while accepted/day unknown",
+      "actual": "No matching live initial state exercised in this session.",
+      "live_status": "UNVERIFIED",
+      "evidence": [],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 2,
+      "initial_state": "Partly completed today",
+      "action": "Resync server counters",
+      "expected": "No local-only counter",
+      "actual": "RAM completed counter remained 1; accepted count/server day/reset remain unknown.",
+      "live_status": "PARTIAL",
+      "evidence": [
+        "qa/verify-sumon-v2-20261212/live-r5/observations.jsonl"
+      ],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 3,
+      "initial_state": "Active quest",
+      "action": "Resume hunting",
+      "expected": "Preserve actual target and progress",
+      "actual": "Latest route left master dialogue and resumed in map 350, then stopped NAV_EXACT_NPC_IDENTITY_MISSING; mission 1714 remained 11/30.",
+      "live_status": "FAILED",
+      "evidence": [
+        "qa/verify-sumon-v2-20261212/live-r6-resume/observations.jsonl"
+      ],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 4,
+      "initial_state": "Active tenth",
+      "action": "Continue then submit",
+      "expected": "Do not reject active tenth",
+      "actual": "No matching live initial state exercised in this session.",
+      "live_status": "UNVERIFIED",
+      "evidence": [],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 5,
+      "initial_state": "Completed 10/10",
+      "action": "Probe workflow",
+      "expected": "Done only for Sumon",
+      "actual": "No matching live initial state exercised in this session.",
+      "live_status": "UNVERIFIED",
+      "evidence": [],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 6,
+      "initial_state": "Phi tặc #1729",
+      "action": "Select entity",
+      "expected": "Exact Trộm vặt; independent credit witness required",
+      "actual": "Mission 1729 mapping is OPERATOR_REPORTED; current character has mission 1714, no independent kill-credit witness.",
+      "live_status": "UNVERIFIED",
+      "evidence": [
+        "profiles/kht2/data/QUEST_TARGET_MAPPING.json"
+      ],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 7,
+      "initial_state": "Own school",
+      "action": "Plan return",
+      "expected": "Direct master, no city detour",
+      "actual": "Own-school map 312 reached; incomplete master page exposed missing fallback handling.",
+      "live_status": "PARTIAL",
+      "evidence": [
+        "qa/verify-sumon-v2-20261212/live-r5/observations.jsonl"
+      ],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 8,
+      "initial_state": "Other school",
+      "action": "Plan return",
+      "expected": "Reviewed exit then envoy",
+      "actual": "No matching live initial state exercised in this session.",
+      "live_status": "UNVERIFIED",
+      "evidence": [],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 9,
+      "initial_state": "City",
+      "action": "Plan return",
+      "expected": "Envoy bound to own school",
+      "actual": "Native envoy option moved map 300 to own school 312; later route did not complete the hunt.",
+      "live_status": "PARTIAL",
+      "evidence": [
+        "qa/verify-sumon-v2-20261212/live-r5/observations.jsonl"
+      ],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 10,
+      "initial_state": "Hunting field",
+      "action": "Plan return",
+      "expected": "Verified available route",
+      "actual": "No matching live initial state exercised in this session.",
+      "live_status": "UNVERIFIED",
+      "evidence": [],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 11,
+      "initial_state": "No teleport item",
+      "action": "Plan route",
+      "expected": "Use available verified method",
+      "actual": "No matching live initial state exercised in this session.",
+      "live_status": "UNVERIFIED",
+      "evidence": [],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 12,
+      "initial_state": "Main route unavailable",
+      "action": "Fallback",
+      "expected": "Bounded exclusion and alternative",
+      "actual": "Two ActionPoint attempts reached fallback; full alternative route still requires live completion.",
+      "live_status": "PARTIAL",
+      "evidence": [
+        "qa/verify-sumon-v2-20261212/offline-r7/cargo_test.log",
+        "qa/verify-sumon-v2-20261212/live-r5/observations.jsonl"
+      ],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 13,
+      "initial_state": "Stuck movement",
+      "action": "Observe progress",
+      "expected": "Bounded recovery or unknown",
+      "actual": "Map transition stopped MAP_CHANGE_UNSETTLED; a subsequent bounded run synchronized map 350, then stopped on missing NPC identity.",
+      "live_status": "PARTIAL",
+      "evidence": [
+        "qa/verify-sumon-v2-20261212/live-r6/observations.jsonl",
+        "qa/verify-sumon-v2-20261212/live-r6-resume/observations.jsonl"
+      ],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 14,
+      "initial_state": "Disconnected",
+      "action": "Read state",
+      "expected": "No dispatch",
+      "actual": "No matching live initial state exercised in this session.",
+      "live_status": "UNVERIFIED",
+      "evidence": [],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 15,
+      "initial_state": "Restarted tool",
+      "action": "Rehydrate",
+      "expected": "No invented completion history",
+      "actual": "New ATFarm process resumed existing mission 1714/11 of 30 and completed count 1, without inventing history.",
+      "live_status": "PARTIAL",
+      "evidence": [
+        "qa/verify-sumon-v2-20261212/live-r5/session.json",
+        "qa/verify-sumon-v2-20261212/live-r5/observations.jsonl"
+      ],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 16,
+      "initial_state": "Reward unconfirmed",
+      "action": "Wait for RAM ACK",
+      "expected": "No repeated submission; bounded timeout",
+      "actual": "No matching live initial state exercised in this session.",
+      "live_status": "UNVERIFIED",
+      "evidence": [],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 17,
+      "initial_state": "Server reset",
+      "action": "Resync day/counters",
+      "expected": "No host-date reset assumption",
+      "actual": "No matching live initial state exercised in this session.",
+      "live_status": "UNVERIFIED",
+      "evidence": [],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 18,
+      "initial_state": "Changed NPC dialogue",
+      "action": "Bind whitelist",
+      "expected": "Zero unknown option clicks",
+      "actual": "Unreviewed master page stopped NEEDS_ATTENTION; forensic recorded zero blind selections. Exact-page correction subsequently dismissed the page and moved toward hunting route.",
+      "live_status": "PARTIAL",
+      "evidence": [
+        "diagnostics/unknown/ld-1_1797052251446/incident.json",
+        "qa/verify-sumon-v2-20261212/offline-r7/cargo_test.log",
+        "qa/verify-sumon-v2-20261212/live-r6/observations.jsonl"
+      ],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 19,
+      "initial_state": "Quest unreadable",
+      "action": "Read state",
+      "expected": "Unknown, no new acceptance",
+      "actual": "No matching live initial state exercised in this session.",
+      "live_status": "UNVERIFIED",
+      "evidence": [],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    },
+    {
+      "id": 20,
+      "initial_state": "Concurrent move intents",
+      "action": "Arbitrate",
+      "expected": "One scheduler/dispatch owner",
+      "actual": "No matching live initial state exercised in this session.",
+      "live_status": "UNVERIFIED",
+      "evidence": [],
+      "offline_status": "Latest five offline gates passed; fixture coverage does not certify this live scenario."
+    }
+  ],
+  "offline_evidence": "qa/verify-sumon-v2-20261212/offline-r7/offline-gates.json",
+  "canonical_binary_sha256": "6e7b219738b493caee2a359409cb058c695bca1f4c114c21d4b580765a2d2f9c",
+  "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+  "latest_live": {
+    "evidence": "qa/verify-sumon-v2-20261212/live-r6-resume/observations.jsonl",
+    "start_map": 312,
+    "final_map": 350,
+    "final_state": "NEEDS_ATTENTION",
+    "final_missions": [
+      {
+        "hyperlink_payload": null,
+        "mission_id": 1714,
+        "progress_current": 11,
+        "progress_target": 30,
+        "step_id": null
+      }
+    ],
+    "final_log": "Không có NPC Kind 6/dwID đã đọc; không dùng nearest/canvas fallback",
+    "completed_cycle": false
+  }
+}

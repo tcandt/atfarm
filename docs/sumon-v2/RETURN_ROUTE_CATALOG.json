@@ -1,0 +1,4275 @@
+{
+  "schema_version": 1,
+  "generated_by": "qa/build_sumon_v2_artifacts.cjs",
+  "status": "PARTIAL",
+  "sources": {
+    "profiles/kht2/kb/maps_catalog.json": "d2edde6c90b49410b2dbc4ac267734a8a0e6c32d9092d194574d4419bb8e4044",
+    "profiles/kht2/kb/xaphu_routes.json": "73deaeae95a9bd269af3a3ebbbcf97764dbb99a55ceecdb9111efb3e75f7aaec",
+    "profiles/kht2/kb/minimap_npcs.json": "b3579bb9a9e4018e6357b4afb7793df7a698ed9f614630ef22e3c51ff763634c",
+    "profiles/kht2/kb/dialogs_catalog.json": "d85ffae754a9437aada4f0f6462dfa17391880b5886bb721870e5aa39c39d4ed",
+    "profiles/kht2/data/route-dialogs.json": "958a1a12d808faf1b20d087fd37739fd8d1b14b341e1b279602ef1c512177bfc",
+    "profiles/kht2/data/sumon-dialogs.json": "267b3c876cc9f6a66920bb46e248ad00b2b59a0f4138df80985d2ed02e358464",
+    "profiles/kht2/data/QUEST_TARGET_MAPPING.json": "3a61341062600fb2517bda679028ffc55ecf049f2c8fc5a4101ba98fa2881b40"
+  },
+  "live_verified": false,
+  "same_school": "Direct exact master approach through existing navigator",
+  "routes": [
+    {
+      "source_map_id": 100,
+      "source_map_name": "Tuyền Châu",
+      "target_map_id": 204,
+      "target_map_name": "Thiếu Lâm",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1464,
+          "pak_y": 2962,
+          "x_map": 185,
+          "y_map": 181,
+          "x_mps": 47400,
+          "y_mps": 92798,
+          "live_coordinate_evidence": {
+            "file": "qa/verify-phase-b/b2/npc-pool-1796769287013.json",
+            "npc_index": 64,
+            "dw_id": 10022,
+            "runtime_kind": 6
+          }
+        }
+      ],
+      "sel_indices": [
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-0",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 100,
+      "source_map_name": "Tuyền Châu",
+      "target_map_id": 312,
+      "target_map_name": "Võ Đang",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1464,
+          "pak_y": 2962,
+          "x_map": 185,
+          "y_map": 181,
+          "x_mps": 47400,
+          "y_mps": 92798,
+          "live_coordinate_evidence": {
+            "file": "qa/verify-phase-b/b2/npc-pool-1796769287013.json",
+            "npc_index": 64,
+            "dw_id": 10022,
+            "runtime_kind": 6
+          }
+        }
+      ],
+      "sel_indices": [
+        "2",
+        "2",
+        "1",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-1",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 100,
+      "source_map_name": "Tuyền Châu",
+      "target_map_id": 303,
+      "target_map_name": "Nga My",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1464,
+          "pak_y": 2962,
+          "x_map": 185,
+          "y_map": 181,
+          "x_mps": 47400,
+          "y_mps": 92798,
+          "live_coordinate_evidence": {
+            "file": "qa/verify-phase-b/b2/npc-pool-1796769287013.json",
+            "npc_index": 64,
+            "dw_id": 10022,
+            "runtime_kind": 6
+          }
+        }
+      ],
+      "sel_indices": [
+        "3",
+        "3",
+        "3",
+        "1",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-2",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 100,
+      "source_map_name": "Tuyền Châu",
+      "target_map_id": 209,
+      "target_map_name": "Cái Bang",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1464,
+          "pak_y": 2962,
+          "x_map": 185,
+          "y_map": 181,
+          "x_mps": 47400,
+          "y_mps": 92798,
+          "live_coordinate_evidence": {
+            "file": "qa/verify-phase-b/b2/npc-pool-1796769287013.json",
+            "npc_index": 64,
+            "dw_id": 10022,
+            "runtime_kind": 6
+          }
+        }
+      ],
+      "sel_indices": [
+        "4",
+        "4",
+        "4",
+        "4",
+        "1",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-3",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 100,
+      "source_map_name": "Tuyền Châu",
+      "target_map_id": 305,
+      "target_map_name": "Đường Môn",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1464,
+          "pak_y": 2962,
+          "x_map": 185,
+          "y_map": 181,
+          "x_mps": 47400,
+          "y_mps": 92798,
+          "live_coordinate_evidence": {
+            "file": "qa/verify-phase-b/b2/npc-pool-1796769287013.json",
+            "npc_index": 64,
+            "dw_id": 10022,
+            "runtime_kind": 6
+          }
+        }
+      ],
+      "sel_indices": [
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "1",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-4",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 100,
+      "source_map_name": "Tuyền Châu",
+      "target_map_id": 219,
+      "target_map_name": "Thiên Ba Dương phủ",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1464,
+          "pak_y": 2962,
+          "x_map": 185,
+          "y_map": 181,
+          "x_mps": 47400,
+          "y_mps": 92798,
+          "live_coordinate_evidence": {
+            "file": "qa/verify-phase-b/b2/npc-pool-1796769287013.json",
+            "npc_index": 64,
+            "dw_id": 10022,
+            "runtime_kind": 6
+          }
+        }
+      ],
+      "sel_indices": [
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "1",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-5",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 100,
+      "source_map_name": "Tuyền Châu",
+      "target_map_id": 407,
+      "target_map_name": "Ngũ Độc Giáo",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1464,
+          "pak_y": 2962,
+          "x_map": 185,
+          "y_map": 181,
+          "x_mps": 47400,
+          "y_mps": 92798,
+          "live_coordinate_evidence": {
+            "file": "qa/verify-phase-b/b2/npc-pool-1796769287013.json",
+            "npc_index": 64,
+            "dw_id": 10022,
+            "runtime_kind": 6
+          }
+        }
+      ],
+      "sel_indices": [
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "1",
+        "6,3,",
+        "6,3,",
+        "6,3,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-6",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 100,
+      "source_map_name": "Tuyền Châu",
+      "target_map_id": 509,
+      "target_map_name": "Côn Lôn",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1464,
+          "pak_y": 2962,
+          "x_map": 185,
+          "y_map": 181,
+          "x_mps": 47400,
+          "y_mps": 92798,
+          "live_coordinate_evidence": {
+            "file": "qa/verify-phase-b/b2/npc-pool-1796769287013.json",
+            "npc_index": 64,
+            "dw_id": 10022,
+            "runtime_kind": 6
+          }
+        }
+      ],
+      "sel_indices": [
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "1",
+        "6,4,",
+        "6,4,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-7",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 100,
+      "source_map_name": "Tuyền Châu",
+      "target_map_id": 404,
+      "target_map_name": "Thúy Yên",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1464,
+          "pak_y": 2962,
+          "x_map": 185,
+          "y_map": 181,
+          "x_mps": 47400,
+          "y_mps": 92798,
+          "live_coordinate_evidence": {
+            "file": "qa/verify-phase-b/b2/npc-pool-1796769287013.json",
+            "npc_index": 64,
+            "dw_id": 10022,
+            "runtime_kind": 6
+          }
+        }
+      ],
+      "sel_indices": [
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-8",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 100,
+      "source_map_name": "Tuyền Châu",
+      "target_map_id": 152,
+      "target_map_name": "Minh Giáo",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1464,
+          "pak_y": 2962,
+          "x_map": 185,
+          "y_map": 181,
+          "x_mps": 47400,
+          "y_mps": 92798,
+          "live_coordinate_evidence": {
+            "file": "qa/verify-phase-b/b2/npc-pool-1796769287013.json",
+            "npc_index": 64,
+            "dw_id": 10022,
+            "runtime_kind": 6
+          }
+        }
+      ],
+      "sel_indices": [
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "1,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-9",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 105,
+      "source_map_name": "Tây Tuyền Châu",
+      "target_map_id": 407,
+      "target_map_name": "Ngũ Độc Giáo",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1395,
+          "pak_y": 2872,
+          "x_map": 174,
+          "y_map": 179,
+          "x_mps": 44640,
+          "y_mps": 91904
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-26",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 150,
+      "source_map_name": "Dương Châu",
+      "target_map_id": 209,
+      "target_map_name": "Cái Bang",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1807,
+          "pak_y": 3240,
+          "x_map": 225,
+          "y_map": 202,
+          "x_mps": 57824,
+          "y_mps": 103680
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-58",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 150,
+      "source_map_name": "Dương Châu",
+      "target_map_id": 204,
+      "target_map_name": "Thiếu Lâm",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1723,
+          "pak_y": 3143,
+          "x_map": 215,
+          "y_map": 196,
+          "x_mps": 55136,
+          "y_mps": 100576
+        }
+      ],
+      "sel_indices": [
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-61",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 150,
+      "source_map_name": "Dương Châu",
+      "target_map_id": 312,
+      "target_map_name": "Võ Đang",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1723,
+          "pak_y": 3143,
+          "x_map": 215,
+          "y_map": 196,
+          "x_mps": 55136,
+          "y_mps": 100576
+        }
+      ],
+      "sel_indices": [
+        "2",
+        "2",
+        "1",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-62",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 150,
+      "source_map_name": "Dương Châu",
+      "target_map_id": 303,
+      "target_map_name": "Nga My",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1723,
+          "pak_y": 3143,
+          "x_map": 215,
+          "y_map": 196,
+          "x_mps": 55136,
+          "y_mps": 100576
+        }
+      ],
+      "sel_indices": [
+        "3",
+        "3",
+        "3",
+        "1",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-63",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 150,
+      "source_map_name": "Dương Châu",
+      "target_map_id": 209,
+      "target_map_name": "Cái Bang",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1723,
+          "pak_y": 3143,
+          "x_map": 215,
+          "y_map": 196,
+          "x_mps": 55136,
+          "y_mps": 100576
+        }
+      ],
+      "sel_indices": [
+        "4",
+        "4",
+        "4",
+        "4",
+        "1",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-64",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 150,
+      "source_map_name": "Dương Châu",
+      "target_map_id": 305,
+      "target_map_name": "Đường Môn",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1723,
+          "pak_y": 3143,
+          "x_map": 215,
+          "y_map": 196,
+          "x_mps": 55136,
+          "y_mps": 100576
+        }
+      ],
+      "sel_indices": [
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "1",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-65",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 150,
+      "source_map_name": "Dương Châu",
+      "target_map_id": 219,
+      "target_map_name": "Thiên Ba Dương phủ",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1723,
+          "pak_y": 3143,
+          "x_map": 215,
+          "y_map": 196,
+          "x_mps": 55136,
+          "y_mps": 100576
+        }
+      ],
+      "sel_indices": [
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "1",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-66",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 150,
+      "source_map_name": "Dương Châu",
+      "target_map_id": 407,
+      "target_map_name": "Ngũ Độc Giáo",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1723,
+          "pak_y": 3143,
+          "x_map": 215,
+          "y_map": 196,
+          "x_mps": 55136,
+          "y_mps": 100576
+        }
+      ],
+      "sel_indices": [
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "1",
+        "6,3,",
+        "6,3,",
+        "6,3,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-67",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 150,
+      "source_map_name": "Dương Châu",
+      "target_map_id": 509,
+      "target_map_name": "Côn Lôn",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1723,
+          "pak_y": 3143,
+          "x_map": 215,
+          "y_map": 196,
+          "x_mps": 55136,
+          "y_mps": 100576
+        }
+      ],
+      "sel_indices": [
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "1",
+        "6,4,",
+        "6,4,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-68",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 150,
+      "source_map_name": "Dương Châu",
+      "target_map_id": 404,
+      "target_map_name": "Thúy Yên",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1723,
+          "pak_y": 3143,
+          "x_map": 215,
+          "y_map": 196,
+          "x_mps": 55136,
+          "y_mps": 100576
+        }
+      ],
+      "sel_indices": [
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-69",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 150,
+      "source_map_name": "Dương Châu",
+      "target_map_id": 152,
+      "target_map_name": "Minh Giáo",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1723,
+          "pak_y": 3143,
+          "x_map": 215,
+          "y_map": 196,
+          "x_mps": 55136,
+          "y_mps": 100576
+        }
+      ],
+      "sel_indices": [
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "1,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-70",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 200,
+      "source_map_name": "Biện Kinh",
+      "target_map_id": 204,
+      "target_map_name": "Thiếu Lâm",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1402,
+          "pak_y": 2824,
+          "x_map": 175,
+          "y_map": 176,
+          "x_mps": 44864,
+          "y_mps": 90368
+        }
+      ],
+      "sel_indices": [
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-73",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 200,
+      "source_map_name": "Biện Kinh",
+      "target_map_id": 312,
+      "target_map_name": "Võ Đang",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1402,
+          "pak_y": 2824,
+          "x_map": 175,
+          "y_map": 176,
+          "x_mps": 44864,
+          "y_mps": 90368
+        }
+      ],
+      "sel_indices": [
+        "2",
+        "2",
+        "1",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-74",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 200,
+      "source_map_name": "Biện Kinh",
+      "target_map_id": 303,
+      "target_map_name": "Nga My",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1402,
+          "pak_y": 2824,
+          "x_map": 175,
+          "y_map": 176,
+          "x_mps": 44864,
+          "y_mps": 90368
+        }
+      ],
+      "sel_indices": [
+        "3",
+        "3",
+        "3",
+        "1",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-75",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 200,
+      "source_map_name": "Biện Kinh",
+      "target_map_id": 209,
+      "target_map_name": "Cái Bang",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1402,
+          "pak_y": 2824,
+          "x_map": 175,
+          "y_map": 176,
+          "x_mps": 44864,
+          "y_mps": 90368
+        }
+      ],
+      "sel_indices": [
+        "4",
+        "4",
+        "4",
+        "4",
+        "1",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-76",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 200,
+      "source_map_name": "Biện Kinh",
+      "target_map_id": 305,
+      "target_map_name": "Đường Môn",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1402,
+          "pak_y": 2824,
+          "x_map": 175,
+          "y_map": 176,
+          "x_mps": 44864,
+          "y_mps": 90368
+        }
+      ],
+      "sel_indices": [
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "1",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-77",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 200,
+      "source_map_name": "Biện Kinh",
+      "target_map_id": 219,
+      "target_map_name": "Thiên Ba Dương phủ",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1402,
+          "pak_y": 2824,
+          "x_map": 175,
+          "y_map": 176,
+          "x_mps": 44864,
+          "y_mps": 90368
+        }
+      ],
+      "sel_indices": [
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "1",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-78",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 200,
+      "source_map_name": "Biện Kinh",
+      "target_map_id": 407,
+      "target_map_name": "Ngũ Độc Giáo",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1402,
+          "pak_y": 2824,
+          "x_map": 175,
+          "y_map": 176,
+          "x_mps": 44864,
+          "y_mps": 90368
+        }
+      ],
+      "sel_indices": [
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "1",
+        "6,3,",
+        "6,3,",
+        "6,3,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-79",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 200,
+      "source_map_name": "Biện Kinh",
+      "target_map_id": 509,
+      "target_map_name": "Côn Lôn",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1402,
+          "pak_y": 2824,
+          "x_map": 175,
+          "y_map": 176,
+          "x_mps": 44864,
+          "y_mps": 90368
+        }
+      ],
+      "sel_indices": [
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "1",
+        "6,4,",
+        "6,4,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-80",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 200,
+      "source_map_name": "Biện Kinh",
+      "target_map_id": 404,
+      "target_map_name": "Thúy Yên",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1402,
+          "pak_y": 2824,
+          "x_map": 175,
+          "y_map": 176,
+          "x_mps": 44864,
+          "y_mps": 90368
+        }
+      ],
+      "sel_indices": [
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-81",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 200,
+      "source_map_name": "Biện Kinh",
+      "target_map_id": 152,
+      "target_map_name": "Minh Giáo",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1402,
+          "pak_y": 2824,
+          "x_map": 175,
+          "y_map": 176,
+          "x_mps": 44864,
+          "y_mps": 90368
+        }
+      ],
+      "sel_indices": [
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "1,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-82",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 203,
+      "source_map_name": "Tây Biện Kinh",
+      "target_map_id": 204,
+      "target_map_name": "Thiếu Lâm",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1375,
+          "pak_y": 2750,
+          "x_map": 171,
+          "y_map": 171,
+          "x_mps": 44000,
+          "y_mps": 88000
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-99",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 204,
+      "source_map_name": "Thiếu Lâm",
+      "target_map_id": 200,
+      "target_map_name": "Biện Kinh",
+      "route_type": "xaphu",
+      "route_type_id": 2,
+      "npcs": [
+        {
+          "npc_name": "Tịnh Viên",
+          "pak_x": 1507,
+          "pak_y": 3298,
+          "x_map": 188,
+          "y_map": 206,
+          "x_mps": 48224,
+          "y_mps": 105536
+        }
+      ],
+      "sel_indices": [
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-100",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 204,
+      "source_map_name": "Thiếu Lâm",
+      "target_map_id": 203,
+      "target_map_name": "Tây Biện Kinh",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1770,
+          "pak_y": 3524,
+          "x_map": 221,
+          "y_map": 220,
+          "x_mps": 56640,
+          "y_mps": 112768
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-101",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 204,
+      "source_map_name": "Thiếu Lâm",
+      "target_map_id": 218,
+      "target_map_name": "Linh Bảo sơn",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1392,
+          "pak_y": 3504,
+          "x_map": 174,
+          "y_map": 219,
+          "x_mps": 44544,
+          "y_mps": 112128
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-102",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 204,
+      "source_map_name": "Thiếu Lâm",
+      "target_map_id": 213,
+      "target_map_name": "Thiếu Lâm mật thất-1",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1786,
+          "pak_y": 3137,
+          "x_map": 223,
+          "y_map": 196,
+          "x_mps": 57152,
+          "y_mps": 100384
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-103",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 205,
+      "source_map_name": "Đông Biện Kinh",
+      "target_map_id": 219,
+      "target_map_name": "Thiên Ba Dương phủ",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1770,
+          "pak_y": 3425,
+          "x_map": 221,
+          "y_map": 214,
+          "x_mps": 56640,
+          "y_mps": 109600
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-105",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 209,
+      "source_map_name": "Cái Bang",
+      "target_map_id": 150,
+      "target_map_name": "Dương Châu",
+      "route_type": "xaphu",
+      "route_type_id": 2,
+      "npcs": [
+        {
+          "npc_name": "Hồng Thất",
+          "pak_x": 1521,
+          "pak_y": 3243,
+          "x_map": 190,
+          "y_map": 202,
+          "x_mps": 48672,
+          "y_mps": 103776
+        }
+      ],
+      "sel_indices": [
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-115",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 209,
+      "source_map_name": "Cái Bang",
+      "target_map_id": 217,
+      "target_map_name": "Dã Trư lâm",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1717,
+          "pak_y": 3071,
+          "x_map": 214,
+          "y_map": 191,
+          "x_mps": 54944,
+          "y_mps": 98272
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-116",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 209,
+      "source_map_name": "Cái Bang",
+      "target_map_id": 150,
+      "target_map_name": "Dương Châu",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1424,
+          "pak_y": 3290,
+          "x_map": 178,
+          "y_map": 205,
+          "x_mps": 45568,
+          "y_mps": 105280
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-117",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 209,
+      "source_map_name": "Cái Bang",
+      "target_map_id": 216,
+      "target_map_name": "Tường Vân động",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1485,
+          "pak_y": 3078,
+          "x_map": 185,
+          "y_map": 192,
+          "x_mps": 47520,
+          "y_mps": 98496
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-118",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 213,
+      "source_map_name": "Thiếu Lâm mật thất-1",
+      "target_map_id": 204,
+      "target_map_name": "Thiếu Lâm",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1630,
+          "pak_y": 3200,
+          "x_map": 203,
+          "y_map": 200,
+          "x_mps": 52160,
+          "y_mps": 102400
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-125",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 216,
+      "source_map_name": "Tường Vân động",
+      "target_map_id": 209,
+      "target_map_name": "Cái Bang",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1586,
+          "pak_y": 3207,
+          "x_map": 198,
+          "y_map": 200,
+          "x_mps": 50752,
+          "y_mps": 102624
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-129",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 217,
+      "source_map_name": "Dã Trư lâm",
+      "target_map_id": 209,
+      "target_map_name": "Cái Bang",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1602,
+          "pak_y": 3236,
+          "x_map": 200,
+          "y_map": 202,
+          "x_mps": 51264,
+          "y_mps": 103552
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-131",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 218,
+      "source_map_name": "Linh Bảo sơn",
+      "target_map_id": 204,
+      "target_map_name": "Thiếu Lâm",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1902,
+          "pak_y": 3240,
+          "x_map": 237,
+          "y_map": 202,
+          "x_mps": 60864,
+          "y_mps": 103680
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-132",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 219,
+      "source_map_name": "Thiên Ba Dương phủ",
+      "target_map_id": 205,
+      "target_map_name": "Đông Biện Kinh",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1103,
+          "pak_y": 3031,
+          "x_map": 137,
+          "y_map": 189,
+          "x_mps": 35296,
+          "y_mps": 96992
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-134",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 219,
+      "source_map_name": "Thiên Ba Dương phủ",
+      "target_map_id": 200,
+      "target_map_name": "Biện Kinh",
+      "route_type": "xaphu",
+      "route_type_id": 2,
+      "npcs": [
+        {
+          "npc_name": "Dương Hồng",
+          "pak_x": 1634,
+          "pak_y": 3278,
+          "x_map": 204,
+          "y_map": 204,
+          "x_mps": 52288,
+          "y_mps": 104896
+        }
+      ],
+      "sel_indices": [
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-135",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 300,
+      "source_map_name": "Thành Đô",
+      "target_map_id": 204,
+      "target_map_name": "Thiếu Lâm",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1799,
+          "pak_y": 3532,
+          "x_map": 224,
+          "y_map": 220,
+          "x_mps": 57568,
+          "y_mps": 113024
+        }
+      ],
+      "sel_indices": [
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-136",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 300,
+      "source_map_name": "Thành Đô",
+      "target_map_id": 312,
+      "target_map_name": "Võ Đang",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1799,
+          "pak_y": 3532,
+          "x_map": 224,
+          "y_map": 220,
+          "x_mps": 57568,
+          "y_mps": 113024
+        }
+      ],
+      "sel_indices": [
+        "2",
+        "2",
+        "1",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-137",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 300,
+      "source_map_name": "Thành Đô",
+      "target_map_id": 303,
+      "target_map_name": "Nga My",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1799,
+          "pak_y": 3532,
+          "x_map": 224,
+          "y_map": 220,
+          "x_mps": 57568,
+          "y_mps": 113024
+        }
+      ],
+      "sel_indices": [
+        "3",
+        "3",
+        "3",
+        "1",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-138",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 300,
+      "source_map_name": "Thành Đô",
+      "target_map_id": 209,
+      "target_map_name": "Cái Bang",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1799,
+          "pak_y": 3532,
+          "x_map": 224,
+          "y_map": 220,
+          "x_mps": 57568,
+          "y_mps": 113024
+        }
+      ],
+      "sel_indices": [
+        "4",
+        "4",
+        "4",
+        "4",
+        "1",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-139",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 300,
+      "source_map_name": "Thành Đô",
+      "target_map_id": 305,
+      "target_map_name": "Đường Môn",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1799,
+          "pak_y": 3532,
+          "x_map": 224,
+          "y_map": 220,
+          "x_mps": 57568,
+          "y_mps": 113024
+        }
+      ],
+      "sel_indices": [
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "1",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-140",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 300,
+      "source_map_name": "Thành Đô",
+      "target_map_id": 219,
+      "target_map_name": "Thiên Ba Dương phủ",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1799,
+          "pak_y": 3532,
+          "x_map": 224,
+          "y_map": 220,
+          "x_mps": 57568,
+          "y_mps": 113024
+        }
+      ],
+      "sel_indices": [
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "1",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-141",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 300,
+      "source_map_name": "Thành Đô",
+      "target_map_id": 407,
+      "target_map_name": "Ngũ Độc Giáo",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1799,
+          "pak_y": 3532,
+          "x_map": 224,
+          "y_map": 220,
+          "x_mps": 57568,
+          "y_mps": 113024
+        }
+      ],
+      "sel_indices": [
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "1",
+        "6,3,",
+        "6,3,",
+        "6,3,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-142",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 300,
+      "source_map_name": "Thành Đô",
+      "target_map_id": 509,
+      "target_map_name": "Côn Lôn",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1799,
+          "pak_y": 3532,
+          "x_map": 224,
+          "y_map": 220,
+          "x_mps": 57568,
+          "y_mps": 113024
+        }
+      ],
+      "sel_indices": [
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "1",
+        "6,4,",
+        "6,4,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-143",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 300,
+      "source_map_name": "Thành Đô",
+      "target_map_id": 404,
+      "target_map_name": "Thúy Yên",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1799,
+          "pak_y": 3532,
+          "x_map": 224,
+          "y_map": 220,
+          "x_mps": 57568,
+          "y_mps": 113024
+        }
+      ],
+      "sel_indices": [
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-144",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 300,
+      "source_map_name": "Thành Đô",
+      "target_map_id": 152,
+      "target_map_name": "Minh Giáo",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1799,
+          "pak_y": 3532,
+          "x_map": 224,
+          "y_map": 220,
+          "x_mps": 57568,
+          "y_mps": 113024
+        }
+      ],
+      "sel_indices": [
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "1,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-145",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 301,
+      "source_map_name": "Tây Thành Đô",
+      "target_map_id": 303,
+      "target_map_name": "Nga My",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1448,
+          "pak_y": 3209,
+          "x_map": 181,
+          "y_map": 200,
+          "x_mps": 46336,
+          "y_mps": 102688
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-156",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 303,
+      "source_map_name": "Nga My",
+      "target_map_id": 300,
+      "target_map_name": "Thành Đô",
+      "route_type": "xaphu",
+      "route_type_id": 2,
+      "npcs": [
+        {
+          "npc_name": "Nghi Hòa",
+          "pak_x": 1592,
+          "pak_y": 3222,
+          "x_map": 199,
+          "y_map": 201,
+          "x_mps": 50944,
+          "y_mps": 103104
+        }
+      ],
+      "sel_indices": [
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-160",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 303,
+      "source_map_name": "Nga My",
+      "target_map_id": 301,
+      "target_map_name": "Tây Thành Đô",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1887,
+          "pak_y": 3324,
+          "x_map": 235,
+          "y_map": 207,
+          "x_mps": 60384,
+          "y_mps": 106368
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-161",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 303,
+      "source_map_name": "Nga My",
+      "target_map_id": 315,
+      "target_map_name": "Băng Tâm động_1",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1820,
+          "pak_y": 2978,
+          "x_map": 227,
+          "y_map": 186,
+          "x_mps": 58240,
+          "y_mps": 95296
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-162",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 303,
+      "source_map_name": "Nga My",
+      "target_map_id": 304,
+      "target_map_name": "Nam Thành Đô",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1630,
+          "pak_y": 3468,
+          "x_map": 203,
+          "y_map": 216,
+          "x_mps": 52160,
+          "y_mps": 110976
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-163",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 304,
+      "source_map_name": "Nam Thành Đô",
+      "target_map_id": 303,
+      "target_map_name": "Nga My",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1391,
+          "pak_y": 2821,
+          "x_map": 173,
+          "y_map": 176,
+          "x_mps": 44512,
+          "y_mps": 90272
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-164",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 304,
+      "source_map_name": "Nam Thành Đô",
+      "target_map_id": 305,
+      "target_map_name": "Đường Môn",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1404,
+          "pak_y": 3207,
+          "x_map": 175,
+          "y_map": 200,
+          "x_mps": 44928,
+          "y_mps": 102624
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-166",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 305,
+      "source_map_name": "Đường Môn",
+      "target_map_id": 300,
+      "target_map_name": "Thành Đô",
+      "route_type": "xaphu",
+      "route_type_id": 2,
+      "npcs": [
+        {
+          "npc_name": "Đường Uyển Nhi",
+          "pak_x": 1554,
+          "pak_y": 2893,
+          "x_map": 194,
+          "y_map": 180,
+          "x_mps": 49728,
+          "y_mps": 92576
+        }
+      ],
+      "sel_indices": [
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-168",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 305,
+      "source_map_name": "Đường Môn",
+      "target_map_id": 304,
+      "target_map_name": "Nam Thành Đô",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1735,
+          "pak_y": 3096,
+          "x_map": 216,
+          "y_map": 193,
+          "x_mps": 55520,
+          "y_mps": 99072
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-169",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 305,
+      "source_map_name": "Đường Môn",
+      "target_map_id": 327,
+      "target_map_name": "Ô Mông Bộ",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1545,
+          "pak_y": 3271,
+          "x_map": 193,
+          "y_map": 204,
+          "x_mps": 49440,
+          "y_mps": 104672
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-170",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 305,
+      "source_map_name": "Đường Môn",
+      "target_map_id": 317,
+      "target_map_name": "Trúc Ty động_1",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1439,
+          "pak_y": 3097,
+          "x_map": 179,
+          "y_map": 193,
+          "x_mps": 46048,
+          "y_mps": 99104
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-171",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 311,
+      "source_map_name": "Phục Ngưu sơn",
+      "target_map_id": 312,
+      "target_map_name": "Võ Đang",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1411,
+          "pak_y": 3206,
+          "x_map": 176,
+          "y_map": 200,
+          "x_mps": 45152,
+          "y_mps": 102592
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-188",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 312,
+      "source_map_name": "Võ Đang",
+      "target_map_id": 350,
+      "target_map_name": "Tương Dương",
+      "route_type": "xaphu",
+      "route_type_id": 2,
+      "npcs": [
+        {
+          "npc_name": "Mạc Thu Phong",
+          "pak_x": 1746,
+          "pak_y": 3420,
+          "x_map": 218,
+          "y_map": 213,
+          "x_mps": 55872,
+          "y_mps": 109440
+        }
+      ],
+      "sel_indices": [
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-190",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 312,
+      "source_map_name": "Võ Đang",
+      "target_map_id": 350,
+      "target_map_name": "Tương Dương",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 2012,
+          "pak_y": 3866,
+          "x_map": 251,
+          "y_map": 241,
+          "x_mps": 64384,
+          "y_mps": 123712
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-191",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 312,
+      "source_map_name": "Võ Đang",
+      "target_map_id": 311,
+      "target_map_name": "Phục Ngưu sơn",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1786,
+          "pak_y": 3050,
+          "x_map": 223,
+          "y_map": 190,
+          "x_mps": 57152,
+          "y_mps": 97600
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-192",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 312,
+      "source_map_name": "Võ Đang",
+      "target_map_id": 326,
+      "target_map_name": "Mộ Tuyết sơn trang",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1487,
+          "pak_y": 3136,
+          "x_map": 185,
+          "y_map": 196,
+          "x_mps": 47584,
+          "y_mps": 100352
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-193",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 312,
+      "source_map_name": "Võ Đang",
+      "target_map_id": 324,
+      "target_map_name": "Thất Tinh động-1",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1463,
+          "pak_y": 3317,
+          "x_map": 182,
+          "y_map": 207,
+          "x_mps": 46816,
+          "y_mps": 106144
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-194",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 315,
+      "source_map_name": "Băng Tâm động_1",
+      "target_map_id": 303,
+      "target_map_name": "Nga My",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1586,
+          "pak_y": 3172,
+          "x_map": 198,
+          "y_map": 198,
+          "x_mps": 50752,
+          "y_mps": 101504
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-200",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 317,
+      "source_map_name": "Trúc Ty động_1",
+      "target_map_id": 305,
+      "target_map_name": "Đường Môn",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1330,
+          "pak_y": 3141,
+          "x_map": 166,
+          "y_map": 196,
+          "x_mps": 42560,
+          "y_mps": 100512
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-202",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 324,
+      "source_map_name": "Thất Tinh động-1",
+      "target_map_id": 312,
+      "target_map_name": "Võ Đang",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 2139,
+          "pak_y": 2870,
+          "x_map": 267,
+          "y_map": 179,
+          "x_mps": 68448,
+          "y_mps": 91840
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-213",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 326,
+      "source_map_name": "Mộ Tuyết sơn trang",
+      "target_map_id": 312,
+      "target_map_name": "Võ Đang",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1679,
+          "pak_y": 3140,
+          "x_map": 209,
+          "y_map": 196,
+          "x_mps": 53728,
+          "y_mps": 100480
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-216",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 327,
+      "source_map_name": "Ô Mông Bộ",
+      "target_map_id": 305,
+      "target_map_name": "Đường Môn",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1325,
+          "pak_y": 2741,
+          "x_map": 165,
+          "y_map": 171,
+          "x_mps": 42400,
+          "y_mps": 87712
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-217",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 350,
+      "source_map_name": "Tương Dương",
+      "target_map_id": 312,
+      "target_map_name": "Võ Đang",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1312,
+          "pak_y": 2763,
+          "x_map": 164,
+          "y_map": 172,
+          "x_mps": 41984,
+          "y_mps": 88416
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-229",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 350,
+      "source_map_name": "Tương Dương",
+      "target_map_id": 204,
+      "target_map_name": "Thiếu Lâm",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1434,
+          "pak_y": 2963,
+          "x_map": 179,
+          "y_map": 185,
+          "x_mps": 45888,
+          "y_mps": 94816
+        }
+      ],
+      "sel_indices": [
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-230",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 350,
+      "source_map_name": "Tương Dương",
+      "target_map_id": 312,
+      "target_map_name": "Võ Đang",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1434,
+          "pak_y": 2963,
+          "x_map": 179,
+          "y_map": 185,
+          "x_mps": 45888,
+          "y_mps": 94816
+        }
+      ],
+      "sel_indices": [
+        "2",
+        "2",
+        "1",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-231",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 350,
+      "source_map_name": "Tương Dương",
+      "target_map_id": 303,
+      "target_map_name": "Nga My",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1434,
+          "pak_y": 2963,
+          "x_map": 179,
+          "y_map": 185,
+          "x_mps": 45888,
+          "y_mps": 94816
+        }
+      ],
+      "sel_indices": [
+        "3",
+        "3",
+        "3",
+        "1",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-232",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 350,
+      "source_map_name": "Tương Dương",
+      "target_map_id": 209,
+      "target_map_name": "Cái Bang",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1434,
+          "pak_y": 2963,
+          "x_map": 179,
+          "y_map": 185,
+          "x_mps": 45888,
+          "y_mps": 94816
+        }
+      ],
+      "sel_indices": [
+        "4",
+        "4",
+        "4",
+        "4",
+        "1",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-233",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 350,
+      "source_map_name": "Tương Dương",
+      "target_map_id": 305,
+      "target_map_name": "Đường Môn",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1434,
+          "pak_y": 2963,
+          "x_map": 179,
+          "y_map": 185,
+          "x_mps": 45888,
+          "y_mps": 94816
+        }
+      ],
+      "sel_indices": [
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "1",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-234",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 350,
+      "source_map_name": "Tương Dương",
+      "target_map_id": 219,
+      "target_map_name": "Thiên Ba Dương phủ",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1434,
+          "pak_y": 2963,
+          "x_map": 179,
+          "y_map": 185,
+          "x_mps": 45888,
+          "y_mps": 94816
+        }
+      ],
+      "sel_indices": [
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "1",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-235",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 350,
+      "source_map_name": "Tương Dương",
+      "target_map_id": 407,
+      "target_map_name": "Ngũ Độc Giáo",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1434,
+          "pak_y": 2963,
+          "x_map": 179,
+          "y_map": 185,
+          "x_mps": 45888,
+          "y_mps": 94816
+        }
+      ],
+      "sel_indices": [
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "1",
+        "6,3,",
+        "6,3,",
+        "6,3,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-236",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 350,
+      "source_map_name": "Tương Dương",
+      "target_map_id": 509,
+      "target_map_name": "Côn Lôn",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1434,
+          "pak_y": 2963,
+          "x_map": 179,
+          "y_map": 185,
+          "x_mps": 45888,
+          "y_mps": 94816
+        }
+      ],
+      "sel_indices": [
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "1",
+        "6,4,",
+        "6,4,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-237",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 350,
+      "source_map_name": "Tương Dương",
+      "target_map_id": 404,
+      "target_map_name": "Thúy Yên",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1434,
+          "pak_y": 2963,
+          "x_map": 179,
+          "y_map": 185,
+          "x_mps": 45888,
+          "y_mps": 94816
+        }
+      ],
+      "sel_indices": [
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-238",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 350,
+      "source_map_name": "Tương Dương",
+      "target_map_id": 152,
+      "target_map_name": "Minh Giáo",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1434,
+          "pak_y": 2963,
+          "x_map": 179,
+          "y_map": 185,
+          "x_mps": 45888,
+          "y_mps": 94816
+        }
+      ],
+      "sel_indices": [
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "1,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-239",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 400,
+      "source_map_name": "Đại Lý phủ",
+      "target_map_id": 404,
+      "target_map_name": "Thúy Yên",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1612,
+          "pak_y": 3170,
+          "x_map": 201,
+          "y_map": 198,
+          "x_mps": 51584,
+          "y_mps": 101440
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-240",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 400,
+      "source_map_name": "Đại Lý phủ",
+      "target_map_id": 204,
+      "target_map_name": "Thiếu Lâm",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1548,
+          "pak_y": 2981,
+          "x_map": 193,
+          "y_map": 186,
+          "x_mps": 49536,
+          "y_mps": 95392
+        }
+      ],
+      "sel_indices": [
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-250",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 400,
+      "source_map_name": "Đại Lý phủ",
+      "target_map_id": 312,
+      "target_map_name": "Võ Đang",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1548,
+          "pak_y": 2981,
+          "x_map": 193,
+          "y_map": 186,
+          "x_mps": 49536,
+          "y_mps": 95392
+        }
+      ],
+      "sel_indices": [
+        "2",
+        "2",
+        "1",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-251",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 400,
+      "source_map_name": "Đại Lý phủ",
+      "target_map_id": 303,
+      "target_map_name": "Nga My",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1548,
+          "pak_y": 2981,
+          "x_map": 193,
+          "y_map": 186,
+          "x_mps": 49536,
+          "y_mps": 95392
+        }
+      ],
+      "sel_indices": [
+        "3",
+        "3",
+        "3",
+        "1",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-252",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 400,
+      "source_map_name": "Đại Lý phủ",
+      "target_map_id": 209,
+      "target_map_name": "Cái Bang",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1548,
+          "pak_y": 2981,
+          "x_map": 193,
+          "y_map": 186,
+          "x_mps": 49536,
+          "y_mps": 95392
+        }
+      ],
+      "sel_indices": [
+        "4",
+        "4",
+        "4",
+        "4",
+        "1",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-253",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 400,
+      "source_map_name": "Đại Lý phủ",
+      "target_map_id": 305,
+      "target_map_name": "Đường Môn",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1548,
+          "pak_y": 2981,
+          "x_map": 193,
+          "y_map": 186,
+          "x_mps": 49536,
+          "y_mps": 95392
+        }
+      ],
+      "sel_indices": [
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "1",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-254",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 400,
+      "source_map_name": "Đại Lý phủ",
+      "target_map_id": 219,
+      "target_map_name": "Thiên Ba Dương phủ",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1548,
+          "pak_y": 2981,
+          "x_map": 193,
+          "y_map": 186,
+          "x_mps": 49536,
+          "y_mps": 95392
+        }
+      ],
+      "sel_indices": [
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "1",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-255",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 400,
+      "source_map_name": "Đại Lý phủ",
+      "target_map_id": 407,
+      "target_map_name": "Ngũ Độc Giáo",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1548,
+          "pak_y": 2981,
+          "x_map": 193,
+          "y_map": 186,
+          "x_mps": 49536,
+          "y_mps": 95392
+        }
+      ],
+      "sel_indices": [
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "1",
+        "6,3,",
+        "6,3,",
+        "6,3,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-256",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 400,
+      "source_map_name": "Đại Lý phủ",
+      "target_map_id": 509,
+      "target_map_name": "Côn Lôn",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1548,
+          "pak_y": 2981,
+          "x_map": 193,
+          "y_map": 186,
+          "x_mps": 49536,
+          "y_mps": 95392
+        }
+      ],
+      "sel_indices": [
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "1",
+        "6,4,",
+        "6,4,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-257",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 400,
+      "source_map_name": "Đại Lý phủ",
+      "target_map_id": 404,
+      "target_map_name": "Thúy Yên",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1548,
+          "pak_y": 2981,
+          "x_map": 193,
+          "y_map": 186,
+          "x_mps": 49536,
+          "y_mps": 95392
+        }
+      ],
+      "sel_indices": [
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-258",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 400,
+      "source_map_name": "Đại Lý phủ",
+      "target_map_id": 152,
+      "target_map_name": "Minh Giáo",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1548,
+          "pak_y": 2981,
+          "x_map": 193,
+          "y_map": 186,
+          "x_mps": 49536,
+          "y_mps": 95392
+        }
+      ],
+      "sel_indices": [
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "6,4,",
+        "1,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-259",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 404,
+      "source_map_name": "Thúy Yên",
+      "target_map_id": 400,
+      "target_map_name": "Đại Lý phủ",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1311,
+          "pak_y": 2711,
+          "x_map": 163,
+          "y_map": 169,
+          "x_mps": 41952,
+          "y_mps": 86752
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-268",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 404,
+      "source_map_name": "Thúy Yên",
+      "target_map_id": 405,
+      "target_map_name": "Chân núi Vũ Lăng",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1663,
+          "pak_y": 3214,
+          "x_map": 207,
+          "y_map": 200,
+          "x_mps": 53216,
+          "y_mps": 102848
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-269",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 405,
+      "source_map_name": "Chân núi Vũ Lăng",
+      "target_map_id": 404,
+      "target_map_name": "Thúy Yên",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1277,
+          "pak_y": 2808,
+          "x_map": 159,
+          "y_map": 175,
+          "x_mps": 40864,
+          "y_mps": 89856
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-270",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 405,
+      "source_map_name": "Chân núi Vũ Lăng",
+      "target_map_id": 407,
+      "target_map_name": "Ngũ Độc Giáo",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1583,
+          "pak_y": 3051,
+          "x_map": 197,
+          "y_map": 190,
+          "x_mps": 50656,
+          "y_mps": 97632
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-271",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 407,
+      "source_map_name": "Ngũ Độc Giáo",
+      "target_map_id": 418,
+      "target_map_name": "Ngũ Độc mê cung tầng 1",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1432,
+          "pak_y": 3072,
+          "x_map": 179,
+          "y_map": 192,
+          "x_mps": 45824,
+          "y_mps": 98304
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-277",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 407,
+      "source_map_name": "Ngũ Độc Giáo",
+      "target_map_id": 405,
+      "target_map_name": "Chân núi Vũ Lăng",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1545,
+          "pak_y": 3067,
+          "x_map": 193,
+          "y_map": 191,
+          "x_mps": 49440,
+          "y_mps": 98144
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-278",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 407,
+      "source_map_name": "Ngũ Độc Giáo",
+      "target_map_id": 105,
+      "target_map_name": "Tây Tuyền Châu",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1783,
+          "pak_y": 3044,
+          "x_map": 222,
+          "y_map": 190,
+          "x_mps": 57056,
+          "y_mps": 97408
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-279",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 407,
+      "source_map_name": "Ngũ Độc Giáo",
+      "target_map_id": 100,
+      "target_map_name": "Tuyền Châu",
+      "route_type": "xaphu",
+      "route_type_id": 2,
+      "npcs": [
+        {
+          "npc_name": "Hùng Lập",
+          "pak_x": 1551,
+          "pak_y": 3265,
+          "x_map": 193,
+          "y_map": 204,
+          "x_mps": 49632,
+          "y_mps": 104480
+        }
+      ],
+      "sel_indices": [
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-280",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 418,
+      "source_map_name": "Ngũ Độc mê cung tầng 1",
+      "target_map_id": 407,
+      "target_map_name": "Ngũ Độc Giáo",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1551,
+          "pak_y": 3212,
+          "x_map": 193,
+          "y_map": 200,
+          "x_mps": 49632,
+          "y_mps": 102784
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-296",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 500,
+      "source_map_name": "Phụng Tường phủ",
+      "target_map_id": 204,
+      "target_map_name": "Thiếu Lâm",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1751,
+          "pak_y": 3141,
+          "x_map": 218,
+          "y_map": 196,
+          "x_mps": 56032,
+          "y_mps": 100512
+        }
+      ],
+      "sel_indices": [
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-310",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 500,
+      "source_map_name": "Phụng Tường phủ",
+      "target_map_id": 312,
+      "target_map_name": "Võ Đang",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1751,
+          "pak_y": 3141,
+          "x_map": 218,
+          "y_map": 196,
+          "x_mps": 56032,
+          "y_mps": 100512
+        }
+      ],
+      "sel_indices": [
+        "2",
+        "2",
+        "1",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-311",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 500,
+      "source_map_name": "Phụng Tường phủ",
+      "target_map_id": 303,
+      "target_map_name": "Nga My",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1751,
+          "pak_y": 3141,
+          "x_map": 218,
+          "y_map": 196,
+          "x_mps": 56032,
+          "y_mps": 100512
+        }
+      ],
+      "sel_indices": [
+        "3",
+        "3",
+        "3",
+        "1",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-312",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 500,
+      "source_map_name": "Phụng Tường phủ",
+      "target_map_id": 209,
+      "target_map_name": "Cái Bang",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1751,
+          "pak_y": 3141,
+          "x_map": 218,
+          "y_map": 196,
+          "x_mps": 56032,
+          "y_mps": 100512
+        }
+      ],
+      "sel_indices": [
+        "4",
+        "4",
+        "4",
+        "4",
+        "1",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-313",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 500,
+      "source_map_name": "Phụng Tường phủ",
+      "target_map_id": 305,
+      "target_map_name": "Đường Môn",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1751,
+          "pak_y": 3141,
+          "x_map": 218,
+          "y_map": 196,
+          "x_mps": 56032,
+          "y_mps": 100512
+        }
+      ],
+      "sel_indices": [
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "1",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-314",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 500,
+      "source_map_name": "Phụng Tường phủ",
+      "target_map_id": 219,
+      "target_map_name": "Thiên Ba Dương phủ",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1751,
+          "pak_y": 3141,
+          "x_map": 218,
+          "y_map": 196,
+          "x_mps": 56032,
+          "y_mps": 100512
+        }
+      ],
+      "sel_indices": [
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "6,1,",
+        "1",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-315",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 500,
+      "source_map_name": "Phụng Tường phủ",
+      "target_map_id": 407,
+      "target_map_name": "Ngũ Độc Giáo",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1751,
+          "pak_y": 3141,
+          "x_map": 218,
+          "y_map": 196,
+          "x_mps": 56032,
+          "y_mps": 100512
+        }
+      ],
+      "sel_indices": [
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "6,2,",
+        "1",
+        "6,3,",
+        "6,3,",
+        "6,3,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-316",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 500,
+      "source_map_name": "Phụng Tường phủ",
+      "target_map_id": 509,
+      "target_map_name": "Côn Lôn",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1751,
+          "pak_y": 3141,
+          "x_map": 218,
+          "y_map": 196,
+          "x_mps": 56032,
+          "y_mps": 100512
+        }
+      ],
+      "sel_indices": [
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "6,3,",
+        "1",
+        "6,4,",
+        "6,4,"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-318",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 500,
+      "source_map_name": "Phụng Tường phủ",
+      "target_map_id": 404,
+      "target_map_name": "Thúy Yên",
+      "route_type": "faction_envoy",
+      "route_type_id": 1,
+      "npcs": [
+        {
+          "npc_name": "Sứ giả môn phái",
+          "pak_x": 1751,
+          "pak_y": 3141,
+          "x_map": 218,
+          "y_map": 196,
+          "x_mps": 56032,
+          "y_mps": 100512
+        }
+      ],
+      "sel_indices": [
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "6,5,",
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-319",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 505,
+      "source_map_name": "Dược Vương cốc",
+      "target_map_id": 509,
+      "target_map_name": "Côn Lôn",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1265,
+          "pak_y": 2843,
+          "x_map": 158,
+          "y_map": 177,
+          "x_mps": 40480,
+          "y_mps": 90976
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-328",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 507,
+      "source_map_name": "Long Môn trấn",
+      "target_map_id": 509,
+      "target_map_name": "Côn Lôn",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1849,
+          "pak_y": 3141,
+          "x_map": 231,
+          "y_map": 196,
+          "x_mps": 59168,
+          "y_mps": 100512
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-336",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 509,
+      "source_map_name": "Côn Lôn",
+      "target_map_id": 300,
+      "target_map_name": "Thành Đô",
+      "route_type": "xaphu",
+      "route_type_id": 2,
+      "npcs": [
+        {
+          "npc_name": "Vương Bất Phàm",
+          "pak_x": 1426,
+          "pak_y": 3442,
+          "x_map": 178,
+          "y_map": 215,
+          "x_mps": 45632,
+          "y_mps": 110144
+        }
+      ],
+      "sel_indices": [
+        "1"
+      ],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-339",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    },
+    {
+      "source_map_id": 509,
+      "source_map_name": "Côn Lôn",
+      "target_map_id": 507,
+      "target_map_name": "Long Môn trấn",
+      "route_type": "trap_portal",
+      "route_type_id": 3,
+      "npcs": [
+        {
+          "npc_name": "",
+          "pak_x": 1341,
+          "pak_y": 3432,
+          "x_map": 167,
+          "y_map": 214,
+          "x_mps": 42912,
+          "y_mps": 109824
+        }
+      ],
+      "sel_indices": [],
+      "source": "static:settings_c.pak:0x02af0242",
+      "id": "route-340",
+      "observed_duration_ms": null,
+      "item_cost": null,
+      "success_rate": null,
+      "availability": "RECHECK_AT_DISPATCH",
+      "status": "STATIC_CATALOG"
+    }
+  ],
+  "unverified_methods": [
+    "return-school skill",
+    "return-school charm",
+    "unmeasured item costs"
+  ]
+}

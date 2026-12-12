@@ -1,0 +1,1593 @@
+{
+  "schema_version": 1,
+  "generated_by": "qa/build_sumon_v2_artifacts.cjs",
+  "status": "PARTIAL",
+  "sources": {
+    "profiles/kht2/kb/maps_catalog.json": "d2edde6c90b49410b2dbc4ac267734a8a0e6c32d9092d194574d4419bb8e4044",
+    "profiles/kht2/kb/xaphu_routes.json": "73deaeae95a9bd269af3a3ebbbcf97764dbb99a55ceecdb9111efb3e75f7aaec",
+    "profiles/kht2/kb/minimap_npcs.json": "b3579bb9a9e4018e6357b4afb7793df7a698ed9f614630ef22e3c51ff763634c",
+    "profiles/kht2/kb/dialogs_catalog.json": "d85ffae754a9437aada4f0f6462dfa17391880b5886bb721870e5aa39c39d4ed",
+    "profiles/kht2/data/route-dialogs.json": "958a1a12d808faf1b20d087fd37739fd8d1b14b341e1b279602ef1c512177bfc",
+    "profiles/kht2/data/sumon-dialogs.json": "267b3c876cc9f6a66920bb46e248ad00b2b59a0f4138df80985d2ed02e358464",
+    "profiles/kht2/data/QUEST_TARGET_MAPPING.json": "3a61341062600fb2517bda679028ffc55ecf049f2c8fc5a4101ba98fa2881b40"
+  },
+  "live_verified": false,
+  "reviewed_routes": [
+    {
+      "source_map_id": 303,
+      "target_map_id": 300,
+      "npc_name": "Nghi Hòa",
+      "text": "Nghi Hoà: Thiếu hiệp tìm bần ni có việc gì không?",
+      "label": "Xin đưa tại hạ xuống núi!",
+      "sources": [
+        "settings_c.pak:0x02af0242: route 303 -> 300, Nghi Hòa, sel_indices=1",
+        "dialogs_catalog.json: m303:q1605:k1_25:9a35e447a856",
+        "diagnostics/unknown/ld-1_1796993957287: exact live kind-6 NPC and MsgSel"
+      ]
+    },
+    {
+      "source_map_id": 312,
+      "target_map_id": 350,
+      "npc_name": "Mạc Thu Phong",
+      "text": "Sư đệ muốn lẻn ra ngoài chơi?",
+      "label": "Đệ phụng mệnh hạ sơn",
+      "sources": [
+        "settings_c.pak:0x02af0242: route 312 -> 350, Mạc Thu Phong, sel_indices=1",
+        "dialogs_catalog.json: m312:q0:k1_25:9da2e7bd8c51"
+      ]
+    },
+    {
+      "source_map_id": 204,
+      "target_map_id": 200,
+      "npc_name": "Tịnh Viên",
+      "text": "A Di Đà Phật! Được thí chủ hạ cố Thiếu Lâm, thật lấy làm vinh dự cho bổn tự quá, tiểu tăng làm sao có thể từ chối được chứ?",
+      "label": "Phiền đại sư đưa tại hạ xuống núi",
+      "sources": [
+        "settings_c.pak:0x02af0242: route 204 -> 200, Tịnh Viên, sel_indices=1",
+        "dialogs_catalog.json: m204:q1602:k1_25:0954c834c92c"
+      ]
+    }
+  ],
+  "reviewed_master_rules": {
+    "schema_version": 1,
+    "sources": [
+      "mcp/workspace/mvmp_20_goals_logic/rust_blueprint/01_batch1_core_leveling_rust.md: State Nhan -> Lam -> Tra -> Lap",
+      "profiles/kht2/kb/dialogs_catalog.json: reviewed master pages at map 312",
+      "diagnostics/unknown/ld-1_1796986832776: next-round master page",
+      "crates/task-engine/src/missions/kht2/mod.rs: U128 forensic turn-in page",
+      "diagnostics/unknown/ld-1_1797052251446: incomplete master page, RAM options and 11/30 progress"
+    ],
+    "rules": [
+      {
+        "kind": "entry",
+        "labels": [
+          "Đệ tử muốn làm nhiệm vụ sư môn",
+          "Ta muốn cống hiến cho sư môn",
+          "Ta muốn cống hiến cho sư môn (nhiệm vụ sư môn)"
+        ]
+      },
+      {
+        "kind": "receive",
+        "labels": [
+          "Tiếp nhận nhiệm vụ sư môn mới"
+        ]
+      },
+      {
+        "kind": "accept_teleport",
+        "labels": [
+          "Đồng ý nhận và đưa đến nơi làm nhiệm vụ"
+        ]
+      },
+      {
+        "kind": "teleport",
+        "labels": [
+          "Đưa ta đến nơi làm nhiệm vụ"
+        ]
+      },
+      {
+        "kind": "accept",
+        "labels": [
+          "Đồng ý nhận nhiệm vụ"
+        ]
+      },
+      {
+        "kind": "turn_in",
+        "labels": [
+          "Nhiệm vụ sư môn đã hoàn thành",
+          "Ta đã hoàn thành nhiệm vụ sư môn",
+          "Hoàn thành nhiệm vụ sư môn",
+          "Hoàn thành nhiệm vụ"
+        ]
+      },
+      {
+        "kind": "dismiss",
+        "labels": [
+          "Cần rèn luyện thêm",
+          "Suy nghĩ lại"
+        ]
+      },
+      {
+        "kind": "continue_hunt",
+        "labels": [
+          "Xin sư phụ thêm ít thời gian"
+        ]
+      }
+    ]
+  },
+  "observations": [
+    {
+      "key": "m100:q592:k1_16:f86c4e98d092",
+      "map_id": 100,
+      "npc_name": null,
+      "text": "Trong mỗi thành thị đều có Sứ giả môn phái, hãy đến đó thỉnh giáo! Lần trước Bách Hiểu Sinh có hỏi ta 6 câu hỏi, chuyến này trở về giúp ta giải đáp được không?",
+      "options": [],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:8e96913a5aa0",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Ngài đã tích lũy được: \n    *  5 phút rời mạng Bạch Câu hoàn, đổi tối đa 0 kinh nghiệm",
+      "options": [
+        "Dùng thời gian rời mạng đổi lấy kinh nghiệm",
+        "Dùng thời gian rời mạng đổi lấy danh vọng",
+        "Dùng thời gian rời mạng đổi lấy độ cống hiến sư môn",
+        "Rời khỏi"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:04c2b1d9255e",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Ngài đã tích lũy được: \n    *  7 phút rời mạng Bạch Câu hoàn, đổi tối đa 0 kinh nghiệm",
+      "options": [
+        "Dùng thời gian rời mạng đổi lấy kinh nghiệm",
+        "Dùng thời gian rời mạng đổi lấy danh vọng",
+        "Dùng thời gian rời mạng đổi lấy độ cống hiến sư môn",
+        "Rời khỏi"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:8a7c81b0a22f",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Ngài đã tích lũy được: \n    *  11 phút rời mạng Bạch Câu hoàn, đổi tối đa 0 kinh nghiệm",
+      "options": [
+        "Dùng thời gian rời mạng đổi lấy kinh nghiệm",
+        "Dùng thời gian rời mạng đổi lấy danh vọng",
+        "Dùng thời gian rời mạng đổi lấy độ cống hiến sư môn",
+        "Rời khỏi"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m150:q1666:k1_25:11d50f6eedd2",
+      "map_id": 150,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1666:k1_25:c4b1519019ad",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Xin mời ngoạn cảnh, Võ Đang sơn là nơi sơn thanh thuỷ tú hiếm thấy trên thế gian!",
+      "options": [
+        "Đệ tử muốn làm nhiệm vụ Sư môn",
+        "Liên quan đến khu vực tu luyện",
+        "Ta sắp thành thân nên phải xuất sư"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1666:k1_25:3ae6f4314750",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Tìm Bần đạo có việc gì?",
+      "options": [
+        "Ta muốn cống hiến cho sư môn (nhiệm vụ sư môn)",
+        "Ta muốn tra xem độ cống hiến",
+        "Ta muốn tìm hiểu độ cống hiến sư môn"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1666:k1_25:11d29e3b5e4c",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: ta đã giao cho ngươi đi thu phục Thiết Giáp Trùng (30/30), ngươi đã hoàn thành chưa?",
+      "options": [
+        "Nhiệm vụ sư môn đã hoàn thành",
+        "Muốn hủy nhiệm vụ sư môn hiện tại",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:c4b1519019ad",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Xin mời ngoạn cảnh, Võ Đang sơn là nơi sơn thanh thuỷ tú hiếm thấy trên thế gian!",
+      "options": [
+        "Đệ tử muốn làm nhiệm vụ Sư môn",
+        "Liên quan đến khu vực tu luyện",
+        "Ta sắp thành thân nên phải xuất sư"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:25b840175f46",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Hệ thống: xác nhận tăng cấp chứ? Trong 30 giây tiếp theo sẽ không hỏi lại.",
+      "options": [
+        "Xác nhận tăng cấp",
+        "Thoát",
+        "Ta muốn tìm hiểu độ cống hiến sư môn"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:3ae6f4314750",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Tìm Bần đạo có việc gì?",
+      "options": [
+        "Ta muốn cống hiến cho sư môn (nhiệm vụ sư môn)",
+        "Ta muốn tra xem độ cống hiến",
+        "Ta muốn tìm hiểu độ cống hiến sư môn"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:1ab675def1b9",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: khá lắm, khá lắm! Hôm nay ngươi đã thực hiện 1/10 nhiệm vụ sư môn rồi, có muốn làm tiếp không? \n         * Nhiệm vụ này sẽ tiêu hao 3 danh vọng khi hoàn thành.",
+      "options": [
+        "Tiếp nhận nhiệm vụ sư môn mới",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Cần rèn luyện thêm"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:5e63c00e0a12",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: ta sẽ giúp ngươi hoàn thành nhiệm vụ nhanh. \n\n    * Nhận: 1.800 kinh nghiệm và 100% phần thưởng",
+      "options": [
+        "Dùng [15 Kim Phiếu] để hoàn thành nhanh",
+        "Suy nghĩ lại",
+        "Cần rèn luyện thêm"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1666:k1_25:f39f04922ecc",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Thiết Giáp Trùng ở Hạnh Hoa Thôn bay cực nhanh, thích hợp để luyện võ công của phái ta! Hãy đi bắt chúng về!",
+      "options": [
+        "Đồng ý nhận và đưa đến nơi làm nhiệm vụ",
+        "Đồng ý nhận nhiệm vụ",
+        "Xin từ chối nhiệm vụ lần này"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:5a45d4090638",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: khá lắm, khá lắm! Hôm nay ngươi đã thực hiện 2/10 nhiệm vụ sư môn rồi, có muốn làm tiếp không? \n         * Nhiệm vụ này sẽ tiêu hao 3 danh vọng khi hoàn thành.",
+      "options": [
+        "Tiếp nhận nhiệm vụ sư môn mới",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Cần rèn luyện thêm"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1602:k1_25:ead5da051440",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Vườn rau ở hậu sơn lại bị Dã trư phá phách, hãy mau đuổi chúng đi!",
+      "options": [
+        "Đồng ý nhận và đưa đến nơi làm nhiệm vụ",
+        "Đồng ý nhận nhiệm vụ",
+        "Xin từ chối nhiệm vụ lần này"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m204:q1602:k1_25:ad446ff2906d",
+      "map_id": 204,
+      "npc_name": null,
+      "text": "Hệ thống: xác nhận tăng cấp chứ? Trong 30 giây tiếp theo sẽ không hỏi lại.",
+      "options": [
+        "Xác nhận tăng cấp",
+        "Thoát",
+        "Xin từ chối nhiệm vụ lần này"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m204:q1602:k1_25:f9535b9da874",
+      "map_id": 204,
+      "npc_name": null,
+      "text": "A Di Đà Phật! Được thí chủ hạ cố Thiếu Lâm, thật lấy làm vinh dự cho bổn tự quá, tiểu tăng làm sao có thể từ chối được chứ?",
+      "options": [
+        "Phiền đại sư đưa tại hạ xuống núi",
+        "Tại hạ muốn tham quan Thiếu Lâm",
+        "Xin từ chối nhiệm vụ lần này"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m150:q1602:k1_25:11d50f6eedd2",
+      "map_id": 150,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1602:k1_25:c4b1519019ad",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Xin mời ngoạn cảnh, Võ Đang sơn là nơi sơn thanh thuỷ tú hiếm thấy trên thế gian!",
+      "options": [
+        "Đệ tử muốn làm nhiệm vụ Sư môn",
+        "Liên quan đến khu vực tu luyện",
+        "Ta sắp thành thân nên phải xuất sư"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1602:k1_25:3ae6f4314750",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Tìm Bần đạo có việc gì?",
+      "options": [
+        "Ta muốn cống hiến cho sư môn (nhiệm vụ sư môn)",
+        "Ta muốn tra xem độ cống hiến",
+        "Ta muốn tìm hiểu độ cống hiến sư môn"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1602:k1_25:e8075860e744",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: ta đã giao cho ngươi đi thu phục Heo rừng (30/30), ngươi đã hoàn thành chưa?",
+      "options": [
+        "Nhiệm vụ sư môn đã hoàn thành",
+        "Muốn hủy nhiệm vụ sư môn hiện tại",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m350:q0:k1_25:11d50f6eedd2",
+      "map_id": 350,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:8a2091199503",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: khá lắm, khá lắm! Hôm nay ngươi đã thực hiện 3/10 nhiệm vụ sư môn rồi, có muốn làm tiếp không? \n         * Nhiệm vụ này sẽ tiêu hao 3 danh vọng khi hoàn thành.",
+      "options": [
+        "Tiếp nhận nhiệm vụ sư môn mới",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Cần rèn luyện thêm"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:36e019a8da8a",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: khá lắm, khá lắm! Hôm nay ngươi đã thực hiện 4/10 nhiệm vụ sư môn rồi, có muốn làm tiếp không? \n         * Nhiệm vụ này sẽ tiêu hao 3 danh vọng khi hoàn thành.",
+      "options": [
+        "Tiếp nhận nhiệm vụ sư môn mới",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Cần rèn luyện thêm"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1605:k1_25:f794de7e8f08",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Mã hầu đã trở thành mối họa, đả thương nhiều khách hành hương lên núi! Hãy đuổi chúng vào rừng!",
+      "options": [
+        "Đồng ý nhận và đưa đến nơi làm nhiệm vụ",
+        "Đồng ý nhận nhiệm vụ",
+        "Xin từ chối nhiệm vụ lần này"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m303:q1605:k1_25:7bc5ea54a1da",
+      "map_id": 303,
+      "npc_name": null,
+      "text": "Nghi Hoà: Thiếu hiệp tìm bần ni có việc gì không?",
+      "options": [
+        "Xin đưa tại hạ xuống núi!",
+        "Đến chiêm ngưỡng cảnh Phật",
+        "Dùng thời gian rời mạng đổi lấy độ cống hiến sư môn"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m300:q1605:k1_25:11d50f6eedd2",
+      "map_id": 300,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1605:k1_25:c4b1519019ad",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Xin mời ngoạn cảnh, Võ Đang sơn là nơi sơn thanh thuỷ tú hiếm thấy trên thế gian!",
+      "options": [
+        "Đệ tử muốn làm nhiệm vụ Sư môn",
+        "Liên quan đến khu vực tu luyện",
+        "Ta sắp thành thân nên phải xuất sư"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1605:k1_25:3ae6f4314750",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Tìm Bần đạo có việc gì?",
+      "options": [
+        "Ta muốn cống hiến cho sư môn (nhiệm vụ sư môn)",
+        "Ta muốn tra xem độ cống hiến",
+        "Ta muốn tìm hiểu độ cống hiến sư môn"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1605:k1_25:819fde2c0a1a",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: ta đã giao cho ngươi đi thu phục Mã Hầu (30/30), ngươi đã hoàn thành chưa?",
+      "options": [
+        "Nhiệm vụ sư môn đã hoàn thành",
+        "Muốn hủy nhiệm vụ sư môn hiện tại",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:a1fa1e984455",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: khá lắm, khá lắm! Hôm nay ngươi đã thực hiện 5/10 nhiệm vụ sư môn rồi, có muốn làm tiếp không? \n         * Nhiệm vụ này sẽ tiêu hao 3 danh vọng khi hoàn thành.",
+      "options": [
+        "Tiếp nhận nhiệm vụ sư môn mới",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Cần rèn luyện thêm"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:aaf38aceba14",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Độ cống hiến sư môn của ngươi là 12, đẳng cấp hiện tại nhận được cống hiến tối đa là 100 điểm.",
+      "options": [],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:73f27c056eb8",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Sư đệ muốn lẻn ra ngoài chơi?",
+      "options": [
+        "Đệ phụng mệnh hạ sơn",
+        "Không có việc gì!",
+        "Ta muốn tìm hiểu độ cống hiến sư môn"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:ba2f9c9d01a8",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Nhiệm vụ sư môn đã hoàn thành, hãy quay về gặp chưởng môn.",
+      "options": [],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m350:q0:k1_25:74f73c3f5642",
+      "map_id": 350,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:9da2e7bd8c51",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Sư đệ muốn lẻn ra ngoài chơi?",
+      "options": [
+        "Đệ phụng mệnh hạ sơn",
+        "Không có việc gì!"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:06935b19ffd8",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Xin mời ngoạn cảnh, Võ Đang sơn là nơi sơn thanh thuỷ tú hiếm thấy trên thế gian!",
+      "options": [
+        "Đệ tử muốn làm nhiệm vụ Sư môn",
+        "Liên quan đến khu vực tu luyện",
+        "Ta sắp thành thân nên phải xuất sư",
+        "Giới thiệu về Võ Đang",
+        "Võ công của Võ Đang",
+        "Vấn an chân nhân"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:41df91577564",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: khá lắm, khá lắm! Hôm nay ngươi đã thực hiện 6/10 nhiệm vụ sư môn rồi, có muốn làm tiếp không? \n         * Nhiệm vụ này sẽ tiêu hao 3 danh vọng khi hoàn thành.",
+      "options": [
+        "Tiếp nhận nhiệm vụ sư môn mới",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Cần rèn luyện thêm"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1713:k1_25:416cc207f038",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Bổn phái tự đề phòng.Hãy đến gần Thúy Yên phái bắt Độc Giáp trùng để các trưởng lão nghiên cứu cách giải độc!",
+      "options": [
+        "Đồng ý nhận và đưa đến nơi làm nhiệm vụ",
+        "Đồng ý nhận nhiệm vụ",
+        "Xin từ chối nhiệm vụ lần này"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1713:k1_25:06935b19ffd8",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Xin mời ngoạn cảnh, Võ Đang sơn là nơi sơn thanh thuỷ tú hiếm thấy trên thế gian!",
+      "options": [
+        "Đệ tử muốn làm nhiệm vụ Sư môn",
+        "Liên quan đến khu vực tu luyện",
+        "Ta sắp thành thân nên phải xuất sư",
+        "Giới thiệu về Võ Đang",
+        "Võ công của Võ Đang",
+        "Vấn an chân nhân"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1713:k1_25:9da2e7bd8c51",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Sư đệ muốn lẻn ra ngoài chơi?",
+      "options": [
+        "Đệ phụng mệnh hạ sơn",
+        "Không có việc gì!"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1677:k1_25:d1ffc7c6f48c",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Hồ ly khiến Dân làng ở Long Tuyền thôn cảm thấy bất an. Hãy  đi tiêu diệt chúng!",
+      "options": [
+        "Đồng ý nhận và đưa đến nơi làm nhiệm vụ",
+        "Đồng ý nhận nhiệm vụ",
+        "Xin từ chối nhiệm vụ lần này"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1712:k1_25:b9436278541d",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Một bầy Sói xanh xuất hiện trên giang hồ hãy mau đi tiêu diệt chúng cho bản môn tăng thêm uy vọng.",
+      "options": [
+        "Đồng ý nhận và đưa đến nơi làm nhiệm vụ",
+        "Đồng ý nhận nhiệm vụ",
+        "Xin từ chối nhiệm vụ lần này"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q0:k1_25:e74b9a49742e",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: khá lắm, khá lắm! Hôm nay ngươi đã thực hiện 0/10 nhiệm vụ sư môn rồi, có muốn làm tiếp không? \n         * Nhiệm vụ này sẽ tiêu hao 3 danh vọng khi hoàn thành.",
+      "options": [
+        "Tiếp nhận nhiệm vụ sư môn mới",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Cần rèn luyện thêm"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1729:k1_25:2b939db3c014",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Đám Trộm vặt hôm qua đến bổn môn trộm mật tịch đang ẩn tránh gần Cái Bang, hãy mau đến đó bắt chúng về đây.",
+      "options": [
+        "Đồng ý nhận và đưa đến nơi làm nhiệm vụ",
+        "Đồng ý nhận nhiệm vụ",
+        "Xin từ chối nhiệm vụ lần này"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1702:k1_25:61ff32d9c2e2",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Độc môn kịch độc của Ngũ Độc giáo vô cùng lợi hại, bổn phái phải đề phòng. Nghe nói chất độc của muỗi độc dùng để chế tạo kịch độc. Hãy đi bắt muỗi độc để các trưởng lão nghiên cứu cách hóa giải!",
+      "options": [
+        "Đồng ý nhận và đưa đến nơi làm nhiệm vụ",
+        "Đồng ý nhận nhiệm vụ",
+        "Xin từ chối nhiệm vụ lần này"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m404:q1713:k1_25:5493f731b8c6",
+      "map_id": 404,
+      "npc_name": null,
+      "text": "Ngài đã tích lũy được: \n    * 10 giờ 45 phút rời mạng Bạch Câu hoàn, đổi tối đa 3.225 kinh nghiệm\n    * 10 giờ 45 phút rời mạng Lục Thần Hoàn, đổi tối đa 32 danh vọng\n    * 10 giờ 45 phút rời mạng Tam Thanh Hoàn, đổi tối đa 21",
+      "options": [
+        "Dùng thời gian rời mạng đổi lấy kinh nghiệm",
+        "Dùng thời gian rời mạng đổi lấy danh vọng",
+        "Dùng thời gian rời mạng đổi lấy độ cống hiến sư môn",
+        "Rời khỏi"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m404:q1713:k1_25:45914cc06652",
+      "map_id": 404,
+      "npc_name": null,
+      "text": "Thời gian tích lũy rời mạng là 645 phút (dùng Tam Thanh Hoàn có thể đổi được tối đa 21 điểm sư môn, Cường Tam Thanh Hoàn gấp 2 lần, Tam Thanh Tiên đơn gấp 3 lần). Cấp độ hiện tại bạn có thể nhận được tối đa 0/100 cống hiến sư môn.",
+      "options": [
+        "Đã hiểu"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m404:q1713:k1_25:88315970cb38",
+      "map_id": 404,
+      "npc_name": null,
+      "text": "Ngài đã tích lũy được: \n    * 10 giờ 48 phút rời mạng Bạch Câu hoàn, đổi tối đa 3.240 kinh nghiệm\n    * 10 giờ 48 phút rời mạng Lục Thần Hoàn, đổi tối đa 32 danh vọng\n    * 10 giờ 48 phút rời mạng Tam Thanh Hoàn, đổi tối đa 21",
+      "options": [
+        "Dùng thời gian rời mạng đổi lấy kinh nghiệm",
+        "Dùng thời gian rời mạng đổi lấy danh vọng",
+        "Dùng thời gian rời mạng đổi lấy độ cống hiến sư môn",
+        "Rời khỏi"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m404:q1713:k1_25:c7deab75b65d",
+      "map_id": 404,
+      "npc_name": null,
+      "text": "Thời gian tích lũy rời mạng là 648 phút (dùng Tam Thanh Hoàn có thể đổi được tối đa 21 điểm sư môn, Cường Tam Thanh Hoàn gấp 2 lần, Tam Thanh Tiên đơn gấp 3 lần). Cấp độ hiện tại bạn có thể nhận được tối đa 0/100 cống hiến sư môn.",
+      "options": [
+        "Đã hiểu"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m350:q1713:k1_25:74f73c3f5642",
+      "map_id": 350,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1713:k1_25:3ae6f4314750",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Tìm Bần đạo có việc gì?",
+      "options": [
+        "Ta muốn cống hiến cho sư môn (nhiệm vụ sư môn)",
+        "Ta muốn tra xem độ cống hiến",
+        "Ta muốn tìm hiểu độ cống hiến sư môn"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1713:k1_25:525d0891cada",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: ta đã giao cho ngươi đi thu phục Độc Giáp Trùng (30/30), ngươi đã hoàn thành chưa?",
+      "options": [
+        "Nhiệm vụ sư môn đã hoàn thành",
+        "Muốn hủy nhiệm vụ sư môn hiện tại",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Xin sư phụ thêm ít thời gian"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m219:q741:k1_25:060837fc26b6",
+      "map_id": 219,
+      "npc_name": null,
+      "text": "Tiểu huynh đệ, có muốn ra ngoài không?",
+      "options": [
+        "Làm phiền quản gia quá",
+        "Ta đến thăm Dương quản gia thôi mà!"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q756:k1_25:9da2e7bd8c51",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Sư đệ muốn lẻn ra ngoài chơi?",
+      "options": [
+        "Đệ phụng mệnh hạ sơn",
+        "Không có việc gì!"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m350:q756:k1_25:74f73c3f5642",
+      "map_id": 350,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m200:q756:k1_25:74f73c3f5642",
+      "map_id": 200,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m300:q756:k1_25:74f73c3f5642",
+      "map_id": 300,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q756:k1_25:06935b19ffd8",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Xin mời ngoạn cảnh, Võ Đang sơn là nơi sơn thanh thuỷ tú hiếm thấy trên thế gian!",
+      "options": [
+        "Đệ tử muốn làm nhiệm vụ Sư môn",
+        "Liên quan đến khu vực tu luyện",
+        "Ta sắp thành thân nên phải xuất sư",
+        "Giới thiệu về Võ Đang",
+        "Võ công của Võ Đang",
+        "Vấn an chân nhân"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q756:k1_25:3ae6f4314750",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Tìm Bần đạo có việc gì?",
+      "options": [
+        "Ta muốn cống hiến cho sư môn (nhiệm vụ sư môn)",
+        "Ta muốn tra xem độ cống hiến",
+        "Ta muốn tìm hiểu độ cống hiến sư môn"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q756:k1_25:01186cd0e1dd",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: ta đã giao cho ngươi đi thu phục Thiếu nữ Ô Mông Bộ (30/30), ngươi đã hoàn thành chưa?",
+      "options": [
+        "Nhiệm vụ sư môn đã hoàn thành",
+        "Muốn hủy nhiệm vụ sư môn hiện tại",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Xin sư phụ thêm ít thời gian"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q756:k1_25:1ab675def1b9",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: khá lắm, khá lắm! Hôm nay ngươi đã thực hiện 1/10 nhiệm vụ sư môn rồi, có muốn làm tiếp không? \n         * Nhiệm vụ này sẽ tiêu hao 3 danh vọng khi hoàn thành.",
+      "options": [
+        "Tiếp nhận nhiệm vụ sư môn mới",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Cần rèn luyện thêm"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m150:q1729:k1_25:74f73c3f5642",
+      "map_id": 150,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1729:k1_25:06935b19ffd8",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Xin mời ngoạn cảnh, Võ Đang sơn là nơi sơn thanh thuỷ tú hiếm thấy trên thế gian!",
+      "options": [
+        "Đệ tử muốn làm nhiệm vụ Sư môn",
+        "Liên quan đến khu vực tu luyện",
+        "Ta sắp thành thân nên phải xuất sư",
+        "Giới thiệu về Võ Đang",
+        "Võ công của Võ Đang",
+        "Vấn an chân nhân"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1729:k1_25:3ae6f4314750",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Tìm Bần đạo có việc gì?",
+      "options": [
+        "Ta muốn cống hiến cho sư môn (nhiệm vụ sư môn)",
+        "Ta muốn tra xem độ cống hiến",
+        "Ta muốn tìm hiểu độ cống hiến sư môn"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1729:k1_25:9c1c2b1857e5",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: ta đã giao cho ngươi đi thu phục Trộm vặt (30/30), ngươi đã hoàn thành chưa?",
+      "options": [
+        "Nhiệm vụ sư môn đã hoàn thành",
+        "Muốn hủy nhiệm vụ sư môn hiện tại",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Xin sư phụ thêm ít thời gian"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q756:k1_25:5a45d4090638",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: khá lắm, khá lắm! Hôm nay ngươi đã thực hiện 2/10 nhiệm vụ sư môn rồi, có muốn làm tiếp không? \n         * Nhiệm vụ này sẽ tiêu hao 3 danh vọng khi hoàn thành.",
+      "options": [
+        "Tiếp nhận nhiệm vụ sư môn mới",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Cần rèn luyện thêm"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1607:k1_25:4d953b0606c0",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Sự thật Ô Mông Bộ thiếu nữ là đệ tử Xi Hỏa giáo, chuyên dùng mê hương hại nhiều Võ lâm nhân sĩ trung nguyên. Hãy mau đi bắt chúng về quy án!",
+      "options": [
+        "Đồng ý nhận và đưa đến nơi làm nhiệm vụ",
+        "Đồng ý nhận nhiệm vụ",
+        "Xin từ chối nhiệm vụ lần này"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m100:q1607:k1_25:74f73c3f5642",
+      "map_id": 100,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m300:q1607:k1_25:74f73c3f5642",
+      "map_id": 300,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1607:k1_25:06935b19ffd8",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Xin mời ngoạn cảnh, Võ Đang sơn là nơi sơn thanh thuỷ tú hiếm thấy trên thế gian!",
+      "options": [
+        "Đệ tử muốn làm nhiệm vụ Sư môn",
+        "Liên quan đến khu vực tu luyện",
+        "Ta sắp thành thân nên phải xuất sư",
+        "Giới thiệu về Võ Đang",
+        "Võ công của Võ Đang",
+        "Vấn an chân nhân"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1607:k1_25:3ae6f4314750",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Tìm Bần đạo có việc gì?",
+      "options": [
+        "Ta muốn cống hiến cho sư môn (nhiệm vụ sư môn)",
+        "Ta muốn tra xem độ cống hiến",
+        "Ta muốn tìm hiểu độ cống hiến sư môn"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1607:k1_25:01186cd0e1dd",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: ta đã giao cho ngươi đi thu phục Thiếu nữ Ô Mông Bộ (30/30), ngươi đã hoàn thành chưa?",
+      "options": [
+        "Nhiệm vụ sư môn đã hoàn thành",
+        "Muốn hủy nhiệm vụ sư môn hiện tại",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Xin sư phụ thêm ít thời gian"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m204:q1602:k1_25:0954c834c92c",
+      "map_id": 204,
+      "npc_name": null,
+      "text": "A Di Đà Phật! Được thí chủ hạ cố Thiếu Lâm, thật lấy làm vinh dự cho bổn tự quá, tiểu tăng làm sao có thể từ chối được chứ?",
+      "options": [
+        "Phiền đại sư đưa tại hạ xuống núi",
+        "Tại hạ muốn tham quan Thiếu Lâm"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m150:q1602:k1_25:74f73c3f5642",
+      "map_id": 150,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1602:k1_25:06935b19ffd8",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Xin mời ngoạn cảnh, Võ Đang sơn là nơi sơn thanh thuỷ tú hiếm thấy trên thế gian!",
+      "options": [
+        "Đệ tử muốn làm nhiệm vụ Sư môn",
+        "Liên quan đến khu vực tu luyện",
+        "Ta sắp thành thân nên phải xuất sư",
+        "Giới thiệu về Võ Đang",
+        "Võ công của Võ Đang",
+        "Vấn an chân nhân"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1602:k1_25:a36fbe4bf5bb",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: ta đã giao cho ngươi đi thu phục Heo rừng (30/30), ngươi đã hoàn thành chưa?",
+      "options": [
+        "Nhiệm vụ sư môn đã hoàn thành",
+        "Muốn hủy nhiệm vụ sư môn hiện tại",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Xin sư phụ thêm ít thời gian"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m407:q1702:k1_25:9ec2945992ed",
+      "map_id": 407,
+      "npc_name": null,
+      "text": "Nhận nhiệm vụ sư môn, đối tượng lần này là: Muỗi độc",
+      "options": [],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m407:q1702:k1_25:9950e865fde7",
+      "map_id": 407,
+      "npc_name": null,
+      "text": "Hãy học kỹ năng Tập linh trước khi thao tác thu thập.",
+      "options": [],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m300:q1702:k1_25:74f73c3f5642",
+      "map_id": 300,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m300:q1702:k1_25:967dfd8f3e96",
+      "map_id": 300,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Thiên Ba Dương phủ",
+        "Ngũ Độc Giáo",
+        "Côn Lôn",
+        "Minh Giáo",
+        "Thúy Yên",
+        "Trang trước",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m350:q1731:k1_25:74f73c3f5642",
+      "map_id": 350,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1731:k1_25:74f73c3f5642",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1731:k1_25:06935b19ffd8",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Xin mời ngoạn cảnh, Võ Đang sơn là nơi sơn thanh thuỷ tú hiếm thấy trên thế gian!",
+      "options": [
+        "Đệ tử muốn làm nhiệm vụ Sư môn",
+        "Liên quan đến khu vực tu luyện",
+        "Ta sắp thành thân nên phải xuất sư",
+        "Giới thiệu về Võ Đang",
+        "Võ công của Võ Đang",
+        "Vấn an chân nhân"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1731:k1_25:3ae6f4314750",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Tìm Bần đạo có việc gì?",
+      "options": [
+        "Ta muốn cống hiến cho sư môn (nhiệm vụ sư môn)",
+        "Ta muốn tra xem độ cống hiến",
+        "Ta muốn tìm hiểu độ cống hiến sư môn"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1731:k1_25:994d62c3b9dc",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: ta đã giao cho ngươi đi thu phục Liệp Hộ (30/30), ngươi đã hoàn thành chưa?",
+      "options": [
+        "Nhiệm vụ sư môn đã hoàn thành",
+        "Muốn hủy nhiệm vụ sư môn hiện tại",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Xin sư phụ thêm ít thời gian"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m303:q1605:k1_25:9a35e447a856",
+      "map_id": 303,
+      "npc_name": null,
+      "text": "Nghi Hoà: Thiếu hiệp tìm bần ni có việc gì không?",
+      "options": [
+        "Xin đưa tại hạ xuống núi!",
+        "Đến chiêm ngưỡng cảnh Phật"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m300:q1605:k1_25:74f73c3f5642",
+      "map_id": 300,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1605:k1_25:06935b19ffd8",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Xin mời ngoạn cảnh, Võ Đang sơn là nơi sơn thanh thuỷ tú hiếm thấy trên thế gian!",
+      "options": [
+        "Đệ tử muốn làm nhiệm vụ Sư môn",
+        "Liên quan đến khu vực tu luyện",
+        "Ta sắp thành thân nên phải xuất sư",
+        "Giới thiệu về Võ Đang",
+        "Võ công của Võ Đang",
+        "Vấn an chân nhân"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1605:k1_25:8f658d1a6341",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: ta đã giao cho ngươi đi thu phục Mã Hầu (30/30), ngươi đã hoàn thành chưa?",
+      "options": [
+        "Nhiệm vụ sư môn đã hoàn thành",
+        "Muốn hủy nhiệm vụ sư môn hiện tại",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Xin sư phụ thêm ít thời gian"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m209:q1729:k1_25:053a8c3fafa7",
+      "map_id": 209,
+      "npc_name": null,
+      "text": "Ngài đã tích lũy được: \n    * 46 giờ 30 phút rời mạng Bạch Câu hoàn, đổi tối đa 16.740 kinh nghiệm\n    * 46 giờ 30 phút rời mạng Lục Thần Hoàn, đổi tối đa 139 danh vọng\n    * 46 giờ 30 phút rời mạng Tam Thanh Hoàn, đổi tối đa 9",
+      "options": [
+        "Dùng thời gian rời mạng đổi lấy kinh nghiệm",
+        "Dùng thời gian rời mạng đổi lấy danh vọng",
+        "Dùng thời gian rời mạng đổi lấy độ cống hiến sư môn",
+        "Rời khỏi"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q756:k1_25:053a8c3fafa7",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Ngài đã tích lũy được: \n    * 46 giờ 30 phút rời mạng Bạch Câu hoàn, đổi tối đa 16.740 kinh nghiệm\n    * 46 giờ 30 phút rời mạng Lục Thần Hoàn, đổi tối đa 139 danh vọng\n    * 46 giờ 30 phút rời mạng Tam Thanh Hoàn, đổi tối đa 9",
+      "options": [
+        "Dùng thời gian rời mạng đổi lấy kinh nghiệm",
+        "Dùng thời gian rời mạng đổi lấy danh vọng",
+        "Dùng thời gian rời mạng đổi lấy độ cống hiến sư môn",
+        "Rời khỏi"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1714:k1_25:c90bb9a28190",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Giang Tân thôn đang bị bệnh dịch hoành hành. Là đệ tử xuất chúng của bổn phái, hãy đi siêu thoát những dân làng bị biến thành Hủ thi trừ họa cho dân!",
+      "options": [
+        "Đồng ý nhận và đưa đến nơi làm nhiệm vụ",
+        "Đồng ý nhận nhiệm vụ",
+        "Xin từ chối nhiệm vụ lần này"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m300:q1714:k1_25:74f73c3f5642",
+      "map_id": 300,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m350:q1714:k1_25:74f73c3f5642",
+      "map_id": 350,
+      "npc_name": null,
+      "text": "Tiếp dẫn môn phái: Ta là Sứ Giả Môn Phái, có thể đưa ngươi đến các đại môn phái trên giang hồ, ngươi muốn đến môn phái nào?",
+      "options": [
+        "Về sư môn (Võ Đang)",
+        "Thiếu Lâm",
+        "Nga My",
+        "Cái Bang",
+        "Đường Môn",
+        "Trang sau",
+        "Không đi đâu cả."
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1714:k1_25:06935b19ffd8",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Xin mời ngoạn cảnh, Võ Đang sơn là nơi sơn thanh thuỷ tú hiếm thấy trên thế gian!",
+      "options": [
+        "Đệ tử muốn làm nhiệm vụ Sư môn",
+        "Liên quan đến khu vực tu luyện",
+        "Ta sắp thành thân nên phải xuất sư",
+        "Giới thiệu về Võ Đang",
+        "Võ công của Võ Đang",
+        "Vấn an chân nhân"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1714:k1_25:3ae6f4314750",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: Tìm Bần đạo có việc gì?",
+      "options": [
+        "Ta muốn cống hiến cho sư môn (nhiệm vụ sư môn)",
+        "Ta muốn tra xem độ cống hiến",
+        "Ta muốn tìm hiểu độ cống hiến sư môn"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    },
+    {
+      "key": "m312:q1714:k1_25:acb5ce4287cc",
+      "map_id": 312,
+      "npc_name": null,
+      "text": "Tử Hạc chân nhân: ta đã giao cho ngươi đi thu phục Hủ thi (11/30), ngươi đã hoàn thành chưa?",
+      "options": [
+        "Muốn hủy nhiệm vụ sư môn hiện tại",
+        "Đệ tử muốn hoàn thành nhiệm vụ nhanh",
+        "Xin sư phụ thêm ít thời gian"
+      ],
+      "destination_map": null,
+      "status": "OBSERVED_PAGE_ONLY",
+      "runtime_enabled": false
+    }
+  ],
+  "unknowns": [
+    {
+      "npc": "Hồng Thất",
+      "map_id": 209,
+      "status": "UNVERIFIED_ROUTE",
+      "operator_label": "Có việc gấp! Xin đưa ta xuống núi !"
+    },
+    {
+      "npc": "Hùng Lập",
+      "map_id": 407,
+      "status": "UNVERIFIED_DIALOG"
+    }
+  ]
+}
