@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "status": "PARTIAL",
+  "full_workflow_acceptance": "NOT ACCEPTED",
+  "fixture_policy": "Offline fixtures establish code behavior only; they are not live gameplay witnesses.",
+  "canonical_binary_sha256": "5cf910afb18c57422d75ddb1014b41160aec57dc875d89c0e74862fe7c8aea47",
+  "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+  "gates": {
+    "cargo_clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "tests_passed": null,
+      "build_inputs_unchanged": true,
+      "evidence": "qa\\verify-sumon-v3-20261212\\offline-r3\\cargo_clippy.log"
+    },
+    "cargo_test": {
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--workspace"
+      ],
+      "exit_code": 0,
+      "tests_passed": 290,
+      "build_inputs_unchanged": true,
+      "evidence": "qa\\verify-sumon-v3-20261212\\offline-r3\\cargo_test.log"
+    },
+    "desktop_test": {
+      "command": [
+        "pnpm.cmd",
+        "--dir",
+        "apps/desktop",
+        "test"
+      ],
+      "exit_code": 0,
+      "tests_passed": 35,
+      "build_inputs_unchanged": true,
+      "evidence": "qa\\verify-sumon-v3-20261212\\offline-r3\\desktop_test.log"
+    },
+    "desktop_build": {
+      "command": [
+        "pnpm.cmd",
+        "--dir",
+        "apps/desktop",
+        "build"
+      ],
+      "exit_code": 0,
+      "tests_passed": null,
+      "build_inputs_unchanged": true,
+      "evidence": "qa\\verify-sumon-v3-20261212\\offline-r3\\desktop_build.log"
+    },
+    "host_build": {
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "-p",
+        "atfarm-desktop-host",
+        "--bin",
+        "atfarm"
+      ],
+      "exit_code": 0,
+      "tests_passed": null,
+      "build_inputs_unchanged": true,
+      "evidence": "qa\\verify-sumon-v3-20261212\\offline-r3\\host_build.log"
+    }
+  },
+  "read_only_observation": {
+    "mode": "read_only_observation",
+    "game_actions": 0,
+    "sample_count": 3,
+    "item_counts": [
+      11,
+      11,
+      11
+    ],
+    "latency_ms": [
+      230,
+      110,
+      93
+    ],
+    "evidence": "qa/verify-sumon-v3-20261212/read-only-probe-r2.json"
+  },
+  "ui_checks": {
+    "warning_visible": true,
+    "cash_visible": true,
+    "premium_visible": true,
+    "coexist_digest_visible": true
+  },
+  "browser_status": "PASS",
+  "cases": [
+    {
+      "id": "cash-0-silver",
+      "initial": "Level 19; 0 cash; two paid legs and a portal alternative",
+      "action": "Plan the complete route",
+      "expected": "Use the portal alternative when total fare is unaffordable",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "route_budget_reserves_all_paid_legs_and_never_substitutes_premium_gold"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "cash-1-silver",
+      "initial": "Level 19; 100 cash; two paid legs and a portal alternative",
+      "action": "Plan the complete route",
+      "expected": "Use the portal alternative when total fare is unaffordable",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "route_budget_reserves_all_paid_legs_and_never_substitutes_premium_gold"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "cash-2-silver",
+      "initial": "Level 19; 200 cash; two paid legs and a portal alternative",
+      "action": "Plan the complete route",
+      "expected": "Use the portal alternative when total fare is unaffordable",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "route_budget_reserves_all_paid_legs_and_never_substitutes_premium_gold"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "cash-3-silver",
+      "initial": "Level 19; 300 cash; two paid legs and a portal alternative",
+      "action": "Plan the complete route",
+      "expected": "Use the portal alternative when total fare is unaffordable",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "route_budget_reserves_all_paid_legs_and_never_substitutes_premium_gold"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "multi-leg",
+      "initial": "300 or 599 cash; two paid legs cost 600",
+      "action": "Plan route",
+      "expected": "Do not start a paid route affordable for only one leg; allow paid route at 600",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "route_budget_reserves_all_paid_legs_and_never_substitutes_premium_gold"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "premium-only",
+      "initial": "Premium gold present; cash unknown",
+      "action": "Plan paid route",
+      "expected": "Premium gold does not authorize cash payment",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "route_budget_reserves_all_paid_legs_and_never_substitutes_premium_gold"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "item-0",
+      "initial": "0 required items; supplier unverified",
+      "action": "Evaluate acquisition",
+      "expected": "Block before travel until source is verified",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "unknown_supplier_never_travels_and_timeout_never_buys_again"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "item-5",
+      "initial": "5 required items; supplier unverified",
+      "action": "Evaluate acquisition",
+      "expected": "Block before travel until source is verified",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "unknown_supplier_never_travels_and_timeout_never_buys_again"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "item-9",
+      "initial": "9 required items; supplier unverified",
+      "action": "Evaluate acquisition",
+      "expected": "Block before travel until source is verified",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "unknown_supplier_never_travels_and_timeout_never_buys_again"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "item-10",
+      "initial": "10 required items; supplier unverified",
+      "action": "Evaluate acquisition",
+      "expected": "No purchase or supplier travel",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "unknown_supplier_never_travels_and_timeout_never_buys_again"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "item-11",
+      "initial": "11 required items; supplier unverified",
+      "action": "Evaluate acquisition",
+      "expected": "No purchase or supplier travel",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "unknown_supplier_never_travels_and_timeout_never_buys_again"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "unlock-unknown",
+      "initial": "Level or kill credit known; unlock binding absent",
+      "action": "Evaluate prerequisites",
+      "expected": "QUEST_STATE_UNKNOWN; no inferred main-quest failure",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "unknown_unlock_is_not_inferred_from_kill_credit_or_level"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "insufficient-purchase-cash",
+      "initial": "Verified fixture source; insufficient cash",
+      "action": "Request deficit purchase",
+      "expected": "INSUFFICIENT_SILVER; no pending purchase",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "purchase_is_bounded_and_ack_needs_fresh_item_and_cash"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "full-bag",
+      "initial": "Verified fixture source; zero free slots",
+      "action": "Request purchase",
+      "expected": "INVENTORY_FULL; no buy",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "purchase_is_bounded_and_ack_needs_fresh_item_and_cash"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "price-changed",
+      "initial": "Current shop price differs from verified catalog",
+      "action": "Request purchase",
+      "expected": "Reject mismatching row before buy",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "purchase_is_bounded_and_ack_needs_fresh_item_and_cash"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "purchase-ack",
+      "initial": "One pending buy",
+      "action": "Observe unchanged then updated bag/cash",
+      "expected": "Wait for newer bag and exact debit; no repeat after timeout",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "purchase_is_bounded_and_ack_needs_fresh_item_and_cash",
+        "unknown_supplier_never_travels_and_timeout_never_buys_again"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "duplicate-movement",
+      "initial": "Same waypoint; ongoing real MPS progress for >1500 ms",
+      "action": "Tick navigation",
+      "expected": "Keep original dispatch; no-progress later escalates",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "moving_destination_keeps_one_dispatch_beyond_old_lease_then_stalls_boundedly"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "terrain-changed",
+      "initial": "Previously cached waypoint; new blocked terrain",
+      "action": "Revalidate segment",
+      "expected": "Cache cannot bypass new obstruction",
+      "offline_status": "VERIFIED",
+      "offline_test_names": [
+        "cached_waypoint_and_dispatch_lease_preserve_fresh_segment_guards"
+      ],
+      "live_status": "UNVERIFIED",
+      "actual_live": "Not exercised live",
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/offline-r3/cargo_test.log"
+      ]
+    },
+    {
+      "id": "main-incomplete",
+      "initial": "Confirmed incomplete main quest",
+      "action": "Run the production workflow",
+      "expected": "Pause only the dependent workflow; retain quest",
+      "offline_status": "UNVERIFIED",
+      "live_status": "UNVERIFIED",
+      "actual_live": "Required live initial state unavailable",
+      "evidence": []
+    },
+    {
+      "id": "main-done-item-missing",
+      "initial": "Unlock confirmed; item missing",
+      "action": "Run the production workflow",
+      "expected": "Acquire only from a verified permitted source",
+      "offline_status": "UNVERIFIED",
+      "live_status": "UNVERIFIED",
+      "actual_live": "Required live initial state unavailable",
+      "evidence": []
+    },
+    {
+      "id": "main-and-item-missing",
+      "initial": "Both conditions missing",
+      "action": "Run the production workflow",
+      "expected": "Resolve main/map gate before supplier travel",
+      "offline_status": "UNVERIFIED",
+      "live_status": "UNVERIFIED",
+      "actual_live": "Required live initial state unavailable",
+      "evidence": []
+    },
+    {
+      "id": "disconnect-moving",
+      "initial": "Network disconnect during a real route",
+      "action": "Run the production workflow",
+      "expected": "Cancel active movement; resync session before continuing",
+      "offline_status": "UNVERIFIED",
+      "live_status": "UNVERIFIED",
+      "actual_live": "Required live initial state unavailable",
+      "evidence": []
+    },
+    {
+      "id": "daily-ten",
+      "initial": "Actual server daily completed=10",
+      "action": "Run the production workflow",
+      "expected": "Stop Sumon; do not accept number 11",
+      "offline_status": "UNVERIFIED",
+      "live_status": "UNVERIFIED",
+      "actual_live": "Required live initial state unavailable",
+      "evidence": []
+    },
+    {
+      "id": "live-prerequisite-block",
+      "initial": "Live map 350; 248 cash; 11 items; mission 1714 at 11/30",
+      "action": "Enable only Sumon on the canonical r3 binary, stop at NEEDS_ATTENTION, then uncheck",
+      "expected": "Unknown unlock binding blocks before travel; retain mission and item count",
+      "offline_status": "VERIFIED",
+      "live_status": "VERIFIED",
+      "actual_live": {
+        "warning": "QUEST_STATE_UNKNOWN",
+        "mission": {
+          "hyperlink_payload": null,
+          "mission_id": 1714,
+          "progress_current": 11,
+          "progress_target": 30,
+          "step_id": null
+        },
+        "cash": 248,
+        "walk_actions_dispatched": 0,
+        "disarmed": true
+      },
+      "evidence": [
+        "qa/verify-sumon-v3-20261212/live-r3/session.json",
+        "qa/verify-sumon-v3-20261212/live-r3/observations.jsonl",
+        "qa/verify-sumon-v3-20261212/live-r3/stopped.json"
+      ]
+    }
+  ]
+}

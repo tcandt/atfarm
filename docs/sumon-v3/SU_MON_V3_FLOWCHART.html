@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Sư Môn V3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#202a2f;font:15px/1.5 system-ui,sans-serif;letter-spacing:0}main{max-width:1420px;margin:auto;padding:26px}h1{font-size:28px;margin:0 0 6px}p{margin:6px 0 18px}.status{color:#9b2939}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px;counter-reset:step;margin:20px 0}details{background:#fff;border:1px solid #b7c5cd;border-radius:6px;padding:14px;min-width:0;position:relative}summary{cursor:pointer;font-weight:650;overflow-wrap:anywhere;min-height:46px;list-style:none}summary:before{counter-increment:step;content:counter(step,decimal-leading-zero);display:block;font-size:12px;color:#3d6477;font-variant-numeric:tabular-nums}details:not(:nth-child(4n)):after{content:"→";position:absolute;right:-23px;top:29px;color:#41687a}details p{font-size:13px;margin:12px 0 0;overflow-wrap:anywhere}details[open]{border-color:#22816b}.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid #bdc9cf;padding-top:20px}h2{font-size:17px;margin:0 0 8px}.branches p{font-size:14px;margin:0}.missing{color:#9b2939}.warning{color:#86650f}footer{font-size:12px;color:#53636c;margin-top:24px;border-top:1px solid #c2ccd2;padding-top:12px}a{color:#145e87}@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}details:nth-child(2n):after{display:none}.branches{grid-template-columns:1fr}}@media(max-width:520px){main{padding:18px}.flow{grid-template-columns:1fr;gap:12px}details:after{display:none}summary{min-height:38px}h1{font-size:24px}}
+</style>
+<main>
+<h1>Auto Sư Môn V3</h1>
+<p class="status">Triển khai một phần · Chưa nghiệm thu trọn vòng 10/10</p>
+<section class="flow" aria-label="Luồng Sư Môn">
+<details><summary>Đồng bộ nhân vật và lượt ngày</summary><p>Đọc trạng thái RAM theo PID và hồ sơ pin. Lượt nhận, ngày server chưa có binding vẫn là UNKNOWN.</p></details>
+<details><summary>Tiếp tục hoặc nhận nhiệm vụ</summary><p>Ưu tiên nhiệm vụ đang làm. Lượt thứ 10 chưa trả vẫn tiếp tục; không nhận lượt 11. Chỉ nhận mới khi xác minh được bộ đếm.</p></details>
+<details><summary>Kiểm tra chính tuyến và bản đồ</summary><p>Dùng điều kiện trong catalog. Thiếu dữ liệu xác minh: tạm dừng riêng nhánh, giữ nguyên nhiệm vụ. Chính tuyến đã bật có thể được scheduler chọn.</p></details>
+<details><summary>Kiểm tra vật phẩm bắt buộc</summary><p>Chỉ dùng bản đọc hành lý đầy đủ và mới. Đủ số lượng thì bỏ qua mua; thiếu thì lập kế hoạch bổ sung theo nguồn đã xác minh.</p></details>
+<details><summary>Bổ sung đúng phần còn thiếu</summary><p>NPC, mặt hàng, loại tiền, giá, chỗ trống và hạn mức phải khớp. Sau mua chờ cả số lượng vật phẩm và số dư tiền xác nhận. Không lặp mua khi chưa có ACK.</p></details>
+<details><summary>Kiểm tra ngân sách toàn tuyến</summary><p>Dijkstra tính số chặng trả phí từ tiền mặt. Thiếu bạc thì chọn tuyến bộ/cổng hợp lệ. Không quy đổi vàng hoặc tự mở tuyến Sứ giả chưa được native hỗ trợ.</p></details>
+<details><summary>Di chuyển và thực hiện nhiệm vụ</summary><p>Giữ waypoint còn thông thoáng khi RAM xác nhận đang tiến triển. Kiểm tra đúng danh tính mục tiêu; đánh xong rồi nhặt đồ theo bộ điều phối hiện có.</p></details>
+<details><summary>Quay về, trả và đồng bộ lại</summary><p>Xác minh nhiệm vụ cũ biến mất, bộ đếm hoàn thành và cống hiến tăng. Quay về bước 1 cho lượt tiếp theo; đã trả đủ 10/10 thì dừng riêng Sư Môn.</p></details>
+</section>
+<section class="branches" aria-label="Nhánh điều kiện">
+<div><h2 class="missing">Thiếu điều kiện</h2><p>Đỏ khi đang chặn workflow. QUEST_STATE_UNKNOWN khác với bằng chứng chưa hoàn thành chính tuyến. Không hủy nhiệm vụ, không thử cổng liên tục.</p></div>
+<div><h2 class="warning">Có đường thay thế</h2><p>Vàng khi thiếu ngân sách nhưng còn tuyến hợp lệ. Kiểm tra lại tiền trước mỗi chặng; chỉ phục hồi khi không có tiến triển.</p></div>
+<div><h2>Bằng chứng hiện tại</h2><p>Probe chỉ đọc thấy 248 đồng và 11 Phá Ma Chú. Mốc mở Giang Tân, giá cửa hàng và vòng hoàn thành nhiệm vụ vẫn chưa được xác minh.</p></div>
+</section>
+<footer>Sơ đồ này mô tả luồng thiết kế và các phần đã nối vào source, không phải chứng nhận PASS. Đây là bản HTML thủ công; bộ dựng Archify chưa vượt kiểm tra giao cắt tuyến. Các trạng thái và giới hạn chi tiết nằm trong SU_MON_V3_ACCEPTANCE_REPORT.md.</footer>
+</main>
+</html>

@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {"title": "Auto Sư Môn V3", "quality_profile": "showcase"},
+  "lanes": [
+    {"id": "quest", "label": "Trạng thái nhiệm vụ"},
+    {"id": "execution", "label": "Thực thi và xác minh"},
+    {"id": "recovery", "label": "Điều kiện và phục hồi", "variant": "exception"}
+  ],
+  "mainPath": ["sync", "daily", "conditions", "items", "travel", "hunt", "submit"],
+  "nodes": [
+    {"id": "sync", "lane": "quest", "col": 0, "width": 180, "type": "database", "label": "Đồng bộ RAM", "sublabel": "Nhân vật và ngày server"},
+    {"id": "daily", "lane": "quest", "col": 1, "width": 180, "type": "backend", "label": "Nhiệm vụ đang làm", "sublabel": "Tiếp tục lượt 10 chưa trả"},
+    {"id": "conditions", "lane": "quest", "col": 2, "width": 180, "type": "security", "label": "Điều kiện catalog", "sublabel": "Chính tuyến và bản đồ"},
+    {"id": "items", "lane": "quest", "col": 3, "width": 180, "type": "database", "label": "Vật phẩm đủ?", "sublabel": "Hành lý mới và đầy đủ"},
+    {"id": "travel", "lane": "execution", "col": 3, "width": 180, "type": "backend", "label": "Chọn tuyến hợp lệ", "sublabel": "Ngân sách cho mọi chặng"},
+    {"id": "hunt", "lane": "execution", "col": 4, "width": 180, "type": "backend", "label": "Đúng mục tiêu", "sublabel": "Giết, nhặt đồ, đo tiến độ"},
+    {"id": "submit", "lane": "execution", "col": 5, "width": 180, "type": "backend", "label": "Quay về và trả", "sublabel": "Xác minh thưởng qua RAM"},
+    {"id": "done", "lane": "execution", "col": 1, "width": 180, "type": "frontend", "label": "Hoàn thành 10/10", "sublabel": "Dừng riêng Sư Môn"},
+    {"id": "blocked", "lane": "recovery", "col": 2, "width": 180, "type": "security", "label": "Tạm dừng nhánh", "sublabel": "Lỗi rõ ràng, giữ nhiệm vụ"},
+    {"id": "buy", "lane": "recovery", "col": 3, "width": 180, "type": "backend", "label": "Bổ sung phần thiếu", "sublabel": "NPC, giá, quyền mua, ACK"}
+  ],
+  "edges": [
+    {"id": "sync-daily", "from": "sync", "to": "daily"},
+    {"id": "daily-check", "from": "daily", "to": "conditions", "label": "Đã có hoặc nhận được"},
+    {"id": "check-items", "from": "conditions", "to": "items", "label": "Đủ điều kiện"},
+    {"id": "items-travel", "from": "items", "to": "travel", "label": "Đủ vật phẩm"},
+    {"id": "travel-hunt", "from": "travel", "to": "hunt", "label": "Map ACK"},
+    {"id": "hunt-submit", "from": "hunt", "to": "submit", "label": "Đủ tiến độ"},
+    {"id": "submit-sync", "from": "submit", "to": "sync", "label": "Thưởng ACK", "role": "return", "fromSide": "top", "toSide": "top", "route": "up-channel"},
+    {"id": "daily-done", "from": "daily", "to": "done", "label": "Đã trả 10/10", "role": "branch"},
+    {"id": "conditions-blocked", "from": "conditions", "to": "blocked", "label": "Thiếu hoặc UNKNOWN", "role": "error", "variant": "security"},
+    {"id": "items-buy", "from": "items", "to": "buy", "label": "Thiếu vật phẩm", "role": "branch"},
+    {"id": "buy-travel", "from": "buy", "to": "travel", "label": "Hành lý và tiền ACK", "role": "return"},
+    {"id": "travel-blocked", "from": "travel", "to": "blocked", "label": "Hết tuyến dự phòng", "role": "error", "variant": "security"}
+  ],
+  "cards": [
+    {"dot": "cyan", "title": "Điều hướng", "items": ["Cùng đích đang tiến triển: chờ ACK", "Thiếu bạc: tuyến bộ/cổng khả dụng", "Kẹt: phục hồi có giới hạn"]},
+    {"dot": "rose", "title": "Trạng thái nghiệm thu", "items": ["Sơ đồ thiết kế, không phải bằng chứng PASS", "Mốc mở Giang Tân: chưa có binding RAM", "Giá và cửa hàng Phá Ma Chú: chưa xác minh"]}
+  ]
+}

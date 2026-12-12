@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "status": "UNVERIFIED",
+  "matched_route_comparison": false,
+  "before": null,
+  "after": null,
+  "improvement_claim": null,
+  "reason": "No same-route before/after traversal was completed; current live run stopped at the prerequisite gate.",
+  "requested_routes": [
+    {
+      "route": "city to own-school envoy",
+      "status": "UNVERIFIED",
+      "before": null,
+      "after": null
+    },
+    {
+      "route": "envoy to school",
+      "status": "UNVERIFIED",
+      "before": null,
+      "after": null
+    },
+    {
+      "route": "Tuong Duong to another city",
+      "status": "UNVERIFIED",
+      "before": null,
+      "after": null
+    },
+    {
+      "route": "city to Giang Tan",
+      "status": "UNVERIFIED",
+      "before": null,
+      "after": null
+    },
+    {
+      "route": "another school to own school",
+      "status": "UNVERIFIED",
+      "before": null,
+      "after": null
+    }
+  ],
+  "ancillary_observation": {
+    "kind": "blocked_workflow_process_samples",
+    "elapsed_ms": 3347,
+    "logical_processors": 16,
+    "cpu_formula": "delta process CPU seconds / elapsed seconds / logical processors * 100",
+    "resources": [
+      {
+        "process": "atfarm",
+        "samples": 5,
+        "working_set_bytes_average": 49320755.2,
+        "working_set_bytes_peak": 55889920,
+        "cpu_machine_capacity_percent_average": 1.9309601944061439,
+        "cpu_machine_capacity_percent_peak": 4.459711651053865
+      },
+      {
+        "process": "dnplayer",
+        "samples": 5,
+        "working_set_bytes_average": 322650112,
+        "working_set_bytes_peak": 322650112,
+        "cpu_machine_capacity_percent_average": 0.20244503145365592,
+        "cpu_machine_capacity_percent_peak": 0.4469393592677346
+      },
+      {
+        "process": "Ld9BoxHeadless",
+        "samples": 5,
+        "working_set_bytes_average": 2470738329.6,
+        "working_set_bytes_peak": 2470780928,
+        "cpu_machine_capacity_percent_average": 15.892975830334155,
+        "cpu_machine_capacity_percent_peak": 20.6246024173028
+      }
+    ],
+    "game_clicks": null,
+    "recoveries": null,
+    "navigation_success_rate": null,
+    "note": "Short startup/blocked samples are not navigation performance or CPU/RAM improvement evidence."
+  },
+  "evidence": [
+    "qa/verify-sumon-v3-20261212/live-r3/observations.jsonl"
+  ]
+}

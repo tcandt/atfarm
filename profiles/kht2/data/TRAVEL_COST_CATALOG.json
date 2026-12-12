@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "xaphu": {
+    "paid_min_level": 15,
+    "cost_cash": 300,
+    "currency": "cash_dong",
+    "verification": "LEGACY_RUNTIME_EVIDENCE",
+    "provenance": "SPEC_18; player_gold telemetry is KPlayer+0x1F8 GetCash, the same cash field read by inventory::read_balances; U94/U126 prior route regressions. New matched debit/arrival witness pending.",
+    "premium_conversion": null
+  }
+}

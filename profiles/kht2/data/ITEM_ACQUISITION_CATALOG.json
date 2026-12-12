@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "pha-ma-chu",
+      "name": "Phá Ma Chú",
+      "verification": "STATIC_REFERENCE",
+      "provenance": "mcp/workspace/mvmp_20_goals_logic/rust_blueprint/evidence/d0b72e02a766b862.json PCs 2906,2927: main task 761 BuyShopItem(name,10,To Van Dat,Truong Dinh); not proof of Sumon consumption",
+      "supplier": {
+        "npc": "Tổ Văn Đạt",
+        "map_id": 204,
+        "verification": "UNVERIFIED",
+        "shop_dialog_label": null,
+        "currency": null,
+        "unit_price": null,
+        "provenance": "monster_spawns.json static NPC location; current-server stock, price, currency and exact shop dialogue need live confirmation"
+      },
+      "alternatives": []
+    }
+  ]
+}

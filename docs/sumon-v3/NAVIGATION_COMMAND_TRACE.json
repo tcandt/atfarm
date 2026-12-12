@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_live_prerequisite_stop",
+  "session": {
+    "mode": "exclusive_atfarm_verification",
+    "controller_isolation": "AutoKHT desktop process absent; ATFarm initially unchecked; coexist library remains installed",
+    "pin_profile": "coexist_autokht_10384",
+    "canonical_binary_sha256": "5cf910afb18c57422d75ddb1014b41160aec57dc875d89c0e74862fe7c8aea47"
+  },
+  "complete_navigation_trace": false,
+  "limitation": "This session did not navigate; it verifies the pre-travel block only. Native audit is sampled, not a complete event journal.",
+  "observations": [
+    {
+      "at_ms": 1797058570448,
+      "map": 350,
+      "position": {
+        "x": 48151,
+        "y": 93319
+      },
+      "phase": "PAUSED",
+      "warning": "QUEST_STATE_UNKNOWN",
+      "navigation": null,
+      "audit": {
+        "action_failures": 0,
+        "combat_actions_dispatched": 0,
+        "last_action": null,
+        "last_action_at_ms": null,
+        "last_interact_map_id": null,
+        "last_interact_npc_id": null,
+        "last_interact_npc_name": null,
+        "loot_actions_dispatched": 0,
+        "observed_ticks": 1,
+        "party_actions_dispatched": 0,
+        "premature_loot_before_kill": 0,
+        "verified_monster_events": 0,
+        "walk_actions_dispatched": 0
+      }
+    },
+    {
+      "at_ms": 1797058571322,
+      "map": 350,
+      "position": {
+        "x": 48151,
+        "y": 93319
+      },
+      "phase": "PAUSED",
+      "warning": "QUEST_STATE_UNKNOWN",
+      "navigation": null,
+      "audit": {
+        "action_failures": 0,
+        "combat_actions_dispatched": 0,
+        "last_action": null,
+        "last_action_at_ms": null,
+        "last_interact_map_id": null,
+        "last_interact_npc_id": null,
+        "last_interact_npc_name": null,
+        "loot_actions_dispatched": 0,
+        "observed_ticks": 2,
+        "party_actions_dispatched": 0,
+        "premature_loot_before_kill": 0,
+        "verified_monster_events": 0,
+        "walk_actions_dispatched": 0
+      }
+    }
+  ],
+  "final_device_enabled": false,
+  "evidence": "qa/verify-sumon-v3-20261212/live-r3/observations.jsonl"
+}

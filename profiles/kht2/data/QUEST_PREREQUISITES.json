@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "huthi-giangtan",
+      "target_name": "Hủ thi",
+      "target_map": 306,
+      "verification": "OPERATOR_REPORTED",
+      "provenance": "Operator V3 request 2026-12-12; sumon-v2 NPC_DIALOG_CATALOG mission 1714 describes Giang Tan",
+      "requirements": [
+        {"kind": "main_quest", "dependency": "giangtan-entry"},
+        {"kind": "item", "item": "pha-ma-chu", "minimum": 10}
+      ]
+    }
+  ]
+}

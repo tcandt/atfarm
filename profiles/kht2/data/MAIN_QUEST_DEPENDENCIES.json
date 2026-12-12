@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dependencies": [
+    {
+      "id": "giangtan-entry",
+      "map_id": 306,
+      "name": "Mở khóa Giang Tân Thôn",
+      "verification": "UNVERIFIED",
+      "ktask_var": null,
+      "minimum": null,
+      "provenance": "02505301ffdcfc86 root gate dialog PCs 1836..1926 reports inaccessible Giang Tan; d0b72e02a766b862 PCs 2906..2962 purchases item on main task 761. Neither establishes the unlock KTask binding.",
+      "remedy": "Cần xác minh mốc chính tuyến mở Giang Tân Thôn; không suy từ cấp độ hoặc tiến độ giết quái."
+    }
+  ]
+}
