@@ -1,0 +1,270 @@
+{
+  "as_of_date": "2026-12-12",
+  "scope": "research_only_not_runtime_dispatch",
+  "acceptance": "PARTIAL",
+  "full_lv1_76_acceptance": false,
+  "counts": {
+    "client_tasks": 1117,
+    "main_candidates": 493,
+    "ui_chains": 158,
+    "ui_steps": 657,
+    "display_order_edges": 499,
+    "authoritative_server_dependency_edges": 0,
+    "runtime_active_id_observations": 3,
+    "runtime_completed_quests": 0,
+    "legacy_id_conflicts": 30,
+    "reviewed_item_requirements": 12,
+    "known_client_unlock_levels": 0
+  },
+  "structural_validation": {
+    "status": "PASS",
+    "checks": 39,
+    "receipt": "qa/verify-main-quest-lv1-76-20261212/data-validation.json"
+  },
+  "offline_gates": {
+    "cargo_clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "raw_log": "qa\\verify-main-quest-lv1-76-20261212\\offline\\cargo_clippy.log"
+    },
+    "cargo_test": {
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--workspace"
+      ],
+      "exit_code": 0,
+      "raw_log": "qa\\verify-main-quest-lv1-76-20261212\\offline\\cargo_test.log",
+      "tests_passed": 290
+    },
+    "desktop_test": {
+      "command": [
+        "pnpm.cmd",
+        "--dir",
+        "apps/desktop",
+        "test"
+      ],
+      "exit_code": 0,
+      "raw_log": "qa\\verify-main-quest-lv1-76-20261212\\offline\\desktop_test.log",
+      "tests_passed": 35
+    },
+    "desktop_build": {
+      "command": [
+        "pnpm.cmd",
+        "--dir",
+        "apps/desktop",
+        "build"
+      ],
+      "exit_code": 0,
+      "raw_log": "qa\\verify-main-quest-lv1-76-20261212\\offline\\desktop_build.log"
+    },
+    "host_build": {
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "-p",
+        "atfarm-desktop-host",
+        "--bin",
+        "atfarm"
+      ],
+      "exit_code": 0,
+      "raw_log": "qa\\verify-main-quest-lv1-76-20261212\\offline\\host_build.log"
+    }
+  },
+  "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+  "canonical_binary_sha256": "d93d8b6497a35996b266ba299e6e5311be1b8eb0a55747bbbaa8b2d653aeec67",
+  "browser": {
+    "url": "http://127.0.0.1:8776/QUEST_ROADMAP_LV1_76.html",
+    "final_checked_behaviors": 20,
+    "all_checked_behaviors_passed": true,
+    "prior_failed_native_fullscreen_retained": true,
+    "fullscreen_implementation": "full-page CSS overlay; native OS fullscreen not used",
+    "receipts": [
+      "browser-validation.json",
+      "browser-final-validation.json"
+    ],
+    "qa_directory": "qa/verify-main-quest-lv1-76-20261212"
+  },
+  "xlsx": {
+    "status": "PASS",
+    "checks": [
+      {
+        "sheet": "Quest IDs",
+        "records": 1117,
+        "checks": {
+          "row_count_matches_json": true,
+          "frozen_header_rows": true,
+          "table_range": true,
+          "filter_range": true
+        }
+      },
+      {
+        "sheet": "UI Steps",
+        "records": 657,
+        "checks": {
+          "row_count_matches_json": true,
+          "frozen_header_rows": true,
+          "table_range": true,
+          "filter_range": true
+        }
+      },
+      {
+        "sheet": "Evidence",
+        "records": 174,
+        "checks": {
+          "row_count_matches_json": true,
+          "frozen_header_rows": true,
+          "table_range": true,
+          "filter_range": true
+        }
+      }
+    ],
+    "render_previews_reviewed": true,
+    "native_excel_application_test": "NOT_PERFORMED"
+  },
+  "runtime": {
+    "mode": "read_only_observation",
+    "game_actions": 0,
+    "completed_quest_tests": 0,
+    "controller_isolation": "NOT_ATTESTED; no gameplay verification performed",
+    "pin_profile": "coexist_autokht_10384",
+    "identity_receipt": "qa/verify-main-quest-lv1-76-20261212/runtime-readonly.json",
+    "observed_active_task_ids": [
+      741,
+      756,
+      1714
+    ],
+    "faction_identity": "operator-selected scope; not proven by this probe"
+  },
+  "screenshots": [
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/viewer-expanded-final.png",
+      "sha256": "27fab3a443fb2ce456c93bcb38645adf9ae29787926645bb432985bc343089b5"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/viewer-final-overview.png",
+      "sha256": "a444985dac00055401451f71f3fcc7af1c7038071fa936d7a3546b822a2df1ca"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/viewer-fullscreen-final.png",
+      "sha256": "192faecebc9fe7fc8094e03cbe927014fe3486f256344a071ba43c841121cf2a"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/viewer-fullscreen-fit.png",
+      "sha256": "31885506352e3d8af0f2c70097fd6c8b01e5960dba790519b3efc6e75427ffd3"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/viewer-fullscreen-fixed.png",
+      "sha256": "2f61c5b8536b73802b2e4557c7adffce2ffd7c5f14ac3d53991749d5b9346003"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/viewer-graph-search.png",
+      "sha256": "53282eec896cfe9c9d1d2178a17b981608fe9e9451531393f270a1052d9828ff"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/viewer-maps.png",
+      "sha256": "6271375f06aa710eaf1c2757a5da344e1e2db6e3fdac6192b9058ca1df982920"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/viewer-mobile-graph.png",
+      "sha256": "c0b804720e971a192ecf4983349c239275e50180e25b0ce0c6d06ac959ce61b1"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/viewer-mobile-overview.png",
+      "sha256": "e7611db5eb05b24a6b5865a68ab41bbec52d75f25a21fef5a2dc90b3b1e54978"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/viewer-overview.png",
+      "sha256": "a444985dac00055401451f71f3fcc7af1c7038071fa936d7a3546b822a2df1ca"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/viewer-pan-final.png",
+      "sha256": "88ec6b658455df29df8280279191c172c3ac5ab9f9d10a44e85652d343f854dd"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/viewer-predecessors.png",
+      "sha256": "ea12618942ef28cd97bc86888450a56a86e0b0b661c585af74b88b92cb319f20"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/viewer-task741.png",
+      "sha256": "2d712a8085ad92369176698882d1fe7b849a2469291e67b042b78295a41217b0"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/xlsx-Evidence.png",
+      "sha256": "af8eb0b0dbba364ce937d1959589619430bbb9799e24296dbce564034b783c5a"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/xlsx-Quest-IDs.png",
+      "sha256": "f3f2705d709eb387c9b33da56f8117f52b78d3009dd5d3380b470ecafee4d0d8"
+    },
+    {
+      "path": "qa/verify-main-quest-lv1-76-20261212/screenshots/xlsx-UI-Steps.png",
+      "sha256": "4a7a77e7c903ee5083fb87db218e54aa49402907a4e910f07d49cf5f69ac250a"
+    }
+  ],
+  "unresolved": [
+    "Server acceptance conditions, rewards, exact cross-chain AND/OR gates",
+    "Actual Level76 endpoint and chapter unlock levels",
+    "Exact client Task_ID to UI step binding",
+    "Giang Tan/Phong Do entry predicate; main hand-in is not a Sumon combat rule",
+    "Item IDs, prices, per-route Xa Phu debits, shop stock",
+    "All-source discovery is incomplete; videos not viewed"
+  ],
+  "artifact_sha256": {
+    "branches/bai-xiaosheng.mmd": "4e25762d98f98a2bad98b24a1e2ca29f1251e3fb959c97a519578ccf4054eabf",
+    "branches/bianjing-unrest.mmd": "ed1e1a7c3d5ba79737963788fdaf1b15cee97e01edd9b2e45b6bee046eb221a4",
+    "branches/daily-context.mmd": "44e1c345295559df8b0705c55c6bca50002b3482a3fe311bc8ca2e78a262c535",
+    "branches/faction.mmd": "059e7db0bfd3c2f6621c03899b7260c59e6515b46b797c8811ddbeb8db42db77",
+    "branches/fan-zhongyan.mmd": "2860c302a924107db6ab0ac7ff12645de9f9528ac5ca5780f9cf0cfa8cc862b2",
+    "branches/fengdu.mmd": "a21d2c895fecd8810d3a84c6d25fcdff263dab287c87899d41f7bd154ce8e6d5",
+    "branches/fengxiang.mmd": "74bee3583f79c1220f22c011bb3b0dbff6c366587b9a01d31e64550dbacde9b9",
+    "branches/gongsun-shu.mmd": "fd1ff492b2fdd7082a039f080f46c487bf8bb9c9793343052c7c32e95a8ca76c",
+    "branches/kou-zhun.mmd": "defd38f722ac1a1f721486e50f535ae05833ad3bc96ab2162cb4711e58b33d2f",
+    "branches/life-skill.mmd": "44e1c345295559df8b0705c55c6bca50002b3482a3fe311bc8ca2e78a262c535",
+    "branches/newbie.mmd": "e92b451a9da184628cec00d47183e326e3886e9d13c9c603731333aa8189785b",
+    "branches/side-context.mmd": "21baa920f113f45ba53eebc2999bee58a9c9d9f83ade192dbb9815f0fc4c3045",
+    "branches/tianmen.mmd": "44e1c345295559df8b0705c55c6bca50002b3482a3fe311bc8ca2e78a262c535",
+    "branches/wang-yeye.mmd": "9c71ec4e95c851f00bdc6ac00a49c63511a7a3d75ddc67ee0205498c4f1eab35",
+    "branches/xiahou-qin.mmd": "8a9f946cab2e669c80b3296a656799d3f304c7765c89939f55cafbd76902724f",
+    "branches/yuan-xing.mmd": "3cba780b737a62ae4000d58e4776bb67fe98552d5ae4c62ec44e9a7f303ebdf3",
+    "branches/zhang-bahan.mmd": "b9ace0d3e79d62339445d4a9e6e0a165c3a1377ae3430849d9f2e05205f96257",
+    "branches/zheng-guanzhi.mmd": "034c3bab0db4eadca6923ed048249511f8576a0d84065fa65b99f2b0534dee25",
+    "branches/zhuge-qi.mmd": "a4dc2c04bc704e6f08def6f64c1297af3a7603c6634b2fa4c8be3847454bff8d",
+    "COVERAGE_REPORT.json": "c065ae03256c9f820363370fa258457b009e89135327be8f65dd48bdc2f9e3f2",
+    "CURRENT_CHARACTER_RESEARCH.json": "69042eff9d78888504a31fd782d66297df38902fd17f56a291b6a36dc18026fb",
+    "FACTION_QUESTS.json": "0986d0746eccd25c12b001ab2f56fc7b901397ecc625c19c480f2541da330cbc",
+    "LEGACY_IMPORT_CONFLICTS.json": "a18990142444d45d850cee2100c714148d2d19f9d0cfe8d8ee86b7ed8dad3469",
+    "MAP_UNLOCK_REQUIREMENTS.json": "410c55802115077563585229584a6eb5009debc2aeb24c213fb27f5ecc7b2a00",
+    "MASTER_QUEST_CATALOG.json": "6ba6967326830a19443680b95a1c0eee5dff6a2731abd1783c4ccaac9fad6ee2",
+    "NPC_QUEST_MAPPING.json": "608c59274ee60fb6bec3f9847ce08a72ebcb7d019148a55920cdff3ed2263914",
+    "QUEST_BRANCHES.json": "6e47f31b6cdbe36003709020f428c5754a7f5feb89a47ad58969aea8e128cea9",
+    "QUEST_DATABASE.sqlite": "4a2354413a462806a174e3dd9cdffd40773430853eee8ae4168b29ea72defb47",
+    "QUEST_DEPENDENCY_GRAPH.json": "bed984f6e3e80210258f83c15436882bb9a48f3aa56982df2817f540e632364a",
+    "QUEST_FLOWCHART.mmd": "d53da7074bb7a1aaf7025f791a3624676b454614be8781cb290e41f8f2385a8c",
+    "QUEST_ITEM_REQUIREMENTS.json": "d53148247e1ebe54c7e5d5f53289d4146121d63f33cc4a48d1b6cc6344bd2739",
+    "QUEST_LEVEL_INDEX.json": "56e60ce98e8d290be2669b10da9f74951c365816d7bd0807f621a3bd7ea1edf5",
+    "QUEST_LIST.xlsx": "45c1f53503af923e9338a06c2aac51472c7eda0a6ad561b1ef5e41021a9bd392",
+    "QUEST_ROADMAP_LV1_76.html": "0235489ba75c8b63d52a33dc12da66636c02663c1c2be9eb2ea99769fa541f50",
+    "QUEST_STEPS.json": "5173b8ce1a3e6d954850b0aa104adcccb02804ea92b63ec0bf0d1713b84428bf",
+    "README.md": "1da14d87fc31d09d60fe44a64b9e6232d1b797763e69ccd0b1789fcc91daace3",
+    "RESEARCH_SCHEMA.json": "964e5be5df9222f75cf72531d463d89e76fac8ba04d0e50206c23a250e3ea35e",
+    "SOURCE_CONFLICTS.json": "c526111034d6ca5cbac205199cf2603b2608f827c6ba0ffbc5145662a4b9898a",
+    "SOURCE_EVIDENCE.json": "2a7fcbdeade728e89c30489c50eef75ab5c1f2d67b3cbd0aa7fd5c33b4d57106",
+    "UNRESOLVED_QUESTS.md": "0c2bdbb9e325953056ddf75d02acf3559ea9f69861d7b311f1740f09f91cb4e3",
+    "USER_RESEARCH_LEADS.json": "add4eb4f71daa0281a64c1fdb413e1e2365c213cc0d8e8c79f4fa6273709a605",
+    "vendor/cytoscape.min.js": "1bb5340e549511e111b31e5684872c949ad33d40ea5dba0ad8e7d90c62c7b3b9",
+    "vendor/CYTOSCAPE_LICENSE": "a29c0d78a54de204b78357976c3d272a573b8592d0478b9db07af3f1da31a65a",
+    "vendor/manifest.json": "f57cc4da15bc453cc475a4384152b88f6e88d516924054aeb3009f24688d5e98"
+  }
+}
