@@ -108,3 +108,15 @@ vật phẩm và liên kết Task_ID với từng bước UI. Các Task_ID còn 
 Danh sách chi tiết trong `UNRESOLVED_QUESTS.md` và `COVERAGE_REPORT.json`.
 Đủ tệp xuất và PASS cấu trúc không đồng nghĩa workflow Lv10–76 đã hoàn thiện.
 Chưa có cơ sở bật Auto Chính Tuyến hàng loạt hoặc công bố giảm CPU/RAM.
+
+## Cập nhật live checkpoint ngày 12/12/2026
+
+Milestone tiếp theo đã triển khai quan sát nhiều mục tiêu và ghi checkpoint
+trong host thực tế. Hai lượt sau bản sửa dừng trước hành động đều đạt
+`PASS_LIVE_OBSERVATION_CHECKPOINT`: Lv19, map350, Task741, Thiêu tửu34/10,
+kill Lưu ManhUNKNOWN/20. Không hoàn thành hoặc nhận thưởng quest trong
+các lượt này. Lượt đầu FAIL do chuẩn bị skill wheel được giữ nguyên.
+
+Chi tiết thay đổi, 5 cổng kiểm thử mới, audit bằng chứng lịch sử, hash binary,
+giới hạn resume và blocker ở [LIVE_EXECUTION_REPORT.md](LIVE_EXECUTION_REPORT.md).
+Các số liệu và hash ở phần trước thuộc milestone nghiên cứu trước đó.

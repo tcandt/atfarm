@@ -17,6 +17,8 @@ data = {
     "edges": load("QUEST_DEPENDENCY_GRAPH")["records"],
     "maps": load("MAP_UNLOCK_REQUIREMENTS")["records"],
     "current": load("CURRENT_CHARACTER_RESEARCH"), "coverage": load("COVERAGE_REPORT"),
+    "execution": load("CURRENT_QUEST_EXECUTION") if (OUT / "CURRENT_QUEST_EXECUTION.json").exists() else None,
+    "implementation": load("IMPLEMENTATION_AUDIT") if (OUT / "IMPLEMENTATION_AUDIT.json").exists() else None,
     "sources": load("SOURCE_EVIDENCE")["records"],
     "conflicts": load("SOURCE_CONFLICTS")["records"], "levels": load("QUEST_LEVEL_INDEX"),
     "statuses": ["VERIFIED_RUNTIME", "VERIFIED_RESOURCE", "VERIFIED_OFFICIAL",

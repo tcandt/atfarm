@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-12",
+  "scope": "Recovered source and criterion-level historical evidence; not a fresh gameplay replay",
+  "records": [
+    {
+      "feature": "Level 1-10",
+      "implementation": "IMPLEMENTED",
+      "offline": "TESTED_OFFLINE",
+      "live": "PARTIAL",
+      "execution": "PARTIAL",
+      "scope_note": "Historical screenshot verifies the character at level 10 in Bien Kinh. It does not prove every intermediate task or replay success on the current build.",
+      "sources": ["crates/task-engine/src/missions/kht2/main_quest/stage_01_lv01_to_lv05.rs", "crates/task-engine/src/missions/kht2/main_quest/stage_02_lv05_to_lv10.rs", "qa/verify-spec04/e2e-16-lv10-game.png", "qa/verify-main-quest-lv1-76-20261212/offline/offline-gates.json"]
+    },
+    {
+      "feature": "Vo Dang Tuc Gia",
+      "implementation": "IMPLEMENTED",
+      "offline": "TESTED_OFFLINE",
+      "live": "VERIFIED_LIVE",
+      "execution": "PARTIAL",
+      "scope_note": "Historical character panel explicitly shows level 10 and Vo Dang tuc gia. This verifies the observed faction outcome; it does not approve every admission dialog for fresh characters.",
+      "sources": ["crates/task-engine/src/goals/main_quest/sect_join.rs", "qa/verify-spec04/e2e-19-vodang-tucgia-game.png"]
+    },
+    {
+      "feature": "Navigation / combat / inventory / Su Mon",
+      "implementation": "IMPLEMENTED",
+      "offline": "TESTED_OFFLINE",
+      "live": "PARTIAL",
+      "execution": "PARTIAL",
+      "scope_note": "Existing modules are reused. Their individual parity and runtime evidence does not establish execution of Task 741.",
+      "sources": ["crates/task-engine/src/game_api/nav.rs", "crates/task-engine/src/game_api/combat.rs", "crates/runtime/src/readers/inventory.rs", "qa/verify-phase-b/b10/recovered-source/00_gameapi_verification_table.md"]
+    },
+    {
+      "feature": "Level 15 handoff",
+      "implementation": "IMPLEMENTED",
+      "offline": "TESTED_OFFLINE",
+      "live": "FAILED",
+      "execution": "PARTIAL",
+      "scope_note": "Preserve SPEC17 FAIL: no real next main-quest progress, unresolved dialog and latency criteria. Its observed level 15 is not a successful handoff.",
+      "sources": ["qa/verify-spec17/spec17-live-report.json"]
+    },
+    {
+      "feature": "Task 741",
+      "implementation": "PARTIAL",
+      "offline": "TESTED_OFFLINE",
+      "live": "PARTIAL",
+      "execution": "PARTIAL",
+      "scope_note": "Independent inventory and kill objectives are represented. Inventory was observed; kill counter binding, quest turn-in, reward and successor remain unverified.",
+      "sources": ["profiles/kht2/data/main-quest/execution-workflows.json", "crates/task-engine/src/goals/main_quest/execution.rs", "qa/verify-main-quest-live-20261212/foreground-readonly.json", "qa/verify-main-quest-live-20261212/offline-round2/offline-gates.json", "qa/verify-main-quest-live-20261212/live-checkpoint-report.json"]
+    },
+    {
+      "feature": "Main quest observation checkpoint",
+      "implementation": "IMPLEMENTED",
+      "offline": "TESTED_OFFLINE",
+      "live": "VERIFIED_LIVE",
+      "execution": "PARTIAL",
+      "scope_note": "Real canonical host saved independent objectives and stopped before any game action in two consecutive successful sessions. This verifies observation, storage and fail-closed handling only. Durable character resume, quest execution, reward and successor remain unverified.",
+      "sources": ["crates/store/src/quest_execution.rs", "crates/task-engine/src/auto_ai/loop_runner.rs", "qa/verify-main-quest-live-20261212/live-checkpoint-report.json", "docs/research/main-quest-lv1-76/CURRENT_QUEST_EXECUTION.json"]
+    }
+  ]
+}

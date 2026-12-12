@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "game_build": "KiemHiepTinh2Mobile-release_10384_1.0.432",
+  "workflows": [
+    {
+      "quest_id": 741,
+      "title": "Nhiệm vụ Khấu Chuẩn",
+      "branch_id": "kou-zhun",
+      "version": 1,
+      "verification": "DRAFT",
+      "execution_ready": false,
+      "next_quest_id": null,
+      "evidence_ids": ["resource-targets", "resource-ui-map"],
+      "evidence_refs": ["qa/verify-main-quest-live-20261212/foreground-readonly.json"],
+      "objectives": [
+        {
+          "objective_id": "kill-luu-manh",
+          "kind": "KILL",
+          "target_name": "Lưu Manh",
+          "required_count": 20,
+          "binding": null
+        },
+        {
+          "objective_id": "collect-thieu-tuu",
+          "kind": "COLLECT",
+          "target_name": "Thiêu tửu",
+          "required_count": 10,
+          "binding": {
+            "source": "INVENTORY",
+            "genre": 2,
+            "detail": 1,
+            "particular": 12
+          }
+        }
+      ]
+    }
+  ]
+}

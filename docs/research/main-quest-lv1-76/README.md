@@ -1,7 +1,13 @@
 # Chính tuyến KHT2M Level 1–76
 
 Trạng thái: **PARTIAL**. Ưu tiên Võ Đang Tục Gia sau khi gia nhập môn phái.
-Bộ dữ liệu dùng cho nghiên cứu, chưa được nạp vào bộ điều khiển gameplay.
+Bộ dữ liệu dùng cho nghiên cứu; workflow Task 741 đã có tầng quan sát và
+checkpoint trong Rust, vẫn ở DRAFT và chưa được cấp quyền thực thi gameplay.
+
+Milestone live mới nhất: [LIVE_EXECUTION_REPORT.md](LIVE_EXECUTION_REPORT.md).
+`CURRENT_QUEST_EXECUTION.json` xuất từ SQLite của host; roadmap hiển thị
+checkpoint lưu, không phải kết nối live. Không dùng checkpoint này để tự tiếp
+tục sau đổi nhân vật khi chưa xác minh định danh.
 
 ## Tra cứu
 
