@@ -1,0 +1,1617 @@
+{
+  "schema_version": 1,
+  "scope": "research_only_not_runtime_dispatch",
+  "as_of_date": "2026-12-12",
+  "archives": [
+    {
+      "file": "settings_c.pak",
+      "size_bytes": 2477406,
+      "sha256": "0b3bfd7c9e60322e08008204d3ad6395d30e55463b5819628783dd8dcc1c6319",
+      "entry_count": 391,
+      "decoded_count": 390,
+      "skipped_count": 1,
+      "compression_methods": {
+        "0x20": 379,
+        "0x00": 11,
+        "0x10": 1
+      }
+    },
+    {
+      "file": "ui.pak",
+      "size_bytes": 772727,
+      "sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "entry_count": 526,
+      "decoded_count": 526,
+      "skipped_count": 0,
+      "compression_methods": {
+        "0x20": 522,
+        "0x00": 4
+      }
+    },
+    {
+      "file": "script_c.pak",
+      "size_bytes": 894957,
+      "sha256": "1a881ea10b82d948c75146272f539d13dac92c82eb5c98b93f31cf97cdea372a",
+      "entry_count": 1384,
+      "decoded_count": 1384,
+      "skipped_count": 0,
+      "compression_methods": {
+        "0x20": 1364,
+        "0x00": 20
+      }
+    }
+  ],
+  "current_resource_projection_matches_existing": {
+    "client_tasks": true,
+    "ui_quest_chains": true,
+    "static_positions": false
+  },
+  "sources_not_exhaustive": [
+    "server-side condition/prize tables",
+    "video content without stable supplied URL",
+    "Chinese/Taiwan detailed quest documentation"
+  ],
+  "raw_resources_committed": false,
+  "records": [
+    {
+      "source_id": "resource-task-index",
+      "kind": "current_mobile_resource",
+      "locator": "settings_c.pak:0x0590604d",
+      "claim_scope": "Client task IDs, titles and raw task type only. Blank server conditions stay unknown.",
+      "sha256": "0bde05ec01288a3f4d027ab7b48da39f8208cd0ef73114d0144183fa179c5f38",
+      "archive_sha256": "0b3bfd7c9e60322e08008204d3ad6395d30e55463b5819628783dd8dcc1c6319",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "resource-ui-map",
+      "kind": "current_mobile_resource",
+      "locator": "ui.pak:0x01487150",
+      "claim_scope": "Equality mapping from KTask value to display step. Not completion thresholds or server prerequisites.",
+      "sha256": "00db50b7e86e8959887629a3015854304ab1bdc82057f083b910d9dd32b75d6a",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "resource-targets",
+      "kind": "current_mobile_resource",
+      "locator": "ui.pak:0x9162ccce",
+      "claim_scope": "Task-specific instruction text and ActionPoint lookup keys; talk is not entity Kind.",
+      "sha256": "1e792ccbc71bd142576e8b8a48d42545608d1d3eb1d114013d416f6cbd430136",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "resource-spawns",
+      "kind": "current_mobile_resource",
+      "locator": "script_c.pak:0x8c0d2783",
+      "claim_scope": "Static candidate positions, never a live spawn or accessibility guarantee.",
+      "sha256": "c45a6be7b7335a81fd6a53f3c481feac03fe3cf3663019e3a59526ac6d731dba",
+      "archive_sha256": "1a881ea10b82d948c75146272f539d13dac92c82eb5c98b93f31cf97cdea372a",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "local-maps",
+      "kind": "local_resource_projection",
+      "locator": "profiles/kht2/kb/maps_catalog.json",
+      "claim_scope": "Map names and previously decoded portal declarations; current traversal unverified.",
+      "sha256": "d2edde6c90b49410b2dbc4ac267734a8a0e6c32d9092d194574d4419bb8e4044",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "source_id": "runtime-observation",
+      "kind": "read_only_runtime",
+      "locator": "qa\\verify-main-quest-lv1-76-20261212\\runtime-readonly.json",
+      "claim_scope": "Three pinned snapshots: active mission identity, level, map, KTask 1/1002. No quest completion test.",
+      "sha256": "b78957ca54a01fe0a757edae5ddc8462b94ec24c4702efb7f6da4d3b4fd1a0a4",
+      "verification": "VERIFIED_RUNTIME",
+      "game_actions": 0,
+      "pin_profile": "coexist_autokht_10384",
+      "binary_sha256": "e96f37bc06924a095b45299bace3bbdc1a346271bc4c2b5f671ac4f9b62ea12e"
+    },
+    {
+      "source_id": "legacy-stage-audit",
+      "kind": "local_source_audit",
+      "locator": "profiles/kht2/data/main-quest/",
+      "claim_scope": "Legacy mission_id values overlap UI IDs; verified:true is not inherited.",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "source_id": "official-fengdu",
+      "kind": "official_mobile_manual",
+      "locator": "https://kiemhieptinh2.vn/huong-dan-nhiem-vu-phong-do-quy-thanh",
+      "claim_scope": "Main quest hand-in: 10 Phá Ma Chú for Trương Đình; Du Hồn in Phong Ma tầng 2; Xá Lợi 1 then 2; Thiên Phật Châu 2; later chapter temporarily unopened.",
+      "verification": "VERIFIED_OFFICIAL",
+      "version_applicability": "manual linked APK release_10384_1.0.432; server gates unproved",
+      "observed_via": "Browser DOM, 2026-12-12",
+      "content_hash": null
+    },
+    {
+      "source_id": "official-gongsun",
+      "kind": "official_mobile_manual",
+      "locator": "https://kiemhieptinh2.vn/huong-dan-nhiem-vu-cong-ton-thu",
+      "claim_scope": "Published Công Tôn Thư branch exists. Unlock level and live server requirements not established by this review.",
+      "verification": "VERIFIED_OFFICIAL",
+      "observed_via": "Browser DOM, 2026-12-12",
+      "version_applicability": "mobile manual; no build hash"
+    },
+    {
+      "source_id": "official-fengxiang",
+      "kind": "official_mobile_manual",
+      "locator": "https://kiemhieptinh2.vn/huong-dan-nhiem-vu-phuong-tuong-nhanh-1",
+      "claim_scope": "Candidate URL redirects to homepage; branch manual not acquired. No Level 76 endpoint established.",
+      "verification": "UNVERIFIED",
+      "observed_via": "Browser navigation redirected to homepage, 2026-12-12",
+      "version_applicability": "mobile manual; no build hash"
+    },
+    {
+      "source_id": "pc-vn",
+      "kind": "pc_reference",
+      "locator": "https://jx2.zing.vn/huong-dan/nhiem-vu/nhiem-vu-the-gioi.html",
+      "claim_scope": "PC world-quest taxonomy is a research lead, not a Mobile unlock rule.",
+      "verification": "VERSION_MISMATCH",
+      "version_applicability": "JX2 PC"
+    },
+    {
+      "source_id": "pc-cn",
+      "kind": "pc_reference",
+      "locator": "https://jx2.xoyo.com/",
+      "claim_scope": "Chinese PC reference discovery; no client-10384 rule imported.",
+      "verification": "VERSION_MISMATCH",
+      "version_applicability": "Chinese PC; detailed quest evidence not acquired"
+    },
+    {
+      "source_id": "pc-tw",
+      "kind": "pc_reference",
+      "locator": "https://jx2.chinesegamer.net/",
+      "claim_scope": "Taiwan PC reference discovery; detailed quest pages not acquired.",
+      "verification": "UNVERIFIED",
+      "version_applicability": "Taiwan PC; no Mobile equivalence"
+    },
+    {
+      "source_id": "immortal-mobile",
+      "kind": "other_mobile_reference",
+      "locator": "https://jx2mobile.com/vi/",
+      "claim_scope": "Other Mobile localization has similar named branches. HTTPS fetch encountered expired certificate; no bypass.",
+      "verification": "VERSION_MISMATCH",
+      "version_applicability": "JX2 Immortal; build unknown"
+    },
+    {
+      "source_id": "user-leads",
+      "kind": "operator_supplied_images",
+      "locator": "13 images attached to this research request",
+      "claim_scope": "Branch and item leads only. PC level bands and proposed module diagrams are not observed Mobile requirements.",
+      "verification": "UNVERIFIED"
+    },
+    {
+      "source_id": "reference-autokht",
+      "kind": "static_reference",
+      "locator": "mcp/workspace/mvmp_20_goals_logic/rust_blueprint/evidence/d0b72e02a766b862.json",
+      "claim_scope": "PCs 2906/2927 associate BuyShopItem 10 Phá Ma Chú with main task 761, not Sumon combat.",
+      "sha256": "058a1586fc61bd9e22eddc2dacd9df6f83e0fa97a41e9808d8d45702afb9a830",
+      "verification": "VERIFIED_RESOURCE",
+      "version_applicability": "historical static Oracle; no internal offsets reused"
+    },
+    {
+      "source_id": "ui-chain-1000002",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xa1c79da9",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "7a0f831cf48e543c5f9c877b70dda7567e741c0540d005c17c8a021049a99847",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000003",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x41bd70e7",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "330af871933c5ef5fa39e4be1355e6c267703215627058b554c47cf849ddff43",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000004",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x78b9d8db",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "e1d5555c5cb303f856eb5170a42ad0a9231f9d8a3e9e37df46d29bf282042e4c",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000005",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x39395a9b",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "d1d42666dc9f72e383aa5e8591cf605f65c31c8e41d5e0ba1f2928411cc82073",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000006",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xe03c7f58",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "7262f2dcdb3144de817faa689c92f5f67cdda7b12d764e3bc5094f75825e83b7",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000007",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x3aff0e18",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "b062adc11b1ee492d253811064a84f9ade20c732755337018593441f99214c18",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000008",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x4fcead98",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "028f89c44ce8861763e755f0e6925dfbbeabddc96531339eddeb6d8df8c306fe",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000009",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x11481fa1",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "b2777400ca289511e8e9174f8be6b780ea0e1f6aa8c4ee5bb99d43f6340d2795",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000010",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x345fc88b",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "8a469ade800cbd14dc8e34840d338c16b5760fe8e3fdc0b54baea1974f7fb5ae",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000011",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x0be8d39a",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "b114af5467eab1c042dc6ff256281462e635dece57f50112f55982a66ad56a02",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000012",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xa72fa002",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "a630304676a82a4ce3f8676b0bbe5a06d5eb80225ab2e72ff1a71dedb4e5b967",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000013",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x54b4875e",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "afb8ea18f2b35313eff3069b1048476413926ec52c250c421fadc01596e672c3",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000014",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xb346ccce",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "b13e1bd4f3bea69b16aeaa84ace7fd6de671f42c302906ca15d95f05b236c439",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000015",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x36a1754d",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "b0682715dc8bdf230822151183305a0dfc8afcdfbe92b6b4fb7b9b6fb5e1e883",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000016",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xdb16fa64",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "9fb1193cd971a5c5d04fb83af1d3e1b1eeeba178b2386a611bf8813ab833506d",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000017",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x20bf0451",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "b1ca2a63ba25318ba0bb9c84531cf69a448db9bf9e99906113b878205dc1f19c",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000018",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xe07eae48",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "f18ac6c52a30a30ed9804fba14e33dbab936b7639d25248a5ef413b00d0772dd",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000019",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xa4ece45e",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "e637df7a6a5ca55a74944b9837d9077899f21a15faf8151f4676723e3e05aca9",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000020",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x094ece57",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "b8914e8a45ed70cfbbd226e90b37373c8ab75aa6e6fd39bcdb36ce19b390c584",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000021",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x20e8f141",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "e5f0ebfd8177bcb6282d1c66a7b492b26ac06102fa7c9d40ff4ccd98247bda26",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000022",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x1fb0b5bc",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "6aadd3bfeca40baeba6ddcd2a48b8566bfeb78e8b860817d43bf634429fd986b",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000023",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x26459c83",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "dd2fe6b4ad9743465530a19a97f59bac7c00f08ddb201d52cf794918a66e3365",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000024",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x178714c2",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "24c1b3de20721f373eaa0168a612b6e903fa6b0ce07af6d30354f85ea15b23b7",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000025",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x45da8fbb",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "ba8f978e5f3916e0958ba96f6125679a2e272bafe314a7f54c2f276ba1ede350",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000101",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x3ef25395",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "fdbd88bfd2fb757aac7daffb141ecc09061ea21a85399a72e7557079b7f8c308",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000111",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xd9993271",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "d986c7c8d24e58f1ee8c072fa9fa0b1383e851c6217c8b17fa3a75a6b796236e",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000121",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xae877104",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "48cf0846654c3761dc2e2058d6910c7bed1aad9174dc3a8d34a91e5a0e37c879",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000122",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xd8117f79",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "aec6ccc13c659160dfb68b5f2c0b5e0fa55924613d68120f6db8747b6e0d30c2",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000123",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x346045cc",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "726e5eaa0b162d7ff672bac719bd212ebb264408784e648effc2d9f113ec834c",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000124",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x90dbc926",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "dbae8bfab661fb8964bb6faa791eb4d6b4f57d6f98fa98b5ef5516e154c6ae3e",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000125",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x134b2d9c",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "7d498745980358d706015ac54ab05ac96b628b2f9da6b038934ea8c92170370b",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000126",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xae42e0e9",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "294d7ed324a7a9b57db8495aa2f0f62ad16e13d4de0d333cec9c1358d657f14d",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000127",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xca87e955",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "a86da8415380f3ed84d60204ab74550bf11c2383021673d925fa3ae199053172",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000128",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xa7eddca1",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "8399ff427c44a18a1bc4f5cba0fd321200e17b8f59ca72beadc9a64967d65009",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000129",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x2888f65d",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "9564cbf316328b110aa3847a1c897573d9a8d40f627fe6520321a01ca4d93e2f",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000130",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x3201b2eb",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "c8b6b2eb1e0c9278f0c77e4f551179047f3292aaf0304f434b3a70b661f1b0b2",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000131",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x6a9b2a60",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "03f78eecf8d090b2e9200bca9e8cfc99013dc61877e8b4178a100ad1a18c92a5",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000132",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xc207f4cd",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "7dd33f2c7960a95debd0b08f7dc4f1849f9c322e0ac439230657e4ef58c7558b",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000133",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x12b712ce",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "257788acab68623a82e732c52ab8dbbc5e7479612d189d1176bf793fcb299b45",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000134",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x250e724c",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "4fb6f1379617c6225068fb12f83dfa7e3f55463c446b47ed289c1177630d7db9",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000135",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x2fb14c2e",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "63cf14edd858ccc22b27dd4ae1a9f620fae5e2a3b3eee7c5cc03ec243ad08170",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000136",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x4b6da8c1",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "520152840ea30cf54961b5213ef4422c5ded45689a6b58f19b7934fc5ac73e37",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000137",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x081857f4",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "46d1a90fd0a70a2059893a1f5ac1744687b23805b5ed4facce6facd1d07e2482",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000138",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x87a88a04",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "015a63c574de121ac523de54780025f8dd8225c419088ae5fe2e5dfca90edee4",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000139",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x054ec49a",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "1e56f05ec04a30768085632d60e94a2f6e6aedf3b6f10ee6d1680f1a7a0185d3",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000140",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x56303427",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "eaa14ff24f3112e6537ccbcc564cac4c93fb9247cf47ee43e766df1f910df9ff",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000141",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x4d83f9f9",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "df00b75976df5ebfce00eccda623c3c72b17d1ceea311252f71c279a02303728",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000142",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x3a93ca0a",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "3c801cf56715aef894c6fc3acb65707d0fd13dc2f19c3a23ad725bb2ac67fc64",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000143",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x8495d015",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "5f277975ea795caca3b545bf94d9517b6e2473e528ebea26bfc76ac7a541e9d0",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000144",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x29767c4d",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "db342b40e0b04b0009fd9c8c2a11a67441ac5dce434140565e9486d497c8d25f",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000145",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x0dcbc74a",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "595f25182bb3e16e64abc93d92a41c5376504ed70ae5fe8e45d0c0a162dc2db4",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000146",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xdfc30ae8",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "88007dd2031ad7633d9d3c98eb9a23cf0d43370c6581c8e712637fc65cd17b3c",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000147",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x00bfd7ce",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "823a4673d5b38f18bb53bcd9bdc52af0deeffcd84bfc1a12308ade54166be7b3",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000148",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xb4abdae1",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "6574613a09ce2ddefb9a40bd69f14776071cc45fac2cc402dc69652971f1bfc9",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000149",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xd6be13a3",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "cf9bf9c00277812495e43baf571d5749b26254ba83ee22b145fc3dcbfdde83a9",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000150",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x09a6d3ea",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "06e5ccd153e0c18de093e1068f0b95426d153f02f595c10dbb996c78af54e631",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000151",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x202eea8f",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "11bee8e0fa25f7aa56a7cc03c20e9b63f9d710ea40623672df4f565f0be90943",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000152",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x322fd5e1",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "97b8f9c3a2c5072565126eae32e87e0761e5bc8e15de11acdb125dc51a9511f8",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000153",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xcfa2c7d0",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "dc4b38549a49fb13a3e4291f3e3f368d753619d1ef5c665eb08db124ff5aff67",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000154",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x3ae4c76c",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "3a1cc3350e94e546c5159bd5c7c7a7be35baf2466ad6aa51f2731c1285c3222d",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000155",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x06c8d5cc",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "079795280c144298b5fc8042fc61552d9fa0b1d919812bfd1e1ddb3c05fefea9",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000156",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xc0e48223",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "a1fc86129890e00bf292310c327cb4ee436b6c209e69fea2784d98648f34f2a5",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000157",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x548d5b43",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "efeee234661b2a72ec812c272b931f364cd3a65c7a295c66186b727f25fc9907",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000158",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xe494c3ab",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "cba061e10525d4686fcc537a66f2955af76ea7e3f6bf18a1d206104ebed064b3",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000159",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xc29e3105",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "8ecf5cff25cb258817a3e2f0bb865aeaecfcb2004b2c2299f9e40cf63296b46c",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000160",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x9c432b26",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "eb7373466c65a322cad76b77958e917e95a63edec9e435dc69f8cac7246aac12",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000161",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x09c39085",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "467e33621205908add2ffada0e789759f311639d81d18ab61b3f5f3152e58432",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000162",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x15533d15",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "6acc91f8f458580a1bd2cf129727eaf20783eb077f09f164b19bfe00f8124950",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000163",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xe48a2b02",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "4f6814e6a1a584d93018e448d2995c3a947b3a14a39b8ab3460564df404395a4",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000164",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x98aa7b70",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "73b266db74cc92650757148103eea3bc7d3b59c2e621e91dcdd089786439e418",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000165",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x8db52e9e",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "3c366b23bc2efd36780822f566fb3f3de63635cc124939da1d573c32609a14ce",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000166",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x65853392",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "89974630601fff57275aeab7be62645279e04e1337bfcc35cda3ebd8b779ea21",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000167",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x23a1d7a6",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "e3d2f1781021b6eb9eb1c35e65aa9ad2f6b5b9a9a936d3c4cc5a0b1d4b29bfe3",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000168",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xeaa21d5d",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "a6cc5dcfb64622bfcdeabe0fbccc03f5fa2260444d372e0a81ab0fa232849624",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000169",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x27263742",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "220fa6dc41bec8c9e7b4d5f5bdd115d5e94af9f5d0071544759846a779fa9bad",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000170",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xeae1489a",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "979babfc460e3ebb223b9d3cb54695dad91c661cf93093488dd2752d5e30b48f",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000171",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x44dbae1c",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "0d14e9b7a27c9041fdb9bf465ce729f46cc8fa70d45d2b2d23426a4807c790e1",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000172",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xde58f17a",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "39688cea14ddf378063e420efe4b5681b4195a9f8a4c976c472128e34803f064",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000173",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xa67f0a80",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "8690e14de8544d1d9f8a4e14dd392fefbbdbe7491bedae4f9978be6b30dc25c7",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000174",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x189d196d",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "f8189aa2cccc959d054ffe5c18388ca5720279c1247bacd69ed1e527cd70ad1a",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000175",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xc91e540d",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "748fff198f7af9477040c26de6b601fe4f69eebd66f1674d074a858d4b863474",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000176",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x9489b870",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "0d0a0e50dd5288462a85dba7a98da0b108502dbb9adbc9a1e0371e7157b32d16",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000177",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xd03f8800",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "72769b0f6002feb7bbfb783bf0ac1fc483518e6bd11ede37a0cdaebd8d09094b",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000178",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x24ead502",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "8e116cdf960f1702ee9b4ccd023b02fee8fcdfa553131078ed181319dfc4f1f5",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000179",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x6570a6b5",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "d8d0f65b72b01ae8b1b36a439aad2cdca4bcd2983ef11211013800af938556c9",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000180",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xdfac676c",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "9e81304452c423196352762f5fa61f6cd7a124aec85307a38bfcd05a6a5f54f9",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000181",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x2526bfc4",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "9a9a7013796f67fb279e2407334e65a32f38051407f902703d425a2d7e72428b",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000182",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x132e62ce",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "b18fdfb6c1d8d778c25554bc3f018deb7b6be0259ab0f9eb77840b91dfe6f468",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000183",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x9d759f03",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "e411228207ed6ce108db565a016359d8ed1525c7d949cd80869ff971ee54246c",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000184",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x0ed9167b",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "4239e2a3fd7d2084ec3885a15cef5b0ee9af92acc6394ede778b9d30fe0628f4",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000185",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x2f9591bf",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "e9eba250da8771898886cca52b6a499e853350b4220e775bd8c91ffea8d91b6c",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000186",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x77875983",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "9549661fbe3a13715aa692a47e2f7b2c7df48aadc2fcf77477efe8b647086bcb",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000187",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x2b87efc7",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "4510bba9d23af09561d77c2c4b129e36d9452f038149d106166df010383c80a7",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000188",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x25941d00",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "176d3627501d3b54929fd5f7fdae821e4a6d1728d64dd4d2f023f65b97a7ea14",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000189",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x4aecb02e",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "3196789ccf8ec64902d9ddd18b7ef979cfe837af94ad262bbbe1ca86cdba6341",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000190",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x4d09fe62",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "f0e8ea994b052a3a74b2285158a37b30aeea635a6ede39ffdd7b37a65658ce54",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000191",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x44e3b745",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "27e1290b0d43aa9b32d24800f034d2cc08ed3d9afdc4f94a3db7629030b476b9",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000192",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x488a92ce",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "a3bde478f9403f7cda8ea683249ef34dd60c878995510cd73708728c5a011051",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000193",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x3ba870d8",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "4894d586eb8126970125413cd1f3e3e71669383b5d83b8e90dce37011f8c8bba",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000194",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x250e2767",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "1c443f0fa89c2f312242c2f4bc26d7b9fd2f3941494472d58b506b0715b1528b",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000195",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x0a9383ae",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "b49b247fbfb9e557891118ba9af1af3d04731744e3fc9043b87130f67f5897db",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000196",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xd694c2a2",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "a41583ecbdb69d2f3438edb8109860253a4add9a930ab125e3e35cfb103cf7d8",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000197",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x91dfdfe3",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "e17e28edc1850c2ad8ad721315b15ccda3cd568aabe49f53c8ae403a7c3aa625",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000198",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x4cff652d",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "0e25f394329c06d912ef0bff5114af4eb8edb0fc95ac9463f91b71c0b4a1f8fe",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000199",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x9806da69",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "2646ceea85a57a4b80f069d9b1a7d11c1c22df86c68717fa898d80e568361155",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000200",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xd549b576",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "a3a3892083eefac90203e256c485a51e308b74b2753d8c2d8ad77628af49ad8b",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000201",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x0245b462",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "84e500469d34dfc024f748fe28d22d6fc86690f2cb4bd2fee582683dae6425a0",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000202",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x9e013397",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "8baf55432a6b707310b9c8d6b3ae6ea6e93e61134c6f5d26eb763409d14713bd",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000203",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xfd4538cf",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "76fda8b71f2c1f566073ae500e3fe9b0982b267b531877481f55f914c57b8973",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000204",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x74a3d4fb",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "d885b00e1128d7571f8a37397388faaa58a33f3e021bd2b49bce4eb9369a76c2",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000205",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x68bbe732",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "7f182b9a394392659fcc5270a36694a4f33c96eeb0e15087ce76d362db51c191",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000206",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x4c4f60ba",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "e2ec1be203d796923e6f0730ea6aaa53028c455c3b46177d8ec187ee6c905225",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000207",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x6c128f8f",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "6be316f92dde9250ba26b1408c66a7b0dd0a60894f029e9a22b1a1955aad1029",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000208",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x6afd8356",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "f39116525afd8901dd50a8a5e9bf723e45e72c64e9bb778677f2a81ec952b2a1",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000209",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xf3f403bf",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "763e03111b91c5cedcf9e5fbd3bfccbb0cb0d8b0a160b5e322a358142f31bf6c",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000210",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xfa0a46a4",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "a2003ba203d2ea7bb9f6d7d22ec2ce8cb6eae2b723dd1fdc532dccda5c4ed3d3",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000211",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x3304674c",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "1eb8a7e99c90b5ecac3e146e7316eb195727ff6cbdba79dcab3971e41c19e037",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000212",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xc4f33781",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "13dccde92c4ef9dbc97a0f5c34eeeb4bd101982371caa996cb378a17ed4b8e5e",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000213",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xc3cbe56e",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "28ba0e7a1b0cdeef88fcbd65a125cf416ee0e21bbc8847355aba220c85cd825f",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000214",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x98d48023",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "74838d41d8b0b04aaf182ed665226087871af067aa608c5ed3b7b7605fdeef67",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000215",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xd37a0150",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "c09d9f22114edd7fedbec9120d877638d1d836b7c7ca66e1626474b1286cb4f6",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000216",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xac83ee61",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "f807a936b398391243120626706bdd37d340caa7423479f4d6e556cdd37826f3",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000217",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x7c727b4e",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "b15e2137bb165f2f1b83b23c2f911e353b36ddd32aaf2609a2f0b86083ea358f",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000218",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xe18d8098",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "c2a2752430780e37ca84cf2f0ecaaad9b32cdd97a05350a90a4995bb17ea1898",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000219",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xd2c03697",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "ca10d54866fb1cff7cf3fbe295db91a9c3428187bce4f549af9c33715e56c560",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000220",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x1e55d34d",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "371b0ae052db8b7dff1487b3e0839565d83e2038fed36714f07535cb7109a5b2",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000221",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xa9d00eeb",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "ca10080f35324fcac59c65f2ba0bed2407d260f7119b3276beb677a9327a88ec",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000222",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x43681c0e",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "f6692fa908eab826634905850f0c74f2dfa43aa2b7cf7b9f55d017ff711cd8a0",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000223",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x07812693",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "cf7553f19c5110d4d2e173de325b440e6103c2781e9319eba1484d589c52c83f",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000224",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xb20149de",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "6a39aaa6cbc54fcb5422359abc9a814effc02c0149bef0fe9b083e4fc15fc2ac",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000225",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x799c2ea2",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "2b5c2f6aa36c1970c0ea4870ac4649e8e91dff7a5621a0ac8ae1d69bf63646ce",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000226",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x3c3bcdd7",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "b550d00dae230e95cdd7113b29cb2943ee58de5c6de7a10e8db03551654b93e9",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000227",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x5cffeea9",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "e9b772f69e5242dc15d4873b1917cbb944c47a292ba6048938b6e42986b12fff",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000228",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x8188df16",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "fad8f281569edf7384294477bf92514697f79a226ac478d511d9b6e216c37a93",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000229",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x55c50998",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "576b1625b478fe568cdead068d704f1abbe98cf7bfad7e9878b38459504486fc",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000230",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xd4d68610",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "a60b4cb9f0ad9583bceb3a923d57a2eee544d558fe5f3107ac0dcd771fafbc53",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000231",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x304daff2",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "0d1993cb4788e63d5b2f81536fc4be8bd45378fa4460e5d31126d2ae04d17504",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000232",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xec896a5e",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "a7444b636ddaaace300b6c9f8e3fb76e2e23205a3dc99d89fbbecf6b09147eb0",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000233",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x8e7415be",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "189e3605baab7e18c2ea93a60f54f40d079194408c5e7edc0f726032784b129a",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000234",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xace7ca20",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "39b508fe7a0b9263d398e40ef310e087dced6e64321f534de2db996af6320cd6",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000235",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x95d511e6",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "94b183a96b73f8b140bea6b81e910e21973b18b31fadcbbefe2e59b5b7adc36d",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000236",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x992ab87d",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "692fade0fd19490efbd5139cdd5c043f8de5e02d2f8e4b4e4a79eb09e9b48295",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000237",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x24636105",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "2b727612ddfa97630e28668ed3afc18c7f5fa448edb513a93379703bccefd0d8",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000238",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xf03add99",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "401b38f32b3e94287dbb8aeadce3e39222170f65200d1cd1d104c796bc0b931d",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000239",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x0e14b49f",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "490ca9fcf7b92975330a433133f23306ae7cc8c715f73fc83962d2401756ac93",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000240",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x772ce731",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "d9fffc09f40853602638a6a2290d6d7340ae3c5b98cc39bd496071d744569046",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000241",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xa4a52641",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "5c6c2e758298a2dc4d6e704e6bc6f0e5646fe000cc9797c77a373ecf92680487",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000242",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x1a6e61e8",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "05ab612d423bd6adb141b0f9f3f00bf8527f13a930e751bcc390a16083f6a08e",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000243",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x2ad04613",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "ed5a2726e019c445ea7cfd76a8d4d7cd1bed7e61289626329f5cd7605008242d",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000244",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x5af5097f",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "7c6a5780218949e8db3ff9085ed01e873bab113645ba8c9cecdeec3b57590f04",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000245",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xecb1a1e3",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "a069ef1dd3d72a5ecb7268c4ff51dc3b483ec1aff49c42ff9d681e4332024241",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000246",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x9d88365c",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "4f27070a503b21df949dc4789589d842bf2e6bf87a784275e902329ede000bc8",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1000247",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xdfd5fe8b",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "803401865ec08b56a304a20c439856cd1c3c2e4101f0572ff7600e171933412d",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1001000",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xbf295a22",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "ab00034cffde7f1d5bb7447882e96c45f8b5212425d30c4b38183681db52917c",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1001001",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x880f122d",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "53e495f564dbddec6488fd1e4428f1cdae41f1cb25e475d5e66acd76dce51ebc",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1001002",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xb6da4a66",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "23f92c9d34014632b9927db426f87fa1906ed74c4e98fe3e4d094c186411d9d1",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1001003",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0xde748a26",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "0645d44ff4f30f9fd53d414b99c06212508b44f7ed687cd381de8ec4e7a2b28d",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "ui-chain-1001004",
+      "kind": "current_mobile_resource",
+      "locator": "static:ui.pak:0x47559fa8",
+      "claim_scope": "Exact UI wording and local display order only. Does not prove runtime task binding.",
+      "sha256": "b2883ee601893565a3a04f69a458e1b214bc9aca1c2cfcc405b83ad9d9557278",
+      "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
+      "verification": "VERIFIED_RESOURCE"
+    }
+  ]
+}

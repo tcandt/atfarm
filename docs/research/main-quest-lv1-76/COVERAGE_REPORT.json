@@ -1,0 +1,42 @@
+{
+  "status": "PARTIAL",
+  "full_lv1_76_acceptance": false,
+  "counts": {
+    "client_tasks": 1117,
+    "main_candidates": 493,
+    "ui_chains": 158,
+    "ui_steps": 657,
+    "display_order_edges": 499,
+    "authoritative_server_dependency_edges": 0,
+    "runtime_active_id_observations": 3,
+    "runtime_completed_quests": 0,
+    "legacy_id_conflicts": 30,
+    "reviewed_item_requirements": 12,
+    "known_client_unlock_levels": 0
+  },
+  "verification_scope": "Resource verification confirms stored facts only, not quest gameplay.",
+  "status_counts_client": {
+    "VERIFIED_RESOURCE": 1117
+  },
+  "unlock_level_coverage": {
+    "known": 0,
+    "denominator": 1117,
+    "percent": 0
+  },
+  "runtime_completion_coverage": {
+    "known": 0,
+    "denominator": null,
+    "percent": null,
+    "reason": "Complete server quest population to Level76 is not known."
+  },
+  "level_76_endpoint": null,
+  "map_unlock_predicates_verified": 0,
+  "unknowns": [
+    "Server acceptance conditions, rewards, exact cross-chain AND/OR gates",
+    "Actual Level76 endpoint and chapter unlock levels",
+    "Exact client Task_ID to UI step binding",
+    "Giang Tan/Phong Do entry predicate; main hand-in is not a Sumon combat rule",
+    "Item IDs, prices, per-route Xa Phu debits, shop stock",
+    "All-source discovery is incomplete; videos not viewed"
+  ]
+}

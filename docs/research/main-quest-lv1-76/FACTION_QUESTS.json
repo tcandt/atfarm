@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "scope": "research_only_not_runtime_dispatch",
+  "as_of_date": "2026-12-12",
+  "records": [
+    {
+      "faction": "Võ Đang",
+      "branch": "Tục Gia",
+      "sect_id": 2,
+      "branch_id": 15,
+      "map_id": 312,
+      "ui_chain": "ui:1000011",
+      "client_task_candidates": [
+        730,
+        731,
+        732
+      ],
+      "legacy_mission_candidates": [
+        730,
+        731,
+        732,
+        2120,
+        2121,
+        2122,
+        2123,
+        2124
+      ],
+      "legacy_candidates_verification": "UNVERIFIED",
+      "ktask": {
+        "var_id": 1002,
+        "observed_value": 4
+      },
+      "min_level": 10,
+      "min_level_verification": "UNVERIFIED",
+      "min_level_source": "existing faction config + operator leads; text of UI join chain does not establish level",
+      "runtime_observation_scope": "KTask1002==4 only; branch identity not contained in this probe",
+      "verification": "VERIFIED_RESOURCE",
+      "evidence_ids": [
+        "ui-chain-1000011",
+        "runtime-observation"
+      ],
+      "remaining_factions": "resource text retained; faction runtime testing deferred per operator scope"
+    }
+  ]
+}

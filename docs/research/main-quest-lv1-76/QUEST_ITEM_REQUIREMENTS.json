@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "scope": "research_only_not_runtime_dispatch",
+  "as_of_date": "2026-12-12",
+  "coverage": "Reviewed explicit subset; unparsed item text remains visible in QUEST_STEPS.",
+  "records": [
+    {
+      "requirement_key": "item:ui:1000002:21:0",
+      "step_key": "ui:1000002:21",
+      "item_id": null,
+      "name": "Bánh ngô",
+      "quantity": 1,
+      "role": "CRAFT_HAND_IN",
+      "supplier": null,
+      "purchase_price": null,
+      "currency": null,
+      "combat_consumption_rule": null,
+      "evidence_ids": [
+        "ui-chain-1000002"
+      ],
+      "verification": "VERIFIED_RESOURCE",
+      "live_inventory_receipt": null
+    },
+    {
+      "requirement_key": "item:ui:1000016:1:1",
+      "step_key": "ui:1000016:1",
+      "item_id": null,
+      "name": "Bánh ngô",
+      "quantity": 2,
+      "role": "CRAFT_HAND_IN",
+      "supplier": null,
+      "purchase_price": null,
+      "currency": null,
+      "combat_consumption_rule": null,
+      "evidence_ids": [
+        "ui-chain-1000016",
+        "official-fengdu"
+      ],
+      "verification": "VERIFIED_RESOURCE",
+      "live_inventory_receipt": null
+    },
+    {
+      "requirement_key": "item:ui:1000016:3:2",
+      "step_key": "ui:1000016:3",
+      "item_id": null,
+      "name": "Phá Ma Chú",
+      "quantity": 10,
+      "role": "HAND_IN",
+      "supplier": "Tổ Văn Đạt",
+      "purchase_price": null,
+      "currency": null,
+      "combat_consumption_rule": null,
+      "evidence_ids": [
+        "ui-chain-1000016",
+        "official-fengdu"
+      ],
+      "verification": "VERIFIED_RESOURCE",
+      "live_inventory_receipt": null
+    },
+    {
+      "requirement_key": "item:ui:1000016:5:3",
+      "step_key": "ui:1000016:5",
+      "item_id": null,
+      "name": "Xá Lợi Kim Đơn",
+      "quantity": 1,
+      "role": "HAND_IN",
+      "supplier": "Diệp Tử Hinh",
+      "purchase_price": null,
+      "currency": null,
+      "combat_consumption_rule": null,
+      "evidence_ids": [
+        "ui-chain-1000016",
+        "official-fengdu"
+      ],
+      "verification": "VERIFIED_RESOURCE",
+      "live_inventory_receipt": null
+    },
+    {
+      "requirement_key": "item:ui:1000016:6:4",
+      "step_key": "ui:1000016:6",
+      "item_id": null,
+      "name": "U Hồn",
+      "quantity": 10,
+      "role": "KILL_COLLECT_HAND_IN",
+      "supplier": null,
+      "purchase_price": null,
+      "currency": null,
+      "combat_consumption_rule": null,
+      "evidence_ids": [
+        "ui-chain-1000016",
+        "official-fengdu"
+      ],
+      "verification": "VERIFIED_RESOURCE",
+      "live_inventory_receipt": null
+    },
+    {
+      "requirement_key": "item:ui:1000016:9:5",
+      "step_key": "ui:1000016:9",
+      "item_id": null,
+      "name": "Xá Lợi Kim Đơn",
+      "quantity": 2,
+      "role": "HAND_IN",
+      "supplier": "Diệp Tử Hinh",
+      "purchase_price": null,
+      "currency": null,
+      "combat_consumption_rule": null,
+      "evidence_ids": [
+        "ui-chain-1000016",
+        "official-fengdu"
+      ],
+      "verification": "VERIFIED_RESOURCE",
+      "live_inventory_receipt": null
+    },
+    {
+      "requirement_key": "item:ui:1000016:11:6",
+      "step_key": "ui:1000016:11",
+      "item_id": null,
+      "name": "Thiên Phật Châu",
+      "quantity": 2,
+      "role": "HAND_IN",
+      "supplier": "Tổ Văn Đạt",
+      "purchase_price": null,
+      "currency": null,
+      "combat_consumption_rule": null,
+      "evidence_ids": [
+        "ui-chain-1000016",
+        "official-fengdu"
+      ],
+      "verification": "VERIFIED_RESOURCE",
+      "live_inventory_receipt": null
+    },
+    {
+      "requirement_key": "item:ui:1000016:13:7",
+      "step_key": "ui:1000016:13",
+      "item_id": null,
+      "name": "Chiết Xung Bút",
+      "quantity": null,
+      "role": "CRAFT_INPUT",
+      "supplier": "Yên Như",
+      "purchase_price": null,
+      "currency": null,
+      "combat_consumption_rule": null,
+      "evidence_ids": [
+        "ui-chain-1000016",
+        "official-fengdu"
+      ],
+      "verification": "VERIFIED_RESOURCE",
+      "live_inventory_receipt": null
+    },
+    {
+      "requirement_key": "item:ui:1000016:13:8",
+      "step_key": "ui:1000016:13",
+      "item_id": null,
+      "name": "Chu Sa",
+      "quantity": 1,
+      "role": "CRAFT_INPUT",
+      "supplier": null,
+      "purchase_price": null,
+      "currency": null,
+      "combat_consumption_rule": null,
+      "evidence_ids": [
+        "ui-chain-1000016",
+        "official-fengdu"
+      ],
+      "verification": "VERIFIED_RESOURCE",
+      "live_inventory_receipt": null
+    },
+    {
+      "requirement_key": "item:ui:1000173:0:9",
+      "step_key": "ui:1000173:0",
+      "item_id": null,
+      "name": "Tỏa Yêu Chung",
+      "quantity": null,
+      "role": "CARRY_FOR_COLLECTION",
+      "supplier": null,
+      "purchase_price": null,
+      "currency": null,
+      "combat_consumption_rule": null,
+      "evidence_ids": [
+        "ui-chain-1000173"
+      ],
+      "verification": "VERIFIED_RESOURCE",
+      "live_inventory_receipt": null
+    },
+    {
+      "requirement_key": "item:ui:1000173:0:10",
+      "step_key": "ui:1000173:0",
+      "item_id": null,
+      "name": "Oan hồn Hủ Thi",
+      "quantity": 25,
+      "role": "COLLECT",
+      "supplier": null,
+      "purchase_price": null,
+      "currency": null,
+      "combat_consumption_rule": null,
+      "evidence_ids": [
+        "ui-chain-1000173"
+      ],
+      "verification": "VERIFIED_RESOURCE",
+      "live_inventory_receipt": null
+    },
+    {
+      "requirement_key": "item:ui:1000173:0:11",
+      "step_key": "ui:1000173:0",
+      "item_id": null,
+      "name": "Oan hồn Hành Thi",
+      "quantity": 15,
+      "role": "COLLECT",
+      "supplier": null,
+      "purchase_price": null,
+      "currency": null,
+      "combat_consumption_rule": null,
+      "evidence_ids": [
+        "ui-chain-1000173"
+      ],
+      "verification": "VERIFIED_RESOURCE",
+      "live_inventory_receipt": null
+    }
+  ]
+}

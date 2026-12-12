@@ -1,0 +1,33 @@
+{
+  "mode": "read_only_observation",
+  "game_actions": 0,
+  "level": 19,
+  "map_id": 350,
+  "faction_focus": "Võ Đang Tục Gia (operator-selected scope)",
+  "faction_verified_by_this_probe": false,
+  "active_main_candidates": [
+    741,
+    756
+  ],
+  "progress_counts": null,
+  "progress_note": "Probe mission progress 0/1 may be generic fallback; no kill count or completion inferred.",
+  "resume_priority": [
+    {
+      "task_id": 741,
+      "action": "Validate fresh KillerCondition for Lưu Manh 20 and separate item Thiêu tửu 10; then plan exact Kind==0 targets.",
+      "dispatch_enabled": false
+    },
+    {
+      "task_id": 756,
+      "action": "Supporting life-skill branch; exact Lý Phong Thu location in Tuyền Châu. No main-chain AND dependency proved.",
+      "dispatch_enabled": false
+    }
+  ],
+  "evidence_ids": [
+    "runtime-observation",
+    "resource-targets",
+    "resource-spawns"
+  ],
+  "pin_profile": "coexist_autokht_10384",
+  "binary_sha256": "e96f37bc06924a095b45299bace3bbdc1a346271bc4c2b5f671ac4f9b62ea12e"
+}

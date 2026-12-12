@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "scope": "research_only_not_runtime_dispatch",
+  "as_of_date": "2026-12-12",
+  "forbidden_inference": "Do not infer Giang Tan entry from task 761 or Sumon target presence.",
+  "travel": {
+    "cost_per_trip": null,
+    "currency": null,
+    "premium_fallback": false,
+    "legacy_claim": "300 cash dong / 3 bac; per-route live debit unverified",
+    "walking_fallback": "only existing catalog portal routes with live map ACK"
+  },
+  "records": [
+    {
+      "requirement_key": "map:Giang Tân Thôn",
+      "map_ids": [
+        306
+      ],
+      "map_name": "Giang Tân Thôn",
+      "unlock_condition": null,
+      "quest_id": null,
+      "ktask_var_id": null,
+      "minimum": null,
+      "gate_operator": "UNKNOWN",
+      "verification": "UNVERIFIED",
+      "evidence_ids": [
+        "local-maps",
+        "resource-ui-map"
+      ],
+      "blocking_reason": "Quest mentions a destination but does not prove the map entry predicate."
+    },
+    {
+      "requirement_key": "map:Phong Đô",
+      "map_ids": [
+        307
+      ],
+      "map_name": "Phong Đô",
+      "unlock_condition": null,
+      "quest_id": null,
+      "ktask_var_id": null,
+      "minimum": null,
+      "gate_operator": "UNKNOWN",
+      "verification": "UNVERIFIED",
+      "evidence_ids": [
+        "local-maps",
+        "resource-ui-map"
+      ],
+      "blocking_reason": "Quest mentions a destination but does not prove the map entry predicate."
+    },
+    {
+      "requirement_key": "map:Phong Ma",
+      "map_ids": [
+        319,
+        320
+      ],
+      "map_name": "Phong Ma",
+      "unlock_condition": null,
+      "quest_id": null,
+      "ktask_var_id": null,
+      "minimum": null,
+      "gate_operator": "UNKNOWN",
+      "verification": "UNVERIFIED",
+      "evidence_ids": [
+        "local-maps",
+        "resource-ui-map"
+      ],
+      "blocking_reason": "Quest mentions a destination but does not prove the map entry predicate."
+    },
+    {
+      "requirement_key": "map:Kiếm Môn",
+      "map_ids": [
+        310
+      ],
+      "map_name": "Kiếm Môn",
+      "unlock_condition": null,
+      "quest_id": null,
+      "ktask_var_id": null,
+      "minimum": null,
+      "gate_operator": "UNKNOWN",
+      "verification": "UNVERIFIED",
+      "evidence_ids": [
+        "local-maps",
+        "resource-ui-map"
+      ],
+      "blocking_reason": "Quest mentions a destination but does not prove the map entry predicate."
+    },
+    {
+      "requirement_key": "map:Cổ Dương",
+      "map_ids": [
+        511,
+        512
+      ],
+      "map_name": "Cổ Dương",
+      "unlock_condition": null,
+      "quest_id": null,
+      "ktask_var_id": null,
+      "minimum": null,
+      "gate_operator": "UNKNOWN",
+      "verification": "UNVERIFIED",
+      "evidence_ids": [
+        "local-maps",
+        "resource-ui-map"
+      ],
+      "blocking_reason": "Quest mentions a destination but does not prove the map entry predicate."
+    },
+    {
+      "requirement_key": "map:Thiên Tầm",
+      "map_ids": [
+        409,
+        410,
+        411
+      ],
+      "map_name": "Thiên Tầm",
+      "unlock_condition": null,
+      "quest_id": null,
+      "ktask_var_id": null,
+      "minimum": null,
+      "gate_operator": "UNKNOWN",
+      "verification": "UNVERIFIED",
+      "evidence_ids": [
+        "local-maps",
+        "resource-ui-map"
+      ],
+      "blocking_reason": "Quest mentions a destination but does not prove the map entry predicate."
+    }
+  ]
+}

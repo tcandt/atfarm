@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "scope": "research_only_not_runtime_dispatch",
+  "as_of_date": "2026-12-12",
+  "records": [
+    {
+      "field": "npc_name",
+      "resource": "Tập Nguyên Chân Nhân",
+      "official": "Tạp Nguyên Chân Nhân",
+      "step_key": "ui:1000016:12",
+      "verification": "CONFLICT",
+      "evidence_ids": [
+        "ui-chain-1000016",
+        "official-fengdu"
+      ],
+      "resolution": null,
+      "execution_policy": "Require exact live identity; no fuzzy alias."
+    },
+    {
+      "field": "npc_name",
+      "resource": "Vương Cấn Sư Thái",
+      "official": "Vương Cẩn",
+      "step_key": "ui:1000016:15",
+      "verification": "CONFLICT",
+      "evidence_ids": [
+        "ui-chain-1000016",
+        "official-fengdu"
+      ],
+      "resolution": null,
+      "execution_policy": "Require exact live identity; no fuzzy alias."
+    },
+    {
+      "field": "instruction_encoding",
+      "step_key": "ui:1000016:13",
+      "verification": "CONFLICT",
+      "evidence_ids": [
+        "ui-chain-1000016",
+        "official-fengdu"
+      ],
+      "resolution": null,
+      "execution_policy": "Preserve original resource wording; official reading is a separate claim."
+    }
+  ]
+}

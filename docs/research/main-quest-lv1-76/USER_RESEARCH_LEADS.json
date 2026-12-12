@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "scope": "research_only_not_runtime_dispatch",
+  "as_of_date": "2026-12-12",
+  "images_reviewed": 13,
+  "policy": "Operator diagrams are research leads, never server prerequisite authority.",
+  "records": [
+    {
+      "topic": "Ba bức thư giới thiệu",
+      "quest_id": 600,
+      "resource_claim": "Triệu Diên Niên nhờ mang 3 bức thư cho Dã Tẩu",
+      "user_claim": "Ba nhánh Khấu Chuẩn / Phạm Trọng Yêm / Vương Nghiệp Vĩ sau gia nhập",
+      "verification": "UNVERIFIED",
+      "evidence_ids": [
+        "user-leads",
+        "resource-targets"
+      ],
+      "unresolved": "Quest600 wording is resource-verified; cross-branch AND/OR and unlock remain unverified."
+    },
+    {
+      "topic": "Trịnh Quán Chi",
+      "quest_id": null,
+      "user_claim": "Video mô tả chuỗi 5x; ảnh không cung cấp URL video có thể truy xuất",
+      "verification": "UNVERIFIED",
+      "evidence_ids": [
+        "user-leads"
+      ],
+      "unresolved": "Do not promote the video level band to a Mobile unlock level."
+    },
+    {
+      "topic": "Phượng Tường",
+      "quest_id": null,
+      "user_claim": "Mốc 70-79 lấy từ JX2 Online; chưa rõ điểm kết thúc Lv76 Mobile",
+      "verification": "VERSION_MISMATCH",
+      "evidence_ids": [
+        "user-leads"
+      ],
+      "unresolved": "Resource has 145 client tasks but no verified Level76 endpoint."
+    },
+    {
+      "topic": "Phạm Trọng Yêm / Gia Cát Kỳ",
+      "quest_id": null,
+      "user_claim": "Ảnh ghi dữ liệu phần này chủ yếu lấy từ JX2 PC",
+      "verification": "VERSION_MISMATCH",
+      "evidence_ids": [
+        "user-leads"
+      ],
+      "unresolved": "Keep independent Mobile wording; do not inherit PC gates or count requirements."
+    }
+  ]
+}

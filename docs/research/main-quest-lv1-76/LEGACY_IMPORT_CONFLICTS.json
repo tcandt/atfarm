@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "scope": "research_only_not_runtime_dispatch",
+  "as_of_date": "2026-12-12",
+  "records": [
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv10_to_lv30.json",
+      "claimed_mission_id": 2120,
+      "title": "Gia nhập Môn phái (Võ Đang — Tục Gia tại Tử Hạc chân nhân)",
+      "claimed_min_level": 10,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv10_to_lv30.json",
+      "claimed_mission_id": 1000015,
+      "title": "Biến loạn Biện Kinh — Điều tra nhân sĩ giang hồ",
+      "claimed_min_level": 15,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv10_to_lv30.json",
+      "claimed_mission_id": 1000101,
+      "title": "Lưu manh gây rối — Bát quái ấn quẻ càn",
+      "claimed_min_level": 15,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv10_to_lv30.json",
+      "claimed_mission_id": 1000123,
+      "title": "Thương nhân đá quý Vương Nghiệp Vĩ (Tuyền Châu / Dương Châu)",
+      "claimed_min_level": 16,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv10_to_lv30.json",
+      "claimed_mission_id": 1000124,
+      "title": "Điều tra Hạ Kiệt & Diêu Lập Thành cướp hàng ngọc",
+      "claimed_min_level": 17,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv10_to_lv30.json",
+      "claimed_mission_id": 1000125,
+      "title": "Vụ mất trộm nhà phú hộ Đại Chí Cường (Tuyền Châu)",
+      "claimed_min_level": 18,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv10_to_lv30.json",
+      "claimed_mission_id": 1000126,
+      "title": "Điều tra thợ rèn Chung Phóng",
+      "claimed_min_level": 20,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv10_to_lv30.json",
+      "claimed_mission_id": 1000127,
+      "title": "Cấp báo Nhạn Môn Quan — Xa Thái Quân & Bách Thảo Ông",
+      "claimed_min_level": 22,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv10_to_lv30.json",
+      "claimed_mission_id": 1000131,
+      "title": "Liên lạc Trường Ca Môn — Triệu Diên Niên & Bách Hiểu Sinh",
+      "claimed_min_level": 25,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv10_to_lv30.json",
+      "claimed_mission_id": 1000138,
+      "title": "Hạ Hầu Cầm & mật hàm Xi Hỏa giáo (Dương Châu)",
+      "claimed_min_level": 27,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv10_to_lv30.json",
+      "claimed_mission_id": 1000139,
+      "title": "Báo tin mảnh bản đồ Sơn Hà Xã Tắc rơi vào tay Xi Hỏa giáo",
+      "claimed_min_level": 28,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv30_to_lv50.json",
+      "claimed_mission_id": 1000016,
+      "title": "Thiên Phủ Chi Quốc — Điều tra nạn dân Thành Đô",
+      "claimed_min_level": 30,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv30_to_lv50.json",
+      "claimed_mission_id": 1000140,
+      "title": "Gặp Phạm Trọng Yêm hỏi bí mật Sơn Hà Xã Tắc",
+      "claimed_min_level": 32,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv30_to_lv50.json",
+      "claimed_mission_id": 1000141,
+      "title": "Đến Đường Môn gặp Đường Kỵ — Lang Cốt tửu",
+      "claimed_min_level": 34,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv30_to_lv50.json",
+      "claimed_mission_id": 1000142,
+      "title": "Thái Thú Thành Đô & manh mối mảnh Sơn Hà Xã Tắc",
+      "claimed_min_level": 36,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv30_to_lv50.json",
+      "claimed_mission_id": 1000143,
+      "title": "Bái kiến Hồng Thất ở Cái Bang — Dò tin đệ tử mất tích",
+      "claimed_min_level": 38,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv30_to_lv50.json",
+      "claimed_mission_id": 1000144,
+      "title": "Tương Dương Công Tôn Thư — Huyền thiết Bát Quái Kính & Thất Tinh động",
+      "claimed_min_level": 40,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv30_to_lv50.json",
+      "claimed_mission_id": 1000156,
+      "title": "Tổng binh Tương Dương — Quân Liêu & Nhất Phẩm Đường",
+      "claimed_min_level": 42,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv30_to_lv50.json",
+      "claimed_mission_id": 1000157,
+      "title": "Tìm Tử Hạc Chân Nhân phá giải trận pháp (Võ Đang)",
+      "claimed_min_level": 44,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv30_to_lv50.json",
+      "claimed_mission_id": 1000162,
+      "title": "Lôi Thắng (Long Tuyền Thôn / Thanh Khê động) & Dữ Thê thư",
+      "claimed_min_level": 46,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv30_to_lv50.json",
+      "claimed_mission_id": 1000165,
+      "title": "Vũ Di sơn & Lưỡng Thủy động — Lưu Huyền Thanh & Thu Dung",
+      "claimed_min_level": 48,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv50_to_lv70.json",
+      "claimed_mission_id": 1000169,
+      "title": "Đông Hải Hải Tân — Quái ngư tác loạn",
+      "claimed_min_level": 50,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv50_to_lv70.json",
+      "claimed_mission_id": 1000170,
+      "title": "Giang Tân Thôn Gia Cát Kỳ — Trần Phi Dương & Lương Sơn Bạc",
+      "claimed_min_level": 52,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv50_to_lv70.json",
+      "claimed_mission_id": 1000184,
+      "title": "Đại Lý Trịnh Quán Chi — Xi Hỏa giáo cướp dược liệu",
+      "claimed_min_level": 57,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv50_to_lv70.json",
+      "claimed_mission_id": 1000185,
+      "title": "Cao Thăng Tuyền — Xi Hỏa giáo & Ngũ Độc giáo chủ",
+      "claimed_min_level": 59,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv50_to_lv70.json",
+      "claimed_mission_id": 1000194,
+      "title": "Đổng Già La — Dơi độc & Dạ Xoa Bạch Thủy động",
+      "claimed_min_level": 61,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv50_to_lv70.json",
+      "claimed_mission_id": 1000202,
+      "title": "Thảo phạt phản quân Nhị/Tam Hoàng Tử Đại Lý",
+      "claimed_min_level": 63,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv50_to_lv70.json",
+      "claimed_mission_id": 1000217,
+      "title": "Khấu Chuẩn & Tây Hạ Nhất Phẩm Đường (Xa Luân Bá Vương)",
+      "claimed_min_level": 66,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv50_to_lv70.json",
+      "claimed_mission_id": 1000225,
+      "title": "Quang Minh Đỉnh & Lăng Tần Thủy Hoàng (Thác Bạt Hoằng)",
+      "claimed_min_level": 68,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    },
+    {
+      "path": "profiles\\kht2\\data\\main-quest\\lv50_to_lv70.json",
+      "claimed_mission_id": 1000240,
+      "title": "Côn Lôn Phục Ma — Phi Thường Đạo Nhân & Cổ Dương thú",
+      "claimed_min_level": 70,
+      "reason": "ID absent from current client task index; UI-ID/legacy candidate, not promoted.",
+      "verification": "CONFLICT"
+    }
+  ]
+}
