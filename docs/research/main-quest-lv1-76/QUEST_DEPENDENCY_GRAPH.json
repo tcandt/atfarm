@@ -14865,6 +14865,18 @@
       "evidence_ids": [
         "ui-chain-1001004"
       ]
+    },
+    {
+      "edge_id": "observed:task:741:task:742",
+      "source": "task:741",
+      "target": "task:742",
+      "relation": "SEQUENTIAL",
+      "assertion": "observed_quest_transition",
+      "is_executable_dependency": false,
+      "verification": "VERIFIED_RUNTIME",
+      "evidence_ids": [
+        "live-task741-turnin"
+      ]
     }
   ]
 }

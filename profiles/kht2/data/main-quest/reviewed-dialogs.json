@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "rule_id": "xa-thai-quan-quest-entry",
+      "quest_ids": [741],
+      "map_id": 219,
+      "npc_name": "Xa Thái Quân",
+      "text": "Xa Thái Quân: Thiên Ba Dương phủ, trung nghĩa kiên cường, hết lòng vì Đại Tống.",
+      "label": "Thăm hỏi Thái Quân",
+      "sources": [
+        "qa/verify-phase-b/b10/recovered-source/projections/NhiemVuPhuGoal.md:root.7@1462",
+        "qa/verify-main-quest-live-20261212/turnin-dialog-before.json"
+      ],
+      "verification_scope": "Exact quest menu entry only; no claim of objective completion or reward"
+    }
+  ]
+}

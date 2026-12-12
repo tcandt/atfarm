@@ -120,3 +120,25 @@ các lượt này. Lượt đầu FAIL do chuẩn bị skill wheel được gi�
 Chi tiết thay đổi, 5 cổng kiểm thử mới, audit bằng chứng lịch sử, hash binary,
 giới hạn resume và blocker ở [LIVE_EXECUTION_REPORT.md](LIVE_EXECUTION_REPORT.md).
 Các số liệu và hash ở phần trước thuộc milestone nghiên cứu trước đó.
+
+## Trả Task 741 và tiếp tục Task 742
+
+Sau lượt checkpoint nêu trên, đã trả Task 741 tại Xa Thái Quân trên map
+219. Ba snapshot sau hội thoại xác nhận 741 → 742, EXP 1446 → 1834 và
+Thiêu tửu 34 → 24; level vẫn 19. Bộ đếm Lưu Manh trước khi trả vẫn UNKNOWN.
+Đây là QA có thao tác thủ công và một câu trả lời menu qua production
+native bridge, không phải nghiệm thu ATFarm tự hoàn thành nhiệm vụ.
+
+Task 742 yêu cầu 10 Côn đồ, không phải mục tiêu thu thập 5 khẩu cung trong
+bước hướng dẫn khác. Nhân vật đã đến map 205 Đông Biện Kinh. Host đã lưu
+checkpoint #5, Côn đồ UNKNOWN/10; chưa xác minh sát thương hoặc hoàn tất 742.
+
+Đã lưu cạnh quan sát live riêng trong JSON/SQLite, chuỗi hội thoại, provenance,
+workflow version và cập nhật viewer sáu tab. Cạnh 741 → 742 hiện nét liền
+xanh; 499 cạnh UI giữ nét đứt và không trở thành prerequisite server.
+Snapshot cũ của nhân vật đã đánh dấu lịch sử.
+
+Năm cổng mới đều exit 0: Rust 300 test, frontend 36 test, Clippy và hai build.
+Kiểm tra dữ liệu/schema/SQLite PASS cấu trúc; nghiệm thu toàn tuyến vẫn PARTIAL.
+Log, hash binary, ảnh trình duyệt và các lượt thử chưa đạt được phân biệt
+trong [LIVE_EXECUTION_REPORT.md](LIVE_EXECUTION_REPORT.md).

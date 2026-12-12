@@ -1,5 +1,6 @@
 """Bounded real-host checkpoint verification. Does not claim quest completion."""
 import hashlib
+import argparse
 import json
 import subprocess
 import time
@@ -24,6 +25,9 @@ def api(prefix, route, **params):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--quest-id", type=int, default=741)
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     started = time.time()
     report = {"scope": "REAL_HOST_OBSERVATION_CHECKPOINT_ONLY", "status": "FAIL",
@@ -58,18 +62,18 @@ def main():
         while time.time() - started < 40:
             snapshot = api("spec02", "snapshot", device_id="ld-1")
             packs = set(api("spec03", "forensics", device_id="ld-1")) - before_packs
-            if snapshot and packs:
+            if snapshot and packs and (snapshot.get("main_quest") or {}).get("checkpoint_saved_at_ms") is not None:
                 break
             time.sleep(0.4)
         assert snapshot and snapshot["captured_at_ms"] >= started * 1000, "No fresh host snapshot"
         state = snapshot.get("main_quest")
-        assert state and state["quest_id"] == 741, "Current quest changed; reconcile required"
+        assert state and state["quest_id"] == args.quest_id, "Current quest changed; reconcile required"
         assert snapshot["sha256_verified"] and snapshot["integrity_ok"]
         assert state["checkpoint_saved_at_ms"] is not None, "Checkpoint missing"
         assert state["reason_code"] == "QUEST_OBJECTIVE_UNVERIFIED"
         assert not state["execution_ready"]
-        assert 741 in snapshot["pending_mission_progress"]
-        assert not any(m["mission_id"] == 741 for m in snapshot["active_missions"])
+        assert args.quest_id in snapshot["pending_mission_progress"]
+        assert not any(m["mission_id"] == args.quest_id for m in snapshot["active_missions"])
         report["snapshot"] = {key: snapshot.get(key) for key in (
             "captured_at_ms", "pid", "level", "map_id", "sect_id", "branch_id",
             "exp", "exp_next_level", "read_latency_ms", "main_quest")}

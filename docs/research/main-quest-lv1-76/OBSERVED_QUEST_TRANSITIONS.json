@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "quest_id": 741,
+      "next_quest_id": 742,
+      "verification": "VERIFIED_RUNTIME",
+      "scope": "Observed task replacement, inventory consumption and EXP; not universal prerequisite",
+      "attribution": "MANUAL_QA_WITH_ONE_PRODUCTION_NATIVE_MENU_ANSWER",
+      "full_atfarm_autonomous_pass": false,
+      "observed_level": 19,
+      "minimum_unlock_level": null,
+      "observed_at_ms": 1797078747395,
+      "map_id": 219,
+      "return_npc": {
+        "name": "Xa Thái Quân",
+        "map_id": 219,
+        "template_key": 860871117
+      },
+      "dialog_sequence": [
+        {
+          "dialog_id": 9103,
+          "text": "Xa Thái Quân: Thiên Ba Dương phủ, trung nghĩa kiên cường, hết lòng vì Đại Tống.",
+          "options": [
+            "Giới thiệu về Dương Môn",
+            "Võ công của Dương Môn",
+            "Thăm hỏi Thái Quân"
+          ]
+        },
+        {
+          "dialog_id": 9069,
+          "text": "Xem ra ta phái đích thân ra tay mới được!",
+          "options": []
+        },
+        {
+          "dialog_id": 9027,
+          "text": "Bẩm Thái quân! Tại hạ đã trừng trị đám Lưu manh và mang Thiêu tửu về đây!",
+          "options": []
+        },
+        {
+          "dialog_id": 9014,
+          "text": "Nhanh vậy? Đạo trưởng quả nhiên võ công cao cường! Nếu người của Thiên Ba Dương phủ ở đây thì đám Côn đồ không dám lộng hành.",
+          "options": []
+        },
+        {
+          "dialog_id": 9067,
+          "text": "Côn đồ? Có người khác gây sự nữa sao?",
+          "options": []
+        },
+        {
+          "dialog_id": 9011,
+          "text": "Không giấu Đạo trưởng vừa lúc nãy quân sĩ đến báo ngoài thành có một đám Côn đồ lai lịch không rõ đang gây sự, ta phái một số gia đinh đến đó ngăn cản không ngờ bị chúng đánh cho trọng thương.",
+          "options": []
+        },
+        {
+          "dialog_id": 9045,
+          "text": "Ta thấy mấy tên Côn đồ này thật không đơn giản. Đạo trưởng giúp ta đến đó xem thật hư thế nào được không?",
+          "options": []
+        },
+        {
+          "dialog_id": null,
+          "text": null,
+          "options": []
+        }
+      ],
+      "exp_before": 1446,
+      "exp_after": 1834,
+      "inventory_changes": [
+        {
+          "name": "Thiêu tửu",
+          "before": 34,
+          "after": 24,
+          "genre": 2,
+          "detail": 1,
+          "particular": 12
+        }
+      ],
+      "kill_counter_current": null,
+      "controller_isolation": "ATFarm device/tasks disabled; no AutoKHT process observed",
+      "pin_profile": "coexist_autokht_10384",
+      "binary_sha256": "e96f37bc06924a095b45299bace3bbdc1a346271bc4c2b5f671ac4f9b62ea12e",
+      "source_refs": [
+        {
+          "path": "qa/verify-main-quest-live-20261212/turnin-before.json",
+          "sha256": "8f7a659eb7c6585e88545c9e75ee5e08addabd8582864ebb63422f19de8e912b"
+        },
+        {
+          "path": "qa/verify-main-quest-live-20261212/turnin-after-advance6.json",
+          "sha256": "7c74525897f2e83bec8ea3e0dc3946188e4d21f6dff66783856a3c7c527448af"
+        },
+        {
+          "path": "qa/verify-main-quest-live-20261212/turnin-entry-native.json",
+          "sha256": "87ca7d96b14e4a898c173595a7a60dece3454dcf04911a3ef0d520b0524e2423"
+        },
+        {
+          "path": "qa/verify-main-quest-live-20261212/turnin-after-advance.json",
+          "sha256": "3a894be94b1ced7284f7ab7708653d0cb3ba751f3811d273433c56d4c148e150"
+        },
+        {
+          "path": "qa/verify-main-quest-live-20261212/turnin-after-advance2.json",
+          "sha256": "003ba43faeb075b11ef2419b86eda70330f8b754f20b0587019f5eca9c2cf9d9"
+        },
+        {
+          "path": "qa/verify-main-quest-live-20261212/turnin-after-advance3.json",
+          "sha256": "3e64512c6c5b64c96ad2c1e62a53ba2e2e9f0a4c98018f0bd4fd38e6f3114787"
+        },
+        {
+          "path": "qa/verify-main-quest-live-20261212/turnin-after-advance4.json",
+          "sha256": "229c3fc5d544e32de9d50d2e7a50195fffa4bc1a19d4e90c087f31905808ac1f"
+        },
+        {
+          "path": "qa/verify-main-quest-live-20261212/turnin-after-advance5.json",
+          "sha256": "d2985f598b8809c60aa334fc0aaedc648732cc142fb3f69286abad3920bbce0c"
+        }
+      ],
+      "evidence_id": "live-task741-turnin",
+      "execution_ready": false
+    }
+  ]
+}

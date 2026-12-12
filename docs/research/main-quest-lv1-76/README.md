@@ -50,7 +50,7 @@ không tự tạo cạnh tuần tự giữa các Quest ID.
 | MASTER_QUEST_CATALOG.json | 1.117 Task_ID và nội dung mục tiêu riêng từng nhiệm vụ |
 | QUEST_STEPS.json | 158 chuỗi, 657 bước UI, phép so sánh KTask bằng giá trị |
 | QUEST_BRANCHES.json | Nhóm tra cứu; điều kiện vào nhánh còn UNKNOWN |
-| QUEST_DEPENDENCY_GRAPH.json | Node và 499 cạnh thứ tự UI, chưa có cạnh server được duyệt |
+| QUEST_DEPENDENCY_GRAPH.json | 499 cạnh UI nét đứt và cạnh 741 → 742 quan sát trong QA; chưa cấp quyền prerequisite server |
 | QUEST_LEVEL_INDEX.json | Level 1–76; chỉ giữ mốc ghi trực tiếp trong nội dung |
 | FACTION_QUESTS.json | Phạm vi Võ Đang Tục Gia và giới hạn xác minh hệ phái |
 | MAP_UNLOCK_REQUIREMENTS.json | Danh sách map cần tìm điều kiện; không suy mở map từ điểm đến |
@@ -65,6 +65,9 @@ không tự tạo cạnh tuần tự giữa các Quest ID.
 | UNRESOLVED_QUESTS.md | Các vấn đề cần đóng trước khi bật Auto Chính Tuyến hàng loạt |
 | VERIFICATION_REPORT.json | Biên nhận kiểm tra, hash artifact và giới hạn runtime |
 | FINAL_RESEARCH_REPORT.md | Kết quả milestone và các điều kiện chưa nghiệm thu |
+| OBSERVED_QUEST_TRANSITIONS.json | Chuyển nhiệm vụ thực tế, thưởng, tiêu thụ vật phẩm và attribution từng lượt QA |
+| CURRENT_QUEST_EXECUTION.json | Checkpoint host mới nhất: Task 742, level 19, map 205, Côn đồ UNKNOWN/10 |
+| LIVE_EXECUTION_REPORT.md | Trả Task 741, kiểm thử checkpoint, bằng chứng và giới hạn tự chạy |
 
 Các tệp Mermaid tổng thể và `branches/*.mmd` là bản đồ dữ liệu resource.
 Nhóm không có chuỗi UI không được tự nối với các nhánh khác.
@@ -84,6 +87,17 @@ py -X utf8 tools/finalize_main_quest_research.py
 
 Lệnh finalize cần các biên nhận QA hiện có từ kiểm tra dữ liệu, build và trình
 duyệt; không tạo thay thế kết quả kiểm thử khi thiếu đầu vào.
+
+Builder resource toàn phần tái tạo graph/database từ nguồn tĩnh. Sau khi chạy
+builder này, phải nhập lại các quan sát live bằng
+`tools/export_main_quest_turnin.py` với nguồn RAM gốc trước khi validate và
+build viewer; không coi graph chỉ từ resource là bản cập nhật gameplay.
+Để cập nhật riêng checkpoint từ host, dùng:
+
+```powershell
+py tools/export_main_quest_execution.py --database artifacts/runtime-data/atfarm.db
+py tools/build_main_quest_viewer.py
+```
 
 `tools/main_quest_xlsx.mjs` dùng `@oai/artifact-tool` trong runtime đi kèm
 Codex. Tạo junction `node_modules` trong thư mục QA tạm tới thư viện runtime,

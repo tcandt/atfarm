@@ -2,33 +2,25 @@
   "schema_version": 1,
   "mode": "OBSERVATION_CHECKPOINT",
   "level": 19,
-  "map_id": 350,
+  "map_id": 205,
   "execution": {
     "branch_id": "kou-zhun",
-    "checkpoint_saved_at_ms": 1797073645770,
-    "detail": "Chưa xác minh bộ đếm Lưu Manh (KILL) cho Task 741; không dùng 0/1 thay thế",
+    "checkpoint_saved_at_ms": 1797080922172,
+    "detail": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
     "execution_ready": false,
     "next_quest_id": null,
     "objectives": [
       {
         "current": null,
         "kind": "KILL",
-        "objective_id": "kill-luu-manh",
-        "required": 20,
-        "source": null,
-        "target_name": "Lưu Manh"
-      },
-      {
-        "current": 34,
-        "kind": "COLLECT",
-        "objective_id": "collect-thieu-tuu",
+        "objective_id": "kill-con-do",
         "required": 10,
-        "source": "COHERENT_INVENTORY",
-        "target_name": "Thiêu tửu"
+        "source": null,
+        "target_name": "Côn đồ"
       }
     ],
-    "observed_at_ms": 1797073645770,
-    "quest_id": 741,
+    "observed_at_ms": 1797080922172,
+    "quest_id": 742,
     "reason_code": "QUEST_OBJECTIVE_UNVERIFIED",
     "state": "BLOCKED",
     "title": "Nhiệm vụ Khấu Chuẩn",
@@ -41,7 +33,7 @@
   "next_quest_transition_verified": false,
   "source": {
     "database": "artifacts/runtime-data/atfarm.db",
-    "checkpoint_id": 3,
+    "checkpoint_id": 5,
     "evidence_ref": "production_world_snapshot"
   }
 }

@@ -1612,6 +1612,14 @@
       "sha256": "b2883ee601893565a3a04f69a458e1b214bc9aca1c2cfcc405b83ad9d9557278",
       "archive_sha256": "6a7a6a0e5d6cc8c4b38f0270eeee2e64e110215eaa31a5e4e2affc07f3c54695",
       "verification": "VERIFIED_RESOURCE"
+    },
+    {
+      "source_id": "live-task741-turnin",
+      "kind": "live_qa_observation",
+      "locator": "docs/research/main-quest-lv1-76/OBSERVED_QUEST_TRANSITIONS.json",
+      "claim_scope": "Observed task replacement, inventory consumption and EXP; not universal prerequisite; mixed QA attribution, not autonomous ATFarm acceptance",
+      "sha256": "b528ede004533d575ab28d4ad3569ab9cb484e0ea4a2f21a8abd83dcd6e261b3",
+      "verification": "VERIFIED_RUNTIME"
     }
   ]
 }

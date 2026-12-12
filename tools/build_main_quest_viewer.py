@@ -18,6 +18,7 @@ data = {
     "maps": load("MAP_UNLOCK_REQUIREMENTS")["records"],
     "current": load("CURRENT_CHARACTER_RESEARCH"), "coverage": load("COVERAGE_REPORT"),
     "execution": load("CURRENT_QUEST_EXECUTION") if (OUT / "CURRENT_QUEST_EXECUTION.json").exists() else None,
+    "transitions": load("OBSERVED_QUEST_TRANSITIONS")["records"] if (OUT / "OBSERVED_QUEST_TRANSITIONS.json").exists() else [],
     "implementation": load("IMPLEMENTATION_AUDIT") if (OUT / "IMPLEMENTATION_AUDIT.json").exists() else None,
     "sources": load("SOURCE_EVIDENCE")["records"],
     "conflicts": load("SOURCE_CONFLICTS")["records"], "levels": load("QUEST_LEVEL_INDEX"),

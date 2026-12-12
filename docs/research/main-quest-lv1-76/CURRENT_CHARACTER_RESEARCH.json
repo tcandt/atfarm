@@ -1,4 +1,7 @@
 {
+  "snapshot_status": "HISTORICAL_SUPERSEDED",
+  "superseded_by": "CURRENT_QUEST_EXECUTION.json",
+  "supersession_note": "Task 741 was returned in scoped live QA; use the latest execution checkpoint for the current task and map. Original read-only observations below are preserved.",
   "mode": "read_only_observation",
   "game_actions": 0,
   "level": 19,

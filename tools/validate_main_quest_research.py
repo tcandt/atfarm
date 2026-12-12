@@ -76,7 +76,12 @@ def validate():
     check("edge_ids_unique", len(graph["records"]) == len({e["edge_id"] for e in graph["records"]}))
     check("edge_references", all(e["source"] in nodes and e["target"] in nodes for e in graph["records"]))
     check("edge_authority", all(e["relation"] in RELATIONS and not e["is_executable_dependency"]
-                               and e["assertion"] == "ui_display_order" and set(e["evidence_ids"]) <= source_ids
+                               and (e["assertion"] == "ui_display_order"
+                                    or (e["assertion"] == "observed_quest_transition"
+                                        and e["verification"] == "VERIFIED_RUNTIME"
+                                        and e["source"].startswith("task:")
+                                        and e["target"].startswith("task:")))
+                               and set(e["evidence_ids"]) <= source_ids
                                for e in graph["records"]))
     adjacency = {n: [] for n in nodes}
     indegree = Counter({n: 0 for n in nodes})
@@ -116,8 +121,11 @@ def validate():
         check("vendor_integrity:" + entry["file"], hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"])
     check("lv1_76_unknowns_explicit", len(read("QUEST_LEVEL_INDEX.json")["records"]) == 76
           and read("COVERAGE_REPORT.json")["level_76_endpoint"] is None)
+    observed = [e for e in graph["records"] if e["assertion"] == "observed_quest_transition"]
     report = {"structural_status": "PASS" if not errors else "FAIL", "checks": checks, "errors": errors,
-              "coverage_acceptance": "PARTIAL", "gameplay_test": "NOT_PERFORMED",
+              "coverage_acceptance": "PARTIAL",
+              "gameplay_test": "SCOPED_LIVE_QA_RECORDED" if observed else "NOT_PERFORMED",
+              "observed_transitions": len(observed),
               "level_10_to_76_path": "UNVERIFIED", "server_dependency_roots": None,
               "unknown_level_tasks": len(quests), "disconnected_client_tasks": len(quests),
               "note": "Every client task remains an isolated node until server prerequisite evidence exists.",

@@ -6,12 +6,15 @@
       "quest_id": 741,
       "title": "Nhiệm vụ Khấu Chuẩn",
       "branch_id": "kou-zhun",
-      "version": 1,
+      "version": 2,
       "verification": "DRAFT",
       "execution_ready": false,
-      "next_quest_id": null,
+      "next_quest_id": 742,
       "evidence_ids": ["resource-targets", "resource-ui-map"],
-      "evidence_refs": ["qa/verify-main-quest-live-20261212/foreground-readonly.json"],
+      "evidence_refs": [
+        "qa/verify-main-quest-live-20261212/foreground-readonly.json",
+        "qa/verify-main-quest-live-20261212/turnin-after-advance6.json"
+      ],
       "objectives": [
         {
           "objective_id": "kill-luu-manh",
@@ -31,6 +34,29 @@
             "detail": 1,
             "particular": 12
           }
+        }
+      ]
+    },
+    {
+      "quest_id": 742,
+      "title": "Nhiệm vụ Khấu Chuẩn",
+      "branch_id": "kou-zhun",
+      "version": 1,
+      "verification": "DRAFT",
+      "execution_ready": false,
+      "next_quest_id": null,
+      "evidence_ids": ["resource-targets", "live-task741-turnin"],
+      "evidence_refs": [
+        "qa/verify-main-quest-live-20261212/turnin-after-advance6.json",
+        "qa/verify-main-quest-live-20261212/task742-route-status.json"
+      ],
+      "objectives": [
+        {
+          "objective_id": "kill-con-do",
+          "kind": "KILL",
+          "target_name": "Côn đồ",
+          "required_count": 10,
+          "binding": null
         }
       ]
     }

@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-12",
+  "status": "PARTIAL",
+  "task_741": {
+    "completion": "VERIFIED_RUNTIME",
+    "attribution": "MANUAL_QA_WITH_ONE_PRODUCTION_NATIVE_MENU_ANSWER",
+    "full_atfarm_autonomous_pass": false,
+    "kill_counter_before_turnin": null,
+    "exp_before": 1446,
+    "exp_after": 1834,
+    "thieu_tuu_before": 34,
+    "thieu_tuu_after": 24,
+    "observed_next_task": 742,
+    "evidence": [
+      "turnin-before.json",
+      "turnin-entry-native.json",
+      "turnin-after-advance6.json"
+    ]
+  },
+  "task_742": {
+    "active": true,
+    "target": "Côn đồ",
+    "required": 10,
+    "current": null,
+    "level": 19,
+    "map_id": 205,
+    "completion": "UNVERIFIED",
+    "native_qa_approach_attempts": 2,
+    "native_qa_damage_or_kill_verified": false,
+    "manual_qa_target_taps_after_checkpoint": 2,
+    "manual_tap_progress_verified": false,
+    "final_probe": "task742-qa-final.json",
+    "final_probe_sample_count": 3,
+    "final_exp": 1834,
+    "host_checkpoint": 5,
+    "checkpoint_result": "PASS_LIVE_OBSERVATION_CHECKPOINT"
+  },
+  "controller_isolation": {
+    "oracle_process_observed": false,
+    "atfarm_device_enabled_during_manual_qa": false,
+    "atfarm_tasks_enabled_during_manual_qa": false,
+    "adb_input_enabled_at_end": false,
+    "pin_profile": "coexist_autokht_10384"
+  },
+  "offline_gates": "offline-turnin-round2/offline-gates.json",
+  "rust_tests_passed": 300,
+  "frontend_tests_passed": 36,
+  "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+  "canonical_binary_sha256": "66204c1f82e67b518f030f231f5912a0978e2db09537575b4505a3bc6982ccf7",
+  "browser_qa": {
+    "url": "http://127.0.0.1:8776/QUEST_ROADMAP_LV1_76.html",
+    "result": "PASS_SCOPED_VIEW",
+    "observed_transition_rendered": true,
+    "collapsed_branch_nodes": 7,
+    "collapsed_branch_edges": 1,
+    "console_errors_after_fix": 0,
+    "screenshots": [
+      "screenshots/roadmap-task742-overview.png",
+      "screenshots/roadmap-task742-observed-edge.png"
+    ]
+  },
+  "level_76": "NOT_REACHED",
+  "full_main_quest_acceptance": "UNVERIFIED"
+}
