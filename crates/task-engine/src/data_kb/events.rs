@@ -39,6 +39,8 @@ pub struct EventRule {
     pub pk_restrictions: String,
     pub recovery_cooldown_seconds: u64,
     pub return_timeout_seconds: u64,
+    /// Tool observation budget; never evidence that the server event has ended.
+    pub observation_timeout_seconds: u64,
     pub entry_lookahead_seconds: u64,
     pub verification_status: String,
     pub source_evidence: Vec<String>,
@@ -97,6 +99,7 @@ impl EventCatalog {
                 || rule.recovery_cooldown_seconds < 180
                 || rule.recovery_cooldown_seconds > 86_400
                 || !(30..=900).contains(&rule.return_timeout_seconds)
+                || !(5..=900).contains(&rule.observation_timeout_seconds)
                 || rule.entry_lookahead_seconds > 86_400
             { return Err("EVENT_CATALOG_RULE_INVALID".into()); }
         }

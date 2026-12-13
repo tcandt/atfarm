@@ -67,14 +67,19 @@ pub fn validate_world_action(
         QuestAction::NativeInteractNpc { npc_id, npc_index, template_key } =>
             dialog::validate_npc(snapshot, *npc_id, *npc_index, *template_key),
         QuestAction::NativeSelectNpc { npc_id, npc_index } =>
-            combat::validate_target(snapshot, *npc_id, Some(*npc_index)),
+            crate::data_kb::objectives::validate_quest_target(snapshot, *npc_id, Some(*npc_index))
+                .and_then(|()| combat::validate_target(snapshot, *npc_id, Some(*npc_index))),
         QuestAction::NativeBasicAttack | QuestAction::NativeAttackBurst { .. } => {
             let id = crate::missions::kht2::common::combat_and_loot::current_locked_target_npc_id(snapshot)
                 .or(snapshot.locked_target_npc_id)
                 .or_else(|| snapshot.client_context_target.as_ref().map(|t| t.dw_id))
                 .ok_or("COMBAT_TARGET_UNKNOWN: exact target missing")?;
-            combat::validate_target(snapshot, id, None)
+            crate::data_kb::objectives::validate_quest_target(snapshot, id, None)
+                .and_then(|()| combat::validate_target(snapshot, id, None))
         },
+        QuestAction::NativePickupObj { obj_id, obj_index }
+        | QuestAction::NativePickupBurst { obj_id, obj_index, .. } =>
+            crate::data_kb::objectives::validate_quest_pickup(snapshot, *obj_id, *obj_index),
         _ => Ok(()),
     }
 }

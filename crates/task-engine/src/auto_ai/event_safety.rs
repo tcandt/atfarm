@@ -227,6 +227,28 @@ mod tests {
     }
 
     #[test]
+    fn unknown_server_time_has_a_deadline_and_preserves_suspended_quest() {
+        let mut s = field();
+        let mut session = EventSafetySession::default();
+        session.observe(&mut s);
+        enter_safe_point(&mut s);
+        session.observe(&mut s);
+        let started = s.captured_at_ms;
+        assert_eq!(s.quest_safety.as_ref().unwrap().state, "RECOVERY_COOLDOWN");
+        s.captured_at_ms = started + EventCatalog::global().events[0].observation_timeout_seconds * 1000;
+        session.observe(&mut s);
+        let safety = s.quest_safety.as_ref().unwrap();
+        assert_eq!(safety.state, "NEEDS_ATTENTION");
+        assert_eq!(safety.alternative_quest_id, None);
+        assert_eq!(safety.suspended_quest_id, Some(742));
+        assert_eq!(safety.cooldown_remaining_seconds, None);
+        assert_eq!(safety.server_clock_source, None);
+        assert!(matches!(session.plan(&s, &Default::default()),
+            Some(StepPlan::EscalateUnknown { reason_code, .. }) if reason_code == "EVENT_ALTERNATIVE_UNAVAILABLE"));
+        assert!(crate::game_api::validate_world_action(&s, &QuestAction::NativeBasicAttack).is_err());
+    }
+
+    #[test]
     fn resumed_recovery_rebinds_only_fresh_supported_quest_identity() {
         let mut s = field();
         let mut original = EventSafetySession::default();
@@ -253,6 +275,7 @@ pub struct EventSafetySession {
     pub checkpoint: EventRecoveryCheckpoint,
     mode_requested_at: Option<u64>,
     return_started_at_ms: Option<u64>,
+    uncertainty_started_at_ms: Option<u64>,
     identity: Option<(u32, u64, Option<String>)>,
 }
 
@@ -276,6 +299,7 @@ impl EventSafetySession {
             self.checkpoint.suspended_quest_id = None;
             self.mode_requested_at = None;
             self.return_started_at_ms = None;
+            self.uncertainty_started_at_ms = None;
             self.identity = Some(identity);
         }
         let gate = events::is_pk_event_gate(snapshot);
@@ -343,7 +367,22 @@ impl EventSafetySession {
             self.mode_requested_at = None;
             "READY"
         };
+        let unresolved = safe && self.checkpoint.pending
+            && (now.is_none() || evaluation.status == EventStatus::Unknown);
+        let uncertainty_expired = if unresolved {
+            let started = *self.uncertainty_started_at_ms.get_or_insert(snapshot.captured_at_ms);
+            snapshot.captured_at_ms < started || snapshot.captured_at_ms - started
+                >= rule.observation_timeout_seconds * 1000
+        } else {
+            self.uncertainty_started_at_ms = None;
+            false
+        };
+        // No workflow can be selected from a name/level alone. Current workflow
+        // catalog entries are DRAFT; retain the suspended task for a later retry.
+        let state = if uncertainty_expired { "NEEDS_ATTENTION" } else { state };
         let reason = match state {
+            "NEEDS_ATTENTION" =>
+                "EVENT_ALTERNATIVE_UNAVAILABLE: Hết hạn xác minh giờ/lịch server; chưa có workflow thay thế đủ bằng chứng. Đã lưu nhiệm vụ, dừng điều khiển.",
             "BLOCKED_BY_EVENT" | "RETURNING_TO_SAFETY" =>
                 "BLOCKED_BY_EVENT: Dừng chiến đấu; trở về thành bằng tuyến đã xác minh. Không chọn phe PK.",
             "RECOVERY_COOLDOWN" if now.is_none() =>
@@ -371,7 +410,8 @@ impl EventSafetySession {
         if affected || state != "READY" {
             if let Some(main) = &mut snapshot.main_quest {
                 main.state = state.into();
-                main.reason_code = Some(if now.is_none() && !gate { "SERVER_TIME_UNKNOWN" } else { "BLOCKED_BY_EVENT" }.into());
+                main.reason_code = Some(if uncertainty_expired { "EVENT_ALTERNATIVE_UNAVAILABLE" }
+                    else if now.is_none() && !gate { "SERVER_TIME_UNKNOWN" } else { "BLOCKED_BY_EVENT" }.into());
                 main.detail = reason.into();
             }
         }
@@ -380,6 +420,11 @@ impl EventSafetySession {
     pub fn plan(&mut self, snapshot: &WorldSnapshot, util: &InstanceUtilityConfig) -> Option<StepPlan> {
         let telemetry = snapshot.quest_safety.as_ref()?;
         if telemetry.state == "READY" { return None; }
+        if telemetry.state == "NEEDS_ATTENTION" {
+            return Some(StepPlan::EscalateUnknown {
+                reason_code: "EVENT_ALTERNATIVE_UNAVAILABLE".into(), detail: telemetry.reason.clone(),
+            });
+        }
         if telemetry.state == "BLOCKED_BY_EVENT" {
             return Some(StepPlan::EscalateUnknown {
                 reason_code: "BLOCKED_BY_EVENT".into(), detail: telemetry.reason.clone(),

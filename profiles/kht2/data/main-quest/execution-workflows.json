@@ -41,7 +41,7 @@
       "quest_id": 742,
       "title": "Nhiệm vụ Khấu Chuẩn",
       "branch_id": "kou-zhun",
-      "version": 1,
+      "version": 3,
       "verification": "DRAFT",
       "execution_ready": false,
       "next_quest_id": null,
@@ -50,12 +50,25 @@
         "qa/verify-main-quest-live-20261212/turnin-after-advance6.json",
         "qa/verify-main-quest-live-20261212/task742-route-status.json"
       ],
+      "combat_validation": {
+        "objective_id": "kill-con-do",
+        "map_id": 205,
+        "evidence_refs": ["qa/verify-main-quest-auto-20261212/before.json"]
+      },
       "objectives": [
         {
           "objective_id": "kill-con-do",
           "kind": "KILL",
           "target_name": "Côn đồ",
           "required_count": 10,
+          "combat_entity": {
+            "catalog_template_id": 46,
+            "template_key": 225986018,
+            "evidence_refs": [
+              "profiles/kht2/kb/npcs_catalog.json:templates:46",
+              "qa/verify-main-quest-live-20261212/task742-route-status.json:nearby_monsters"
+            ]
+          },
           "binding": null
         }
       ]

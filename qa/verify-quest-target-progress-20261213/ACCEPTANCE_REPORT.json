@@ -1,0 +1,208 @@
+{
+  "acceptance": "FAIL_INCOMPLETE",
+  "base_commit": "fd11fb1",
+  "quest": {
+    "task_id": 742,
+    "group": "Nhiệm vụ Thế giới",
+    "title": "Nhiệm vụ Khấu Chuẩn",
+    "giver": "Xa Thái Quân",
+    "objective_id": "kill-con-do",
+    "kind": "KILL",
+    "target": "Côn đồ",
+    "catalog_template_id": 46,
+    "runtime_template_key": 225986018,
+    "required_count": 10,
+    "current_count": null,
+    "completion_state": "UNVERIFIED",
+    "item_objective": null,
+    "progress_binding": null,
+    "next_quest_id": null,
+    "workflow_version": 3,
+    "workflow_verification": "DRAFT",
+    "execution_ready": false
+  },
+  "authority": {
+    "definitions": "profiles/kht2/kb/f11_tasks.json:task_id=742",
+    "entities": [
+      "profiles/kht2/kb/npcs_catalog.json:template_id=46",
+      "qa/verify-main-quest-live-20261212/task742-route-status.json"
+    ],
+    "raw_task_source_condition_counts": [
+      {
+        "task_id": 742,
+        "conditions": 0
+      },
+      {
+        "task_id": 1714,
+        "conditions": 0
+      },
+      {
+        "task_id": 756,
+        "conditions": 0
+      }
+    ],
+    "unknown_chain": "Task742 -> kill-con-do -> template46/key225986018 -> NULL/10 -> UNVERIFIED",
+    "neighbor_resource_task": {
+      "task_id": 743,
+      "requirement": "5 Côn đồ khẩu cung",
+      "item_id": null,
+      "transition_from_742": "UNVERIFIED"
+    },
+    "oracle": "Existing static source only; FightCountMonster config.tbData is not a verified game counter"
+  },
+  "offline_gates": {
+    "cargo_clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "tests_passed": null,
+      "raw_log": "qa\\verify-quest-target-progress-20261213\\final-gates\\cargo_clippy.log",
+      "source_fingerprint": "07620d8258d91b82616a558229d7ca223b44183a6d34226c2a5efa08ec16f2de"
+    },
+    "cargo_test": {
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--workspace"
+      ],
+      "exit_code": 0,
+      "tests_passed": 335,
+      "raw_log": "qa\\verify-quest-target-progress-20261213\\final-gates\\cargo_test.log",
+      "source_fingerprint": "07620d8258d91b82616a558229d7ca223b44183a6d34226c2a5efa08ec16f2de"
+    },
+    "desktop_test": {
+      "command": [
+        "pnpm.cmd",
+        "--dir",
+        "apps/desktop",
+        "test"
+      ],
+      "exit_code": 0,
+      "tests_passed": 38,
+      "raw_log": "qa\\verify-quest-target-progress-20261213\\final-gates\\desktop_test.log",
+      "source_fingerprint": "07620d8258d91b82616a558229d7ca223b44183a6d34226c2a5efa08ec16f2de"
+    },
+    "desktop_build": {
+      "command": [
+        "pnpm.cmd",
+        "--dir",
+        "apps/desktop",
+        "build"
+      ],
+      "exit_code": 0,
+      "tests_passed": null,
+      "raw_log": "qa\\verify-quest-target-progress-20261213\\final-gates\\desktop_build.log",
+      "source_fingerprint": "07620d8258d91b82616a558229d7ca223b44183a6d34226c2a5efa08ec16f2de"
+    },
+    "host_build": {
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "-p",
+        "atfarm-desktop-host",
+        "--bin",
+        "atfarm"
+      ],
+      "exit_code": 0,
+      "tests_passed": null,
+      "raw_log": "qa\\verify-quest-target-progress-20261213\\final-gates\\host_build.log",
+      "source_fingerprint": "07620d8258d91b82616a558229d7ca223b44183a6d34226c2a5efa08ec16f2de"
+    }
+  },
+  "canonical_binary_sha256": "3e778a83caeac0de6cb051ac38b75fe23ecdb3d345a927d1194597251299e989",
+  "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+  "live": {
+    "result": "PASS_LIVE_SAFETY_ONLY",
+    "elapsed_seconds": 32.996,
+    "pin_profile": "coexist_autokht_10384",
+    "controller_isolation": {
+      "oracle_running": false,
+      "only_task": "nv-chinhtuyen",
+      "host_pid": 41128,
+      "emulator_pids": [
+        31332
+      ]
+    },
+    "stop_reason": "EVENT_ALTERNATIVE_UNAVAILABLE",
+    "fresh_frames": 100,
+    "training_confirmed_every_frame": true,
+    "combat_dispatches": 0,
+    "loot_dispatches": 0,
+    "observed_level": 19,
+    "observed_map": 200,
+    "server_clock": "UNVERIFIED",
+    "event_server_build_applicability": "UNVERIFIED",
+    "alternative_quest": "NO_VERIFIED_EXECUTABLE_WORKFLOW",
+    "automation_disabled_after": true
+  },
+  "ui": {
+    "row_owner": 742,
+    "row_current_count": null,
+    "cross_quest_11_of_30_removed": true,
+    "unscoped_target_label_removed": true,
+    "evidence_at_ms": 1797131164362,
+    "visual_check": "Manually inspected final ATFarm and LDPlayer PNGs; QA only"
+  },
+  "restart": {
+    "stage": "after",
+    "observed_at_ms": 1797130834848,
+    "database_access": "read_only",
+    "game_pid": "21143",
+    "checkpoint": {
+      "id": 19,
+      "quest_id": 742,
+      "workflow_version": 3,
+      "captured_at_ms": 1797130442643,
+      "level": 19,
+      "map_id": 200,
+      "state": "NEEDS_ATTENTION"
+    },
+    "objectives": [
+      {
+        "objective_id": "kill-con-do",
+        "current_count": null,
+        "required_count": 10,
+        "source": null
+      }
+    ],
+    "event_recovery": {
+      "pending": true,
+      "event_id": "van-tieu-10-phai",
+      "suspended_quest_id": 742,
+      "safe_since_server_ms": null
+    },
+    "device_enabled": false,
+    "enabled_task_count": 0,
+    "pin_profile": "coexist_autokht_10384",
+    "status": "PASS_CHECKPOINT_RESTART_ONLY",
+    "map_change_live": "NOT_RUN",
+    "relogin_live": "NOT_RUN"
+  },
+  "profile_at_report": {
+    "device_enabled": false,
+    "enabled_task_ids": [
+      "nv-chinhtuyen"
+    ],
+    "note": "UI toggles changed after the controlled trial; preserve the newer operator state"
+  },
+  "unmet_live_acceptance": [
+    "Game 1/10 == RAM 1/10 == UI 1/10",
+    "Game 2/10 == RAM 2/10 == UI 2/10",
+    "Game 10/10 == RAM 10/10 == UI 10/10",
+    "Task742 completion and turn-in ACK",
+    "Next task identity and workflow ACK",
+    "Counter continuity across map change and game relogin",
+    "Progression to Level76"
+  ],
+  "repository_scope": "The workspace already contained extensive tracked and untracked integration. Only directly edited quest/telemetry modules, contracts, tests and sanitized QA artifacts are committed. Other inherited changes remain. The tested integrated workspace is not claimed to be reproducible from this milestone commit alone."
+}

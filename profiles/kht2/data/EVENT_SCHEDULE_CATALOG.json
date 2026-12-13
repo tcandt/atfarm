@@ -28,6 +28,7 @@
       "pk_restrictions": "TRAINING_ONLY_NO_EVENT_FACTION_SELECTION",
       "recovery_cooldown_seconds": 180,
       "return_timeout_seconds": 180,
+      "observation_timeout_seconds": 30,
       "entry_lookahead_seconds": 300,
       "verification_status": "VERIFIED_OFFICIAL",
       "source_evidence": [
