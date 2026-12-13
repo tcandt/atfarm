@@ -1,0 +1,117 @@
+{
+  "status": "OBSERVED_LIVE_NOT_CONTROLLED_SPEEDUP",
+  "baseline": {
+    "source": "qa/verify-event-awareness-20261213/live-safe-return-final.json",
+    "movement_commands": 32,
+    "elapsed_seconds": 69.594
+  },
+  "trials": [
+    {
+      "source": "live-navigation-engine.json",
+      "canonical_binary_sha256": "4e21aec4e9cd5ce8662ba5f4ab8e04a7ed02b2573e96a686d4312cad6e59c742",
+      "controller_isolation": {
+        "oracle_absent": true,
+        "canonical_host_count": 1,
+        "initially_disarmed": true,
+        "combat_validation_enabled": false
+      },
+      "start_map": 205,
+      "end_map": 200,
+      "start_position_mps": {
+        "x": 58150,
+        "y": 98356
+      },
+      "end_position_mps": {
+        "x": 50432,
+        "y": 98048
+      },
+      "elapsed_seconds": 48.617,
+      "movement_commands": 1,
+      "combat_commands": 0,
+      "action_failures": 0,
+      "training_confirmed_all_frames": true,
+      "arrival_observed": true,
+      "stop_reason": "SAFE_MAP_OBSERVED",
+      "controller_disarmed": true,
+      "click_count": null,
+      "replans": null,
+      "cpu_average": null,
+      "cpu_peak": null,
+      "ram_average": null,
+      "ram_peak": null,
+      "unmeasured_metrics_are_null": true
+    },
+    {
+      "source": "live-city-destination.json",
+      "canonical_binary_sha256": "1e2813cc7e926b2d39f8c43e0766cb90383bb1a19f0dd6dabc88f9e864aacc64",
+      "controller_isolation": {
+        "oracle_absent": true,
+        "canonical_host_count": 1,
+        "initially_disarmed": true,
+        "combat_validation_enabled": false
+      },
+      "start_map": 200,
+      "end_map": 200,
+      "start_position_mps": {
+        "x": 50432,
+        "y": 98048
+      },
+      "end_position_mps": {
+        "x": 44852,
+        "y": 90542
+      },
+      "elapsed_seconds": 42.039,
+      "movement_commands": 1,
+      "combat_commands": 0,
+      "action_failures": 0,
+      "training_confirmed_all_frames": true,
+      "arrival_observed": true,
+      "stop_reason": "SAFE_DESTINATION_OBSERVED",
+      "controller_disarmed": true,
+      "click_count": null,
+      "replans": null,
+      "cpu_average": null,
+      "cpu_peak": null,
+      "ram_average": null,
+      "ram_peak": null,
+      "unmeasured_metrics_are_null": true
+    },
+    {
+      "source": "live-resume-final.json",
+      "canonical_binary_sha256": "fd1dbf3da0242d2d9fc08b864e692f1d755fe614b475babaa7f4f1af3839931f",
+      "controller_isolation": {
+        "oracle_absent": true,
+        "canonical_host_count": 1,
+        "initially_disarmed": true,
+        "combat_validation_enabled": false
+      },
+      "start_map": 200,
+      "end_map": 200,
+      "start_position_mps": {
+        "x": 44834,
+        "y": 90358
+      },
+      "end_position_mps": {
+        "x": 44834,
+        "y": 90358
+      },
+      "elapsed_seconds": 2.453,
+      "movement_commands": 0,
+      "combat_commands": 0,
+      "action_failures": 0,
+      "training_confirmed_all_frames": true,
+      "arrival_observed": true,
+      "stop_reason": "SAFE_DESTINATION_OBSERVED",
+      "controller_disarmed": true,
+      "click_count": null,
+      "replans": null,
+      "cpu_average": null,
+      "cpu_peak": null,
+      "ram_average": null,
+      "ram_peak": null,
+      "unmeasured_metrics_are_null": true
+    }
+  ],
+  "comparison_limit": "Different starting positions and arrival scopes; no causal speedup or CPU/RAM claim.",
+  "route_coverage": "One field-to-city leg and one city-anchor leg; each observed once, both arrived. No population success rate."
+}

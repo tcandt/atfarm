@@ -1,0 +1,168 @@
+{
+  "scope": "CANONICAL_ATFARM_BOUNDED_EVENT_RETURN",
+  "status": "OBSERVED_LIVE",
+  "pass_auto_quest": false,
+  "level76_completed": false,
+  "trace": [
+    {
+      "captured_at_ms": 1797126182591,
+      "level": 19,
+      "map_id": 200,
+      "pk_mode": "LUYEN_CONG",
+      "position_mps": {
+        "x": 44834,
+        "y": 90358
+      },
+      "is_moving": false,
+      "quest_safety": null,
+      "main_quest": {
+        "branch_id": "kou-zhun",
+        "checkpoint_saved_at_ms": null,
+        "detail": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+        "execution_ready": false,
+        "next_quest_id": null,
+        "objectives": [
+          {
+            "current": null,
+            "kind": "KILL",
+            "objective_id": "kill-con-do",
+            "required": 10,
+            "source": null,
+            "target_name": "Côn đồ"
+          }
+        ],
+        "observed_at_ms": 1797126182591,
+        "quest_id": 742,
+        "reason_code": "QUEST_OBJECTIVE_UNVERIFIED",
+        "state": "BLOCKED",
+        "title": "Nhiệm vụ Khấu Chuẩn",
+        "workflow_verification": "DRAFT",
+        "workflow_version": 2
+      },
+      "objective_progress": [],
+      "execution_audit": null,
+      "read_latency_ms": 280
+    },
+    {
+      "captured_at_ms": 1797126183012,
+      "level": 19,
+      "map_id": 200,
+      "pk_mode": "LUYEN_CONG",
+      "position_mps": {
+        "x": 44834,
+        "y": 90358
+      },
+      "is_moving": false,
+      "quest_safety": {
+        "acknowledged_mode": "LUYEN_CONG",
+        "alternative_quest_id": null,
+        "blocked_maps": [
+          205,
+          604
+        ],
+        "cooldown_remaining_seconds": null,
+        "desired_mode": "LUYEN_CONG",
+        "event_id": "van-tieu-10-phai",
+        "event_status": "UNKNOWN",
+        "mode_conflict": false,
+        "mode_source": "RAM_PK_MODE",
+        "next_window_server_ms": null,
+        "observed_mode": "LUYEN_CONG",
+        "reason": "SERVER_TIME_UNKNOWN: Chưa đọc được giờ server; chưa thể xác minh 180 giây ở thành.",
+        "requested_mode": null,
+        "safe_maps": [
+          200
+        ],
+        "server_clock_source": null,
+        "state": "RECOVERY_COOLDOWN",
+        "suspended_quest_id": 742
+      },
+      "main_quest": {
+        "branch_id": "kou-zhun",
+        "checkpoint_saved_at_ms": 1797126183012,
+        "detail": "SERVER_TIME_UNKNOWN: Chưa đọc được giờ server; chưa thể xác minh 180 giây ở thành.",
+        "execution_ready": false,
+        "next_quest_id": null,
+        "objectives": [
+          {
+            "current": null,
+            "kind": "KILL",
+            "objective_id": "kill-con-do",
+            "required": 10,
+            "source": null,
+            "target_name": "Côn đồ"
+          }
+        ],
+        "observed_at_ms": 1797126183012,
+        "quest_id": 742,
+        "reason_code": "SERVER_TIME_UNKNOWN",
+        "state": "RECOVERY_COOLDOWN",
+        "title": "Nhiệm vụ Khấu Chuẩn",
+        "workflow_verification": "DRAFT",
+        "workflow_version": 2
+      },
+      "objective_progress": [
+        {
+          "evidence_source": null,
+          "last_confirmed_count": null,
+          "objective_id": "kill-con-do",
+          "objective_type": "KILL",
+          "observed_count": null,
+          "observed_ui_count": null,
+          "quest_id": 742,
+          "required_count": 10,
+          "status": "NOT_READ",
+          "target": "Côn đồ",
+          "unknown_reason": "AUTHORITATIVE_COUNTER_NOT_READ",
+          "updated_at_ms": null
+        },
+        {
+          "evidence_source": "TYPED_MISSION_PROGRESS",
+          "last_confirmed_count": 11,
+          "objective_id": "kill",
+          "objective_type": "KILL",
+          "observed_count": 11,
+          "observed_ui_count": null,
+          "quest_id": 1714,
+          "required_count": 30,
+          "status": "VERIFIED",
+          "target": "Hủ thi",
+          "unknown_reason": null,
+          "updated_at_ms": 1797126183012
+        }
+      ],
+      "execution_audit": {
+        "action_failures": 0,
+        "combat_actions_dispatched": 0,
+        "last_action": null,
+        "last_action_at_ms": null,
+        "last_interact_map_id": null,
+        "last_interact_npc_id": null,
+        "last_interact_npc_name": null,
+        "loot_actions_dispatched": 0,
+        "observed_ticks": 1,
+        "party_actions_dispatched": 0,
+        "premature_loot_before_kill": 0,
+        "verified_monster_events": 0,
+        "walk_actions_dispatched": 0
+      },
+      "read_latency_ms": 121
+    }
+  ],
+  "maximum_seconds": 30,
+  "controller_isolation": {
+    "oracle_absent": true,
+    "canonical_host_count": 1,
+    "initially_disarmed": true,
+    "combat_validation_enabled": false
+  },
+  "canonical_binary_sha256": "fd1dbf3da0242d2d9fc08b864e692f1d755fe614b475babaa7f4f1af3839931f",
+  "pin_profile": "coexist_autokht_10384",
+  "started_at_ms": 1797126180733,
+  "last_statuses": [],
+  "safe_map_ack": 200,
+  "stop_reason": "SAFE_DESTINATION_OBSERVED",
+  "elapsed_seconds": 2.453,
+  "safe_return_verification": "SAFE_MAP_ACK_OBSERVED",
+  "disarmed_after": true
+}

@@ -1,0 +1,2 @@
+PASS: native order/args, movement-only/range guard, kind5 refusal, zero vendor requests.
+PASS: B10 live path option/sequence, moving dedup, MsgSel page/label races, ToggleHorse, ActionPoint, ShortEscape.

@@ -1,0 +1,26 @@
+{
+  "scope": "READ_ONLY_LOCAL_SQLITE_VERIFICATION",
+  "result": "PASS_LIVE_CHECKPOINT",
+  "checkpoint_id": 15,
+  "quest_id": 742,
+  "map_id": 200,
+  "workflow_version": 2,
+  "captured_at_ms": 1797126183012,
+  "checks": {
+    "sqlite_integrity": true,
+    "foreign_keys": true,
+    "quest_identity_matches_trial": true,
+    "map_ack_matches_trial": true,
+    "workflow_version_matches_trial": true,
+    "state_matches_trial": true,
+    "objectives_match_trial": true,
+    "objectives_match_tables": true,
+    "pending_recovery_preserved": true,
+    "suspended_quest_preserved": true,
+    "server_cooldown_not_fabricated": true,
+    "controller_disarmed": true
+  },
+  "evidence": "qa/verify-quest-navigation-20261213/live-resume-final.json",
+  "game_actions": 0,
+  "quest_completion_claimed": false
+}

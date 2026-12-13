@@ -16,6 +16,36 @@ use atfarm_contracts::{
     quest_safety::{EventRecoveryCheckpoint, QuestSafetyTelemetry},
     InstanceUtilityConfig, PkMode, QuestAction, WorldSnapshot,
 };
+use crate::missions::kht2::common::world_navigator::{WorldCatalogs, plan_walk_mps};
+
+fn safe_point(rule: &events::EventRule, map: u32) -> Option<(atfarm_contracts::MpsCoord, u32)> {
+    let destination = rule.safe_destinations.iter().find(|d| d.map_id == map)?;
+    let npc = WorldCatalogs::global().find_npc_on_map(map, &destination.npc_anchor)?;
+    Some((atfarm_contracts::MpsCoord { x: npc.x_mps, y: npc.y_mps },
+        destination.arrival_radius_mps))
+}
+
+fn at_safe_point(rule: &events::EventRule, snapshot: &WorldSnapshot) -> bool {
+    let Some(map) = snapshot.map_id else { return false; };
+    if !rule.safe_maps.contains(&map) { return false; }
+    if rule.safe_destinations.is_empty() { return true; }
+    let Some((target, radius)) = safe_point(rule, map) else { return false; };
+    snapshot.position_mps.is_some_and(|p| {
+        let dx = i64::from(p.x) - i64::from(target.x);
+        let dy = i64::from(p.y) - i64::from(target.y);
+        dx*dx + dy*dy <= i64::from(radius).pow(2)
+    })
+}
+
+fn nearest_safe_map(rule: &events::EventRule, snapshot: &WorldSnapshot) -> Option<u32> {
+    let world = WorldCatalogs::global();
+    rule.safe_maps.iter().copied().filter(|map|
+        rule.safe_destinations.is_empty() || safe_point(rule, *map).is_some())
+        .filter_map(|map| if snapshot.map_id == Some(map) { Some((0, map)) }
+            else { world.find_shortest_path_for_snapshot(snapshot, map, true, &[])
+                .map(|(cost, _)| (cost, map)) })
+        .min().map(|(_, map)| map)
+}
 
 #[cfg(test)]
 mod tests {
@@ -30,6 +60,11 @@ mod tests {
         s.pending_mission_progress = vec![742];
         s.main_quest = crate::goals::main_quest::execution::observe(&s);
         s
+    }
+
+    fn enter_safe_point(s: &mut WorldSnapshot) {
+        s.map_id = Some(200);
+        s.position_mps = safe_point(&EventCatalog::global().events[0], 200).map(|(p, _)| p);
     }
 
     #[test]
@@ -54,7 +89,7 @@ mod tests {
         let c = catalog();
         clock(&mut s, "2026-12-12T09:00:00+07:00");
         session.observe_catalog(&mut s, &c);
-        s.map_id = Some(200);
+        enter_safe_point(&mut s);
         session.observe_catalog(&mut s, &c);
         assert_eq!(s.quest_safety.as_ref().unwrap().cooldown_remaining_seconds, Some(180));
         s.captured_at_ms += 179_000;
@@ -91,7 +126,7 @@ mod tests {
         let mut session = EventSafetySession::default();
         session.observe(&mut s);
         assert!(session.checkpoint.pending);
-        s.map_id = Some(200);
+        enter_safe_point(&mut s);
         session.observe(&mut s);
         assert_eq!(s.quest_safety.as_ref().unwrap().state, "RECOVERY_COOLDOWN");
         assert_eq!(s.quest_safety.as_ref().unwrap().cooldown_remaining_seconds, None);
@@ -115,7 +150,7 @@ mod tests {
         let c = catalog();
         clock(&mut s, "2026-12-12T09:00:00+07:00");
         session.observe_catalog(&mut s, &c);
-        s.map_id = Some(200);
+        enter_safe_point(&mut s);
         session.observe_catalog(&mut s, &c);
         s.server_clock = None;
         session.observe_catalog(&mut s, &c);
@@ -159,11 +194,57 @@ mod tests {
                     if reason_code == "EVENT_SAFE_RETURN_TIMEOUT"));
             assert!(session.checkpoint.pending);
         }
-        s.map_id = Some(200);
+        enter_safe_point(&mut s);
         session.observe(&mut s);
         assert_eq!(session.return_started_at_ms, None);
         assert!(matches!(session.plan(&s, &Default::default()),
             Some(StepPlan::WaitObserving { .. })));
+    }
+
+    #[test]
+    fn city_portal_ack_does_not_replace_safe_destination_arrival() {
+        let mut s = field();
+        s.device_id = "safe-city-anchor".into();
+        let mut session = EventSafetySession::default();
+        session.observe(&mut s);
+        s.map_id = Some(200);
+        s.position_mps = Some(atfarm_contracts::MpsCoord { x: 50432, y: 98048 });
+        session.observe(&mut s);
+        assert_eq!(s.quest_safety.as_ref().unwrap().state, "RETURNING_TO_SAFETY");
+        assert_eq!(session.checkpoint.safe_since_server_ms, None);
+        let Some(StepPlan::Execute(action @ QuestAction::NativeNavigateToMps { map_id: 200, .. }))
+            = session.plan(&s, &Default::default()) else { panic!("one city destination"); };
+        crate::missions::kht2::common::world_navigator::observe_walk_dispatch(&s, &action);
+        s.captured_at_ms += 200;
+        assert!(matches!(session.plan(&s, &Default::default()), Some(StepPlan::WaitObserving { .. })));
+        enter_safe_point(&mut s);
+        session.observe(&mut s);
+        assert_eq!(s.quest_safety.as_ref().unwrap().state, "RECOVERY_COOLDOWN");
+        let mut rule = EventCatalog::global().events[0].clone();
+        rule.safe_maps.insert(0, 999_999);
+        assert_eq!(nearest_safe_map(&rule, &s), Some(200));
+        crate::missions::kht2::common::world_navigator::reset_terrain_navigation_session(&s.device_id);
+    }
+
+    #[test]
+    fn resumed_recovery_rebinds_only_fresh_supported_quest_identity() {
+        let mut s = field();
+        let mut original = EventSafetySession::default();
+        original.observe(&mut s);
+        let checkpoint = original.checkpoint;
+        enter_safe_point(&mut s);
+        let mut resumed = EventSafetySession::restore(checkpoint.clone());
+        resumed.observe(&mut s);
+        assert_eq!(resumed.checkpoint.suspended_quest_id, Some(742));
+        assert_eq!(resumed.checkpoint.safe_since_server_ms, None);
+        assert_eq!(s.quest_safety.as_ref().unwrap().suspended_quest_id, Some(742));
+        s.pending_mission_progress.clear();
+        s.active_missions.clear();
+        s.task_sources.clear();
+        s.main_quest = None;
+        let mut unknown_character = EventSafetySession::restore(checkpoint);
+        unknown_character.observe(&mut s);
+        assert_eq!(unknown_character.checkpoint.suspended_quest_id, None);
     }
 }
 
@@ -213,13 +294,20 @@ impl EventSafetySession {
             self.checkpoint.suspended_quest_id = snapshot.main_quest.as_ref().map(|q| q.quest_id)
                 .or_else(|| snapshot.active_missions.first().map(|m| m.mission_id));
         }
+        // A restored character must bind its pending recovery to fresh quest identity.
+        if self.checkpoint.pending && self.checkpoint.suspended_quest_id.is_none()
+            && snapshot.sha256_verified && snapshot.integrity_ok
+        {
+            self.checkpoint.suspended_quest_id =
+                crate::goals::main_quest::execution::observe(snapshot).map(|q| q.quest_id);
+        }
         let rule = self.checkpoint.event_id.as_ref().and_then(|id| catalog.events.iter().find(|r| &r.event_id == id))
             .or_else(|| catalog.events.first()).expect("catalog validated");
         let evaluation = events::evaluate(rule, snapshot);
         let safe = snapshot.sha256_verified && snapshot.integrity_ok
             && snapshot.screen == atfarm_contracts::ScreenState::InGame
             && !snapshot.is_dead && !snapshot.is_revive_modal_open
-            && snapshot.map_id.is_some_and(|map| rule.safe_maps.contains(&map));
+            && at_safe_point(rule, snapshot);
         let now = events::server_now(snapshot);
         let mut remaining = None;
         if self.checkpoint.pending {
@@ -314,12 +402,21 @@ impl EventSafetySession {
                     detail: "Chưa có ACK về thành trong thời hạn; lưu checkpoint và dừng điều khiển để kiểm tra tuyến.".into(),
                 });
             }
-            let Some(map) = telemetry.safe_maps.first() else {
+            let Some(map) = nearest_safe_map(rule, snapshot) else {
                 return Some(StepPlan::EscalateUnknown {
                     reason_code: "EVENT_SAFE_MAP_UNKNOWN".into(), detail: telemetry.reason.clone(),
                 });
             };
-            return Some(match crate::game_api::nav::move_to(snapshot, *map, "Xa phu", None, Some(util)) {
+            if snapshot.map_id == Some(map) {
+                let Some((target, _)) = safe_point(rule, map) else {
+                    return Some(StepPlan::EscalateUnknown {
+                        reason_code: "EVENT_SAFE_DESTINATION_UNKNOWN".into(),
+                        detail: "Thiếu điểm đến trong thành có nguồn catalog.".into(),
+                    });
+                };
+                return Some(plan_walk_mps(snapshot, target));
+            }
+            return Some(match crate::game_api::nav::move_to(snapshot, map, "Xa phu", None, Some(util)) {
                 crate::game_api::nav::NavOutcome::Plan(plan) => plan,
                 crate::game_api::nav::NavOutcome::ArrivedDialogOpen(_) => StepPlan::WaitObserving {
                     reason: "Chờ RAM xác nhận bản đồ an toàn".into(), wait_ms: 200,

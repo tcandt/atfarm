@@ -1,0 +1,475 @@
+   Compiling atfarm-task-engine v0.1.0 (C:\Users\TINH-NGUYEN\Downloads\ATFarm\crates\task-engine)
+   Compiling atfarm-runtime v0.1.0 (C:\Users\TINH-NGUYEN\Downloads\ATFarm\crates\runtime)
+   Compiling atfarm-desktop-host v0.1.0 (C:\Users\TINH-NGUYEN\Downloads\ATFarm\apps\desktop\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 40.01s
+     Running unittests src\lib.rs (target\debug\deps\atfarm_capture-a55d13553f527ea1.exe)
+
+running 1 test
+test tests::test_decode_and_freshness_and_quota_atf_10_01_to_10_05 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\lib.rs (target\debug\deps\atfarm_contracts-18af54594a0bed18.exe)
+
+running 4 tests
+test tests::test_utility_settings_validation_atf_v5_19 ... ok
+test game_state::b10_pin_tests::u182_two_pin_profiles_require_explicit_selection_and_reject_unknown_hashes ... ok
+test game_state::b10_pin_tests::u183_explicit_pin_selection_accepts_only_authorized_profiles ... ok
+test tests::test_window_clamping_offscreen_atf_01_01 ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\atfarm_desktop_host-0280f35713901d88.exe)
+
+running 3 tests
+test ldplayer::tests::fix1_window_arrange_never_upscales_and_preserves_aspect_ratio ... ok
+test ldplayer::tests::u187_app_placement_preserves_negative_monitor_origin_and_outer_width ... ok
+test ldplayer::tests::u01_parse_list2_handles_commas_empty_lines_and_utf8 ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\atfarm-917ca25486016c13.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\benchmark.rs (target\debug\deps\atfarm_benchmark-48906417f88089ec.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\atfarm_device_adb-5c09eef67bb2f037.exe)
+
+running 7 tests
+test process_mem::tests::test_parse_sha256_and_hex_decode ... ok
+test process_mem::tests::u14_dynamic_va_calculation_isolated_across_devices ... ok
+test process_mem::tests::u12_parse_proc_maps_extracts_offset_zero_base_and_split_path ... ok
+test tests::test_identity_revalidation_atf_08_04 ... ok
+test process_mem::tests::u150_native_padding_preserves_exact_read_protocol ... ok
+test tests::test_scoped_command_and_status_parser_atf_08_02_atf_08_03 ... ok
+test tests::test_endpoint_parse_atf_07_01_and_network_exposure_atf_22_03 ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\atfarm_diagnostics-44f950a4004681ff.exe)
+
+running 4 tests
+test tests::test_redaction_and_sequence_gap_and_retention_atf_21_01_to_21_05 ... ok
+test forensic_pack::tests::u34_forensic_pack_strips_windows_verbatim_prefix ... ok
+test forensic_pack::tests::test_forensic_pack_write_and_rotation_limits ... ok
+test device_log_hub::tests::u08_device_log_hub_isolation_dedup_and_rotation ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running unittests src\lib.rs (target\debug\deps\atfarm_observations-e89e2c90c2d72ff6.exe)
+
+running 3 tests
+test tests::test_selector_ambiguity_atf_13_02 ... ok
+test tests::test_level_and_gold_parsing_and_precision_atf_12_01_atf_v5_05_atf_v5_09 ... ok
+test tests::test_total_gold_coverage_and_numeric_sort_atf_v5_06_atf_v5_07_atf_v5_08 ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\atfarm_runtime-cabcbb6ceb955a7d.exe)
+
+running 43 tests
+test memory_provider::tests::u106_runtime_tcvn3_decode_muoi_doc_exact_diacritics ... ok
+test memory_provider::tests::u65_death_modal_accepts_hp_one_only_with_verified_death_style ... ok
+test memory_provider::tests::u29_resolve_pointer_chain_32bit_fail_closed_and_multilevel ... ok
+test memory_provider::tests::u184_msgsel_vector_reads_short_and_long_strings_and_rejects_bad_stride ... ok
+test memory_provider::tests::u65_msgsel_verified_visibility_keeps_dialog_live ... ok
+test memory_provider::tests::u88_tcvn3_decode_ma_hau_and_lv13_to_lv98_exp_threshold ... ok
+test memory_provider::tests::unmapped_pk_values_are_unknown_not_invented_peace ... ok
+test readers::tests::u143_task_source_and_killer_condition_vptr_parsing ... ok
+test memory_provider::tests::u65_msgsel_stale_count_and_options_are_not_a_live_dialog ... ok
+test readers::tests::u144_city_players_are_the_nearest_twelve_across_the_loaded_pool ... ok
+test readers::tests::u144_npc_kind_filter_uses_d4_not_legacy_71_and_excludes_kind10_ambient ... ok
+test readers::tests::u147_skill_list_base_level_and_team_trade_read_only_snapshots ... ok
+test readers::tests::u157_hunting_inventory_stack_receipts_expire_inside_post_kill_window ... ok
+test game_attach::tests::u13_sha256_pinning_gate_fail_closed_blocks_mission_hook ... ok
+test game_attach::tests::u188_stock_profile_rejects_coexist_hash_with_actionable_profile_hint ... ok
+test readers::tests::u150_preserved_live_hp_mp_and_coordinate_chains ... ok
+test readers::tests::u159_native_active_skill_is_distinct_from_bar_shortcut_and_requires_level ... ok
+test readers::tests::u158_terrain_retries_fresh_reads_and_retains_unknown_on_persistent_failure ... ok
+test game_attach::tests::pin_selection_survives_reload_and_overrides_session_default ... ok
+test game_attach::tests::u17_game_crash_watchdog_restarts_up_to_3_times_then_needs_attention ... ok
+test game_attach::tests::u108_cold_restart_and_auto_relogin_after_3_failures ... ok
+test game_attach::tests::u16_auth_flow_safety_guards_duplicate_login_retry_cap_and_no_password_log ... ok
+test game_attach::tests::u15_auth_flow_fsm_happy_path_reaches_in_game_and_hands_off ... ok
+test readers::tests::u163_combat_frame_retries_transport_and_retains_verified_normal_fallback ... ok
+test game_attach::tests::u190_per_device_pin_stays_fail_closed_for_other_hash_and_unknown_profile ... ok
+test memory_provider::tests::u126_runtime_primary_target_prefers_sumon_over_life_skill_and_mount_bit ... ok
+test tests::test_checkbox_order_independence_and_no_manual_start_atf_v5_11_atf_v5_12 ... ok
+test game_attach::tests::u18_pause_sla_under_500ms_during_launch_and_auth_flow ... ok
+test tests::test_focus_vs_arm_and_partial_bulk_select_atf_v5_04_atf_v5_20 ... ok
+test tests::test_uncheck_cancellation_and_one_shot_no_repeat_atf_v5_13_atf_v5_14_atf_v5_17 ... ok
+test reconciler::tests::pin_selection_persists_both_choices_and_isolates_devices ... ok
+test reconciler::tests::u09_disable_offline_device_keeps_offline_and_emits_zero_warn ... ok
+test game_attach::tests::pin_selection_rejects_corrupt_configuration_before_reading_memory ... ok
+test readers::tests::u143_root_lifecycle_pin_capacity_and_large_read_fail_closed ... ok
+test reconciler::tests::u05_pause_sla_and_cancellation ... ok
+test reconciler::tests::u148_running_state_tracks_live_engine_and_pause ... ok
+test memory_provider::tests::u64_runtime_target_prefers_active_mission_catalog_over_stale_sumon_event ... ok
+test reconciler::tests::u04_should_run_both_directions ... ok
+test reconciler::tests::u11_vbox_com_hang_warning_emits_once_after_threshold ... ok
+test reconciler::tests::u06_rapid_toggle_race_condition ... ok
+test reconciler::tests::u07_staggered_boot_semaphore ... ok
+test game_attach::tests::u189_per_device_coexist_selection_passes_sha_gate_without_env ... ok
+test reconciler::tests::u10_dynamic_gate_timeout_message_reflects_config ... ok
+
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.32s
+
+     Running unittests src\lib.rs (target\debug\deps\atfarm_store-c9353055708aa1ba.exe)
+
+running 9 tests
+test quest_execution::tests::checkpoint_is_atomic_idempotent_and_reconciles_sessions ... ok
+test tests::test_task_config_revision_conflict_atf_20_03 ... ok
+test account_store::tests::test_account_store_redacts_password_in_debug_and_display ... ok
+test tests::test_checkpoint_idempotent_commit_and_evidence_traversal_atf_20_04_atf_20_05 ... ok
+test instance_store::tests::u03_per_account_isolation ... ok
+test quest_execution::tests::event_checkpoint_survives_reopen_and_isolates_devices ... ok
+test instance_store::tests::u02_atomic_store_and_backup_recovery ... ok
+test tests::test_device_persistence_and_restart_disarm_atf_20_01_atf_v5_16 ... ok
+test quest_execution::tests::migration_preserves_wal_data_and_produces_readable_backup ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running unittests src\lib.rs (target\debug\deps\atfarm_task_engine-38e0c20070278ff9.exe)
+
+running 250 tests
+test auto_ai::b10_tests::u186_walk_dispatch_accepts_engine_receipt_but_refuses_wrong_opcode_or_thread ... ok
+test action_driver::tests::u30_scale_normalized_coords_from_960x540_to_any_resolution ... ok
+test auto_ai::b10_tests::u193_terrain_escapes_shared_npc_source_cell_but_still_blocks_second_occupancy ... ok
+test auto_ai::b8_tests::u168_map_change_settler_resets_and_bounds_scene_wait ... ok
+test auto_ai::b10_tests::u195_low_hp_uses_level_suitable_potion_and_skips_when_unavailable_to_keep_fighting ... ok
+test auto_ai::b8_tests::u170_crowded_npc_kind_five_never_dispatches_or_taps ... ok
+test auto_ai::b10_tests::u191_terrain_find_path_avoids_blocked_engine_aligned_endpoint ... ok
+test auto_ai::b10_tests::u185_coexist_capabilities_require_verified_session_and_keep_extended_locks ... ok
+test auto_ai::b9_tests::u174_party_only_shares_task_gaps_with_known_training_clients ... ok
+test auto_ai::b10_tests::u183_f11_task_lookup_corroborates_names_without_unlocking_malformed_stage ... ok
+test auto_ai::b9_tests::u178_transition_frame_retries_three_fresh_ticks_then_fails_closed ... ok
+test auto_ai::b10_tests::u194_wall_corner_escapes_cleanly_and_return_runs_on_foot_when_attacked_then_remounts ... ok
+test auto_ai::b8_tests::u166_three_button_sumon_accept_teleport_and_retry_lifecycle ... ok
+test auto_ai::event_safety::tests::city_portal_ack_does_not_replace_safe_destination_arrival ... ok
+test auto_ai::b10_tests::u181_three_option_dialog_requires_coherent_vector_and_whitelisted_teleport ... ok
+test auto_ai::event_safety::tests::disconnect_restart_and_unknown_time_cannot_skip_safe_residence ... ok
+test auto_ai::event_safety::tests::event_starts_in_field_saves_quest_and_blocks_combat ... ok
+test auto_ai::event_safety::tests::clock_gap_restarts_cooldown_and_new_event_retires_old_mode_request ... ok
+test auto_ai::event_safety::tests::safe_return_deadline_stops_without_map_ack_and_survives_movement ... ok
+test auto_ai::event_safety::tests::safe_arrival_waits_180_seconds_one_mode_request_ack_and_event_end ... ok
+test auto_ai::loop_runner::tests::spec09_repeated_portal_combat_and_loot_actions_do_not_trip_ui_oscillation ... ok
+test auto_ai::b8_tests::u167_packed_ktask_progress_and_map_change_never_zero_one ... ok
+test auto_ai::b9_tests::u171_native_combat_movement_only_approaches_catalog_before_cast ... ok
+test auto_ai::b9_tests::u223_confirmed_death_opens_loot_even_before_mission_credit_arrives ... ok
+test auto_ai::b9_tests::u175_confirmed_dead_target_loot_precedes_movement_only_recovery ... ok
+test auto_ai::b8_tests::u169_exact_quest_target_ignores_nearer_ret ... ok
+test auto_ai::loop_runner::tests::u23_death_recovery_and_anti_death_loop ... ok
+test auto_ai::loop_runner::tests::u22_interrupt_guards_g1_g3_g4_push_pop_context ... ok
+test auto_ai::loop_runner::tests::u25_spatial_stuck_4_levels_and_state_oscillation_detection ... ok
+test auto_ai::b10_tests::u192_exact_monster_name_rejects_ho_for_liep_ho_and_mounts_mid_travel ... ok
+test auto_ai::b9_tests::u222_locked_target_recovery_uses_mission_id_instead_of_map_id ... ok
+test auto_ai::loop_runner::tests::u28_spec01_spec02_contract_compatibility_sanity ... ok
+test auto_ai::b10_tests::u189_sumon_cross_map_mounts_horse_then_dispatches_native_action_point ... ok
+test auto_ai::b9_tests::u172_official_target_never_excluded_and_dirty_book_repairs_on_load ... ok
+test auto_ai::loop_runner::tests::main_objectives_checkpoint_precedes_unknown_exit_without_game_actions ... ok
+test auto_ai::b10_tests::u180_engine_endpoint_preserves_floor_and_worker_uses_dynamic_option ... ok
+test auto_ai::b9_tests::u173_shipped_worker_reproduces_wrong_vendor_opcode_without_vendor_calls ... ok
+test auto_ai::b9_tests::u177_pickup_burst_despawn_clears_native_object_chase_without_nearest_fallback ... ok
+test auto_ai::loop_runner::tests::u19_progress_probe_already_done_marks_done_zero_actions_and_advances ... ok
+test core::tests::u145_repair_price_quote_matches_native_formula_and_overflow_safe ... ok
+test core::tests::u144_exact_live_npc_resolves_map100_collision_and_missing_target_stays_closed ... ok
+test core::tests::u146_final_dispatch_rejects_unknown_terrain_before_driver ... ok
+test auto_ai::loop_runner::tests::u20_level_gate_handoff_between_main_and_side_quest ... ok
+test core::tests::u146_terrain_grid_triangle_shapes_and_occupancy_lookup ... ok
+test auto_ai::loop_runner::tests::u204_unknown_dialog_dispatch_stops_on_first_rejection ... ok
+test auto_ai::loop_runner::tests::u24_network_recovery_backoff_jitter_and_duplicate_login_guard ... ok
+test auto_ai::loop_runner::tests::u27_pause_sla_under_500ms_during_quest_engine_loop ... ok
+test core::tests::u149_exact_dw_id_interact_dispatch_removes_invalid_entry ... ok
+test core::tests::u148_six_tier_arbitrator_and_capability_registry_fail_closed ... ok
+test core::tests::u146_legacy_recovery_waypoints_still_require_ram_clearance ... ok
+test core::tests::u148_live_lock_survives_other_damage_and_large_chase_distance ... ok
+test data_kb::events::tests::final_dispatch_cannot_bypass_event_routes_with_hyperlinks_or_teleports ... ok
+test core::tests::u152_native_walk_wire_preserves_checked_mps_endpoint_and_rejects_overflow ... ok
+test data_kb::events::tests::catalog_rejects_overlap_untrusted_pk_policy_and_invalid_time ... ok
+test data_kb::events::tests::affected_destination_and_transit_are_blocked_but_safe_exit_remains ... ok
+test data_kb::events::tests::weekend_windows_timezone_and_half_open_boundaries ... ok
+test data_kb::events::tests::missing_stale_future_or_wrong_server_clock_never_grants_clearance ... ok
+test data_kb::objectives::tests::character_switch_drops_cached_confirmations ... ok
+test data_kb::objectives::tests::different_quest_objective_target_and_requirement_never_share_progress ... ok
+test data_kb::objectives::tests::exact_killer_and_packed_counter_disagreement_blocks_the_same_task ... ok
+test data_kb::objectives::tests::npc_support_quest_never_becomes_a_sumon_kill_objective ... ok
+test data_kb::objectives::tests::same_name_two_objectives_and_collection_remain_independent ... ok
+test data_kb::objectives::tests::ui_observation_and_attack_dispatch_never_grant_counter_authority ... ok
+test data_kb::objectives::tests::unknown_zero_one_complete_stale_and_conflict_are_distinct ... ok
+test data_kb::prerequisites::tests::item_counts_require_complete_fresh_bag_and_count_stacks_only_in_bag ... ok
+test data_kb::prerequisites::tests::unknown_unlock_is_not_inferred_from_kill_credit_or_level ... ok
+test data_kb::quest_targets::tests::correction_is_scoped_and_does_not_claim_live_verification ... ok
+test data_kb::quest_dialogs::tests::reviewed_quest_entry_requires_exact_context_and_never_approves_next_page ... ok
+test core::tests::u146_loaded_waypoint_routes_around_wall_and_never_dispatches_unknown_goal ... ok
+test game_api::dialog::tests::u207_low_budget_return_planner_and_native_bind_choose_same_envoy_label ... ok
+test game_api::dialog::tests::u209_sumon_turnin_defers_retained_envoy_menu_to_navigation ... ok
+test game_api::dialog::tests::u208_envoy_menu_retained_after_map_ack_has_exact_native_dismissal ... ok
+test game_api::dialog::tests::u205_envoy_return_requires_exact_speaker_source_and_own_sect ... ok
+test core::terrain_tests::u162_portal_crossing_requires_real_cell_step_with_final_terrain_guard ... ok
+test game_api::dialog::tests::u210_catalog_master_entry_label_requires_own_master_and_map ... ok
+test game_api::dialog::tests::incomplete_master_page_only_allows_continue_hunt_with_matching_progress ... ok
+test game_api::dialog::tests::unfinished_hunt_keeps_envoy_master_fallback_after_session_restart ... ok
+test game_api::item_acquisition::tests::purchase_is_bounded_and_ack_needs_fresh_item_and_cash ... ok
+test game_api::item_acquisition::tests::unknown_supplier_never_travels_and_timeout_never_buys_again ... ok
+test game_api::dialog::tests::u213_sumon_phase_and_daily_stop_preserve_native_contract ... ok
+test game_api::dialog::tests::u212_sumon_rejects_wrong_context_paid_labels_and_stale_page_before_dispatch ... ok
+test game_api::training_mode_tests::combat_and_mode_changes_preserve_training_only_policy ... ok
+test goals::main_quest::combat_validation::tests::budget_and_session_change_latch_stop_until_new_controller_session ... ok
+test goals::main_quest::combat_validation::tests::explicit_validation_preserves_unknown_count_and_draft_status ... ok
+test goals::main_quest::combat_validation::tests::missing_wrong_version_expired_or_overlong_lease_cannot_run ... ok
+test goals::main_quest::combat_validation::tests::validation_target_does_not_inherit_sumon_and_stale_state_cannot_authorize ... ok
+test game_api::dialog::tests::u211_sumon_two_round_dialog_cycle_reaches_native_bridge_on_every_page ... ok
+test goals::main_quest::execution::tests::counter_binding_requires_one_exact_condition_and_trusted_snapshot ... ok
+test goals::main_quest::execution::tests::independent_objectives_never_use_fallback_or_ui_stage_as_kill_count ... ok
+test goals::main_quest::execution::tests::catalog_rejects_duplicate_ids_and_unproved_executor_enablement ... ok
+test goals::main_quest::execution::tests::next_observed_quest_keeps_unknown_kills_separate_from_legacy_progress ... ok
+test goals::main_quest::execution::tests::pending_task_is_still_owned_after_provider_removes_fake_progress ... ok
+test goals::main_quest::execution::tests::stale_partial_or_equipped_inventory_cannot_satisfy_collection ... ok
+test goals::sumon::daily::tests::daily_limit_unknown_restart_and_active_tenth ... ok
+test goals::sumon::workflow::tests::acceptance_timeout_never_repeats_click_and_reconnect_clears_pending ... ok
+test goals::sumon::workflow::tests::reward_requires_bound_disappearance_counter_and_contribution_ack ... ok
+test goals::sumon::workflow::tests::telemetry_destination_tracks_hunt_then_return_without_fabricating_unknown_map ... ok
+test game_api::dialog::tests::u218_reviewed_sect_exits_reach_native_bridge_and_reject_wrong_context ... ok
+test game_api::dialog::tests::u206_envoy_rule_applies_to_catalog_routes_without_map_specific_fallback ... ok
+test missions::kht2::common::combat_and_loot::u200_pool_absence_and_read_errors_never_open_post_kill_loot ... ok
+test missions::kht2::common::combat_and_loot::u201_exact_mps_search_range_and_anchor_reject_stale_candidates ... ok
+test missions::kht2::common::combat_and_loot::u203_native_rejection_reacquires_without_loot_and_bounds_same_identity ... ok
+test core::terrain_tests::u156_terrain_astar_escapes_concave_wall_and_map327_local_minimum ... ok
+test missions::kht2::common::combat_readiness::tests::u160_b5_passive_bound_target_recovers_native_weapon_normal_skill ... ok
+test core::terrain_tests::u158_fine_mps_dispatch_guard_and_navigation_timeout_remain_fail_closed ... ok
+test missions::kht2::common::combat_and_loot::repeated_observed_deaths_without_credit_stop_and_progress_resets_bound ... ok
+test missions::kht2::common::combat_and_loot::u179_hp_stagnation_skips_only_dwid_without_credit_or_loot ... ok
+test missions::kht2::common::loot_collector::tests::u214_pickup_observes_exact_chase_before_retry_and_never_switches_to_closer_drop ... ok
+test missions::kht2::common::loot_collector::tests::u215_pickup_despawn_map_change_and_absolute_timeout_release_the_exact_lease ... ok
+test missions::kht2::common::loot_collector::tests::u217_completed_hunt_drains_finite_drops_then_returns_despite_new_foreign_drops ... ok
+test missions::kht2::common::loot_collector::tests::u221_foreign_drops_cannot_starve_an_incomplete_hunt ... ok
+test missions::kht2::common::native_bridge::tests::encodes_tcvn3_action_point_and_rejects_script_injection ... ok
+test missions::kht2::common::native_bridge::tests::resolves_repo_venv_before_system_python ... ok
+test missions::kht2::common::plugin_bootstrap::u202_bind_requires_exact_readback_and_stops_after_three_attempts ... ok
+test missions::kht2::common::weapon_manager::sell_policy_tests::u220_weapon_maintenance_respects_shared_sale_protections ... ok
+test auto_ai::b9_tests::u176_occupied_field_endpoint_cannot_be_repulsed_by_repeated_trail ... ok
+test missions::kht2::common::world_navigator::tests::movement_stall_watchdog_resets_on_motion_start_and_position_change ... ok
+test missions::kht2::common::combat_readiness::tests::u163_cleared_context_uses_coherent_target_and_normal_radius_fail_closed ... ok
+test missions::kht2::common::world_navigator::tests::route_budget_reserves_all_paid_legs_and_never_substitutes_premium_gold ... ok
+test missions::kht2::common::world_navigator::tests::u165_exact_npc_range_survives_native_arrival_across_display_cell_boundary ... ok
+test core::terrain_tests::u164_b6_portal_replay_crosses_trigger_and_requires_map_ack ... ok
+test missions::kht2::tests::u100_sumon_stop_closes_dialog_and_lv15_fallback ... ok
+test missions::kht2::tests::u101_xaphu_fee_cutoff_at_lv15_and_manual_walk ... ok
+test auto_ai::loop_runner::tests::u21_per_account_config_isolation_in_parallel_workers ... ok
+test missions::kht2::tests::u103_fast_dialog_pipeline_pacing ... ok
+test missions::kht2::common::loot_collector::tests::u219_unreachable_drop_approach_times_out_before_native_pickup_and_releases_return ... ok
+test missions::kht2::tests::u105_auto_dismiss_map_and_bag_overlays_and_zero_blind_tap ... ok
+test missions::kht2::tests::u106_muoi_doc_decode_and_target_match ... ok
+test missions::kht2::tests::u107_no_accidental_sumon_cancel_and_forbidden_keywords ... ok
+test missions::kht2::tests::u109_disconnect_and_sumon_cancel_per_device_isolation_and_regression ... ok
+test core::terrain_tests::u216_short_escape_never_lands_in_occupied_source_or_bypasses_aligned_endpoint ... ok
+test missions::kht2::tests::u111_sticky_target_survives_one_tick_drop_and_potion_guard ... ok
+test missions::kht2::tests::u112_zero_vendor_closed_spam_and_player_stall_filter ... ok
+test missions::kht2::tests::u113_spec20_regression_preserves_quest_first_overlays_and_fast_dialog ... ok
+test missions::kht2::tests::u114_atomic_weapon_sell_rebuy_and_empty_slot_recovery ... ok
+test missions::kht2::tests::u115_bag_auto_sell_filter_and_auto_sort ... ok
+test missions::kht2::tests::u116_per_device_custom_stat_allocation_and_level_up_caps ... ok
+test missions::kht2::tests::u117_ram_verified_side_quest_30_of_30_and_stop_first_policy ... ok
+test missions::kht2::tests::u118_spec21_regression_preserves_u01_to_u113_sticky_lock_and_zero_vendor_spam ... ok
+test missions::kht2::common::combat_readiness::tests::u200_stale_discovery_releases_without_death_credit_loot_or_stale_reselection ... ok
+test missions::kht2::tests::u102_escape_paid_xaphu_dialog_when_broke ... ok
+test core::tests::u151_medicine_shop_npc_behind_counter_approaches_nearest_walkable_and_circuit_breaks ... ok
+test missions::kht2::tests::u110_strict_sticky_target_lock_ignores_closer_mob ... ok
+test missions::kht2::tests::u122_spec22_regression_preserves_u01_to_u118 ... ok
+test missions::kht2::common::world_navigator::tests::u224_native_attack_ack_retires_the_old_walk_watchdog ... ok
+test game_api::nav::destination_tests::client_destination_retries_only_after_stall_and_has_total_deadline ... ok
+test missions::kht2::tests::u126_strict_quest_target_rejects_red_aggro_mob_and_heals_under_50_pct ... ok
+test missions::kht2::tests::u127_spec23_regression_preserves_routes_and_clean_spawns ... ok
+test missions::kht2::tests::u120_persistent_monster_spawn_save_and_direct_routing ... ok
+test missions::kht2::tests::u128_sumon_turnin_and_immediate_reaccept_chain_loop ... ok
+test missions::kht2::tests::u130_exact_npc_id_target_no_ui_lock_hijack_and_finish_until_zero_hp ... ok
+test missions::kht2::common::world_navigator::tests::cached_waypoint_and_dispatch_lease_preserve_fresh_segment_guards ... ok
+test missions::kht2::tests::u129_post_kill_auto_loot_runs_before_next_target_and_blacklists_after_2_fails ... ok
+test missions::kht2::tests::u123_deterministic_dismount_only_when_mounted ... ok
+test missions::kht2::tests::u119_unwalkable_target_recovery_escapes_blocked_coord ... ok
+test missions::kht2::tests::u125_post_kill_auto_loot_all_indiscriminate ... ok
+test missions::kht2::tests::u132_spec24_regression_preserves_u01_to_u127_and_live_task_summary ... ok
+test missions::kht2::tests::u33_side_quest_runner_loads_catalog_and_isolates_skipped_quests ... ok
+test missions::kht2::tests::u121_boss_risk_avoidance_selects_clean_spawn_spot ... ok
+test missions::kht2::tests::u38_zero_ui_levelup_and_per_account_stat_allocation_zero_status_tab_actions ... ok
+test missions::kht2::tests::u39_social_party_zero_click_filters_kind5_rotates_on_timeout_and_returns_to_datau ... ok
+test missions::kht2::tests::u36_static_check_zero_ocr_or_opencv_in_runtime_manifests ... ok
+test missions::kht2::tests::u40_social_party_v2_apply_first_10_attempts_then_wave_invite_with_early_exit ... ok
+test missions::kht2::tests::u32_sect_registry_covers_all_10_sects_and_21_branches_with_fail_closed_missing_config ... ok
+test auto_ai::loop_runner::tests::u26_unknown_state_5_layers_zero_blind_clicks_and_forensic_rotation ... ok
+test missions::kht2::tests::u31_modular_main_quest_stages_load_cleanly_without_duplicate_mission_ids ... ok
+test missions::kht2::tests::u43_vodang_ram_item_check_event_driven_speed_and_zero_tab_gear_skill ... ok
+test missions::kht2::tests::u46_sumon_daily_and_mobile_side_quests_fail_closed_zero_blind_clicks ... ok
+test missions::kht2::tests::u44_npc_quiz_160_entries_and_auto_relogin_recovery_contract ... ok
+test missions::kht2::tests::u42_npc_quiz_solver_shuffle_proof_seamless_transition_and_fail_closed_unknown ... ok
+test missions::kht2::tests::u50_utility_extensions_parsing_and_native_verify_effects ... ok
+test missions::kht2::tests::u51_autokht2_defaults_and_sect_weapons_22_branches ... ok
+test missions::kht2::tests::u52_weapon_guard_equips_from_bag_or_buys_at_weapon_shop ... ok
+test missions::kht2::tests::u37_core_ram_ktask_probe_evaluates_not_started_in_progress_done_with_empty_ui_missions ... ok
+test missions::kht2::tests::u54_native_bridge_wire_protocol_and_verify_effects_spec07 ... ok
+test missions::kht2::tests::u55_zero_popup_sell_protects_stronger_gear_and_stack ... ok
+test missions::kht2::tests::u56_anti_stuck_walker_fine_tune_and_angle_rotation ... ok
+test missions::kht2::tests::u45_priority_scheduler_chinh_tuyen_sumon_phu_and_lv10_to_lv70_routing ... ok
+test missions::kht2::tests::u58_meditate_priority_hp75_mp30_to_85_and_combat_interrupt ... ok
+test missions::kht2::tests::u41_vodang_tucgia_demo_dispatch_steps_idempotent_already_joined_and_blocked_missing_config ... ok
+test missions::kht2::tests::u59_auto_loot_kobjset_filters_and_native_pickup_burst ... ok
+test missions::kht2::tests::u61_instant_burst_loot_priority_and_multi_item_pickup ... ok
+test missions::kht2::tests::u57_auto_equip_best_gear_all_slots_level_then_color ... ok
+test missions::kht2::tests::u63_plugin_defaults_and_per_device_isolation ... ok
+test missions::kht2::tests::u48_bag_sort_and_sell_safety_rules ... ok
+test missions::kht2::tests::u49_bank_gold_deposit_withdraw_math_and_storage_routing ... ok
+test missions::kht2::tests::u66_hp_mp_potion_priority_and_out_of_combat_meditate ... ok
+test missions::kht2::tests::u67_pk_mode_luyen_cong_enforce_and_idempotent ... ok
+test missions::kht2::tests::u68_plugin_bootstrap_runs_once_and_skips_when_already_configured ... ok
+test missions::kht2::tests::u69_auto_chain_next_sumon_and_zero_ui_levelup ... ok
+test missions::kht2::tests::u70_hp_mp_and_pk_mode_per_device_isolation ... ok
+test missions::kht2::tests::u71_universal_quest_resolver_heo_rung_and_diacritic_tolerance ... ok
+test goals::sumon::workflow::tests::action_point_fast_ticks_exhaust_two_attempts_without_fabricating_progress ... ok
+test missions::kht2::tests::u124_fence_obstacle_reposition_and_portal_buffer ... ok
+test missions::kht2::tests::u60_auto_bind_basic_skill_and_blacklist_no_damage_target ... ok
+test missions::kht2::tests::u65_death_recovery_flow_revive_modal_meditate_and_resume_spec09 ... ok
+test missions::kht2::tests::u72_full_npcpool_high_slot_and_combat_interrupt_on_sight ... ok
+test missions::kht2::tests::u73_silent_levelup_zero_popup_and_zero_ui_stat_alloc ... ok
+test missions::kht2::tests::u77_proactive_hp_mp_potion_no_dead_zone ... ok
+test missions::kht2::tests::u79_medicine_shop_config_per_device_isolation ... ok
+test missions::kht2::tests::u80_default_three_medicines_x20_and_per_device_isolation ... ok
+test missions::kht2::tests::u81_medicine_shop_anti_stall_closes_immediately_on_81_dong_meditates_and_resumes ... ok
+test missions::kht2::tests::u82_loot_any_owner_12s_cooldown_and_nearest_quest_mob_lock ... ok
+test missions::kht2::tests::u74_spec11_regression_preserves_heo_rung_and_previous_catalogs ... ok
+test missions::kht2::tests::u84_sumon_death_limit_cancel_and_reaccept_never_clicks_kim_phieu ... ok
+test missions::kht2::tests::u83_sumon_continuous_loop_turnin_reaccept_and_stop_conditions ... ok
+test missions::kht2::common::world_navigator::tests::moving_destination_keeps_one_dispatch_beyond_old_lease_then_stalls_boundedly ... ok
+test missions::kht2::tests::u53_monster_spawns_catalog_and_ram_kill_counter_loop ... ok
+test missions::kht2::tests::u47_proactive_quest_cross_map_routing_and_acquisition ... ok
+test game_api::nav::destination_tests::client_destination_survives_motion_without_reissuing_or_replanning ... ok
+test missions::kht2::common::combat_readiness::tests::u161_mode2_lock_uses_mps_range_and_preserves_no_damage_fail_closed ... ok
+test missions::kht2::tests::u75_mission_plugin_binding_sumon_1602_never_leaks_to_side_quest ... ok
+test missions::kht2::tests::u64_mission_target_precedence_isolated_from_stale_sumon_event ... ok
+test missions::kht2::tests::u88_sect_map_303_ma_hau_detected_and_locked_immediately ... ok
+test missions::kht2::tests::u87_sumon_cancel_on_blacklisted_monster_and_missing_task ... ok
+test missions::kht2::tests::u91_xaphu_budget_walk_fallback_when_lv16_and_low_gold ... ok
+test missions::kht2::tests::u96_skip_unidentified_gear_in_auto_equip ... ok
+test missions::kht2::tests::u97_default_loot_all_indiscriminate_with_quest_first ... ok
+test missions::kht2::tests::u93_quest_first_priority_post_kill_loot_window_silent_levelup_and_indiscriminate_isolation ... ok
+test missions::kht2::tests::u76_combat_near_target_no_false_blacklist_and_self_unstick ... ok
+test missions::kht2::tests::u86_xaphu_tuong_duong_dialog_never_hits_quiz_solver_and_escapes_cleanly ... ok
+test missions::kht2::tests::u85_main_quest_lv13_yields_need_level_15_zero_movement_and_resumes_at_lv15 ... ok
+test phase_b3_tests::u155_attention_status_is_single_per_device_and_duplicate_events_are_suppressed ... ok
+test phase_b3_tests::u159_production_forensic_driver_never_launches_device_capture ... ok
+test missions::kht2::tests::u92_unequippable_item_session_blacklist_persists_across_map_change ... ok
+test spec25_tests::u133_strict_combat_before_loot_never_interrupts_damaged_mob ... ok
+test missions::kht2::tests::u98_select_3_button_dialog_and_close_dialog ... ok
+test spec25_tests::u136_strict_durability_threshold_and_live_map_card_sync ... ok
+test spec25_tests::u135_fast_area_party_create_invite_and_nearest_training_client ... ok
+test missions::kht2::tests::u99_foreign_dialog_dismissal_on_lv15_handoff ... ok
+test phase_b3_tests::u154_tier_one_restores_wheel_without_consuming_combat_recovery_or_rebinding ... ok
+test missions::kht2::tests::u94_anti_ks_never_aborts_active_kill_and_rotates_blocked_waypoint ... ok
+test missions::kht2::tests::u131_fence_obstacle_relocates_to_open_meadow ... ok
+test missions::kht2::tests::u95_return_route_edge_fallback_and_rock_escape ... ok
+test tests::test_preflight_and_dual_goal_and_deadline_atf_17_05_atf_18_01_to_18_05 ... ok
+test missions::kht2::tests::u62_anti_stall_watchdogs_rotate_spawn_and_return_after_completion ... ok
+test missions::kht2::tests::u78_auto_buy_potions_at_medicine_shop_and_insufficient_gold_guard ... ok
+test spec25_tests::u134_empirical_quest_monster_recorder_requires_actual_target_credit ... ok
+test spec25_tests::u138_economy_plugins_fail_closed_until_routes_and_cost_evidence_exist ... ok
+test spec25_tests::u141_utility_configuration_and_kb_import_validate_and_preserve_manual_lock ... ok
+test spec25_tests::u142_per_device_config_and_loot_backoff_are_isolated ... ok
+test missions::kht2::tests::u90_shortest_return_from_ngamy_303_to_vodang_312_and_portal_cross_through ... ok
+test spec25_tests::u139_follow_and_trade_never_confirm_without_both_sides_ram_evidence ... ok
+test spec25_tests::u137_resource_plugins_require_real_kb_and_ram_transitions ... ok
+test spec25_tests::u140_event_windows_yield_and_dialog_options_are_exact ... ok
+test auto_ai::b10_tests::u190_sumon_missing_action_point_location_routes_via_sect_envoy_to_master_teleport ... ok
+test missions::kht2::tests::u89_unknown_monster_auto_discovery_patrol_interrupt_and_cache ... ok
+test missions::kht2::tests::u104_sumon_reaccept_after_handoff_and_regression ... ok
+test phase_b3_tests::u153_exact_b2_target_native_dispatch_and_terrain_failures_are_distinct ... ok
+test core::terrain_tests::u157_terrain_frontier_goal_progresses_when_portal_outside_loaded_window ... ok
+
+test result: ok. 250 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.82s
+
+     Running unittests src\lib.rs (target\debug\deps\atfarm_task_registry-5366537dc8984223.exe)
+
+running 2 tests
+test tests::test_tutorial_config_defaults_and_sect_and_sensitive_atf_04_01_to_04_05 ... ok
+test tests::test_task_availability_and_order_validation_atf_03_02_atf_03_03_atf_16 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\atfarm_vision_client-0a079290d3309182.exe)
+
+running 1 test
+test tests::test_lazy_startup_and_crash_recovery_atf_11_01_to_11_05_atf_24_01 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atfarm_capture
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atfarm_contracts
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atfarm_desktop_host
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atfarm_device_adb
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atfarm_diagnostics
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atfarm_observations
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atfarm_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atfarm_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atfarm_task_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atfarm_task_registry
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests atfarm_vision_client
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

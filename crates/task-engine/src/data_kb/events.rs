@@ -13,6 +13,15 @@ pub struct EventWindow {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
+pub struct SafeDestination {
+    pub map_id: u32,
+    pub npc_anchor: String,
+    pub arrival_radius_mps: u32,
+    pub source_evidence: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct EventRule {
     pub event_id: String,
     pub event_name: String,
@@ -25,6 +34,8 @@ pub struct EventRule {
     pub windows: Vec<EventWindow>,
     pub affected_maps: Vec<u32>,
     pub safe_maps: Vec<u32>,
+    #[serde(default)]
+    pub safe_destinations: Vec<SafeDestination>,
     pub pk_restrictions: String,
     pub recovery_cooldown_seconds: u64,
     pub return_timeout_seconds: u64,
@@ -77,6 +88,11 @@ impl EventCatalog {
                 || rule.affected_maps.is_empty() || rule.safe_maps.is_empty()
                 || rule.affected_maps.iter().any(|id| *id == 0 || rule.safe_maps.contains(id))
                 || rule.safe_maps.contains(&0) || rule.source_evidence.is_empty()
+                || rule.safe_destinations.iter().enumerate().any(|(i, d)|
+                    !rule.safe_maps.contains(&d.map_id) || d.npc_anchor.trim().is_empty()
+                    || !(48..=512).contains(&d.arrival_radius_mps)
+                    || d.source_evidence.is_empty()
+                    || rule.safe_destinations[i+1..].iter().any(|other| other.map_id == d.map_id))
                 || rule.pk_restrictions != "TRAINING_ONLY_NO_EVENT_FACTION_SELECTION"
                 || rule.recovery_cooldown_seconds < 180
                 || rule.recovery_cooldown_seconds > 86_400

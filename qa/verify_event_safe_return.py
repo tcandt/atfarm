@@ -27,10 +27,12 @@ def main():
     parser.add_argument("--duration", type=int, default=60)
     parser.add_argument("--output", default="live-safe-return.json")
     parser.add_argument("--gates", default="release-check")
+    parser.add_argument("--probe", default="observed-safety.json")
+    parser.add_argument("--out-dir", type=Path, default=OUT)
     args = parser.parse_args()
     if not 1 <= args.duration <= 210 or Path(args.output).name != args.output:
         raise ValueError("Bounded duration and a local output filename required")
-    output = OUT / args.output
+    output = args.out_dir / args.output
     if output.exists():
         raise ValueError("Preserve prior live evidence; select a new output filename")
     report = {
@@ -53,7 +55,7 @@ def main():
         binary = ROOT / "target/debug/atfarm.exe"
         if len(hosts) != 1 or Path(hosts[0]["Path"]).resolve() != binary.resolve():
             raise ValueError("Expected exactly one canonical host")
-        gates = json.loads((OUT / args.gates / "offline-gates.json").read_text(encoding="utf-8"))
+        gates = json.loads((args.out_dir / args.gates / "offline-gates.json").read_text(encoding="utf-8"))
         binary_hash = hashlib.sha256(binary.read_bytes()).hexdigest()
         if not all(g["exit_code"] == 0 and g["build_inputs_unchanged"]
                    and g["canonical_binary_sha256"] == binary_hash for g in gates.values()):
@@ -65,7 +67,7 @@ def main():
             raise ValueError("Explicit approved pin selection required")
         if before["extensions"].get("main_quest", {}).get("combat_validation") is not None:
             raise ValueError("Combat validation must remain disabled")
-        probe = json.loads((OUT / "observed-safety.json").read_text(encoding="utf-8"))
+        probe = json.loads((args.out_dir / args.probe).read_text(encoding="utf-8"))
         observation = probe["snapshots"][-1]
         if observation.get("quest_safety", {}).get("state") != "RETURNING_TO_SAFETY":
             raise ValueError("Expected pending safety return, not an executable quest")
@@ -91,9 +93,11 @@ def main():
                     "execution_audit", "read_latency_ms",
                 )})
                 safety = snapshot.get("quest_safety") or {}
-                if safety and snapshot.get("map_id") in safety.get("safe_maps", []):
+                if safety and snapshot.get("map_id") in safety.get("safe_maps", []) and safety.get("state") in (
+                    "RECOVERY_COOLDOWN", "WAITING_TRAINING_ACK", "WAITING_EVENT_END", "READY"
+                ):
                     report["safe_map_ack"] = snapshot["map_id"]
-                    report["stop_reason"] = "SAFE_MAP_OBSERVED"
+                    report["stop_reason"] = "SAFE_DESTINATION_OBSERVED"
                     break
                 if safety.get("state") not in (None, "RETURNING_TO_SAFETY"):
                     report["stop_reason"] = safety.get("state")

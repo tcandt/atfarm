@@ -12,6 +12,7 @@ def main():
     parser.add_argument("--database", required=True)
     parser.add_argument("--trial", required=True)
     parser.add_argument("--device", default="ld-1")
+    parser.add_argument("--output", default="checkpoint-validation.json")
     args = parser.parse_args()
     database = (ROOT / args.database).resolve(strict=True)
     trial_path = (ROOT / args.trial).resolve(strict=True)
@@ -65,7 +66,9 @@ def main():
         "evidence": args.trial, "game_actions": 0,
         "quest_completion_claimed": False,
     }
-    output = trial_path.parent / "checkpoint-validation.json"
+    if Path(args.output).name != args.output:
+        raise ValueError("Output must be a local filename")
+    output = trial_path.parent / args.output
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result))
     return 0 if all(checks.values()) else 1

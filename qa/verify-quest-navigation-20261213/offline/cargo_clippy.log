@@ -1,0 +1,12 @@
+    Checking atfarm-contracts v0.1.0 (C:\Users\TINH-NGUYEN\Downloads\ATFarm\crates\contracts)
+    Checking atfarm-task-registry v0.1.0 (C:\Users\TINH-NGUYEN\Downloads\ATFarm\crates\task-registry)
+    Checking atfarm-diagnostics v0.1.0 (C:\Users\TINH-NGUYEN\Downloads\ATFarm\crates\diagnostics)
+    Checking atfarm-device-adb v0.1.0 (C:\Users\TINH-NGUYEN\Downloads\ATFarm\crates\device-adb)
+    Checking atfarm-store v0.1.0 (C:\Users\TINH-NGUYEN\Downloads\ATFarm\crates\store)
+    Checking atfarm-capture v0.1.0 (C:\Users\TINH-NGUYEN\Downloads\ATFarm\crates\capture)
+    Checking atfarm-vision-client v0.1.0 (C:\Users\TINH-NGUYEN\Downloads\ATFarm\crates\vision-client)
+    Checking atfarm-observations v0.1.0 (C:\Users\TINH-NGUYEN\Downloads\ATFarm\crates\observations)
+    Checking atfarm-task-engine v0.1.0 (C:\Users\TINH-NGUYEN\Downloads\ATFarm\crates\task-engine)
+    Checking atfarm-runtime v0.1.0 (C:\Users\TINH-NGUYEN\Downloads\ATFarm\crates\runtime)
+    Checking atfarm-desktop-host v0.1.0 (C:\Users\TINH-NGUYEN\Downloads\ATFarm\apps\desktop\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 35.64s

@@ -1,0 +1,35 @@
+{
+  "authority": "CANONICAL_ATFARM_EXECUTION_AUDIT",
+  "trials": [
+    {
+      "source": "live-navigation-engine.json",
+      "dispatches": [
+        {
+          "at_ms": 1797124817673,
+          "action": "walk",
+          "observed_map": 200,
+          "cumulative_walk_commands": 1,
+          "destination": null,
+          "note": "Exact request arguments are not retained by this snapshot audit."
+        }
+      ]
+    },
+    {
+      "source": "live-city-destination.json",
+      "dispatches": [
+        {
+          "at_ms": 1797125768951,
+          "action": "walk",
+          "observed_map": 200,
+          "cumulative_walk_commands": 1,
+          "destination": null,
+          "note": "Exact request arguments are not retained by this snapshot audit."
+        }
+      ]
+    },
+    {
+      "source": "live-resume-final.json",
+      "dispatches": []
+    }
+  ]
+}

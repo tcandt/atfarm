@@ -1,0 +1,170 @@
+{
+  "result": "PARTIAL_BLOCKED",
+  "navigation": "VERIFIED_LIVE_FOR_RECORDED_LEGS",
+  "safe_destination": "RESOURCE_NPC_ANCHOR_WITH_LIVE_POSITION_ACK",
+  "resume": {
+    "scope": "READ_ONLY_LOCAL_SQLITE_VERIFICATION",
+    "result": "PASS_LIVE_CHECKPOINT",
+    "checkpoint_id": 15,
+    "quest_id": 742,
+    "map_id": 200,
+    "workflow_version": 2,
+    "captured_at_ms": 1797126183012,
+    "checks": {
+      "sqlite_integrity": true,
+      "foreign_keys": true,
+      "quest_identity_matches_trial": true,
+      "map_ack_matches_trial": true,
+      "workflow_version_matches_trial": true,
+      "state_matches_trial": true,
+      "objectives_match_trial": true,
+      "objectives_match_tables": true,
+      "pending_recovery_preserved": true,
+      "suspended_quest_preserved": true,
+      "server_cooldown_not_fabricated": true,
+      "controller_disarmed": true
+    },
+    "evidence": "qa/verify-quest-navigation-20261213/live-resume-final.json",
+    "game_actions": 0,
+    "quest_completion_claimed": false
+  },
+  "prior_failure_retained": "checkpoint-validation.json",
+  "offline_gates": {
+    "cargo_clippy": {
+      "exit_code": 0,
+      "tests_passed": null,
+      "build_inputs_unchanged": true,
+      "source_fingerprint": "8cb3d609f553f1483a749e660a2590531d12ffbdf3c5d93e1cad469c41845266",
+      "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+      "canonical_binary_sha256": "fd1dbf3da0242d2d9fc08b864e692f1d755fe614b475babaa7f4f1af3839931f",
+      "raw_log": "qa\\verify-quest-navigation-20261213\\offline-resume\\cargo_clippy.log"
+    },
+    "cargo_test": {
+      "exit_code": 0,
+      "tests_passed": 328,
+      "build_inputs_unchanged": true,
+      "source_fingerprint": "8cb3d609f553f1483a749e660a2590531d12ffbdf3c5d93e1cad469c41845266",
+      "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+      "canonical_binary_sha256": "fd1dbf3da0242d2d9fc08b864e692f1d755fe614b475babaa7f4f1af3839931f",
+      "raw_log": "qa\\verify-quest-navigation-20261213\\offline-resume\\cargo_test.log"
+    },
+    "desktop_test": {
+      "exit_code": 0,
+      "tests_passed": 37,
+      "build_inputs_unchanged": true,
+      "source_fingerprint": "8cb3d609f553f1483a749e660a2590531d12ffbdf3c5d93e1cad469c41845266",
+      "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+      "canonical_binary_sha256": "fd1dbf3da0242d2d9fc08b864e692f1d755fe614b475babaa7f4f1af3839931f",
+      "raw_log": "qa\\verify-quest-navigation-20261213\\offline-resume\\desktop_test.log"
+    },
+    "desktop_build": {
+      "exit_code": 0,
+      "tests_passed": null,
+      "build_inputs_unchanged": true,
+      "source_fingerprint": "8cb3d609f553f1483a749e660a2590531d12ffbdf3c5d93e1cad469c41845266",
+      "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+      "canonical_binary_sha256": "fd1dbf3da0242d2d9fc08b864e692f1d755fe614b475babaa7f4f1af3839931f",
+      "raw_log": "qa\\verify-quest-navigation-20261213\\offline-resume\\desktop_build.log"
+    },
+    "host_build": {
+      "exit_code": 0,
+      "tests_passed": null,
+      "build_inputs_unchanged": true,
+      "source_fingerprint": "8cb3d609f553f1483a749e660a2590531d12ffbdf3c5d93e1cad469c41845266",
+      "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+      "canonical_binary_sha256": "fd1dbf3da0242d2d9fc08b864e692f1d755fe614b475babaa7f4f1af3839931f",
+      "raw_log": "qa\\verify-quest-navigation-20261213\\offline-resume\\host_build.log"
+    }
+  },
+  "current_level": 19,
+  "current_map": 200,
+  "current_quest": {
+    "branch_id": "kou-zhun",
+    "checkpoint_saved_at_ms": 1797126183012,
+    "detail": "SERVER_TIME_UNKNOWN: Chưa đọc được giờ server; chưa thể xác minh 180 giây ở thành.",
+    "execution_ready": false,
+    "next_quest_id": null,
+    "objectives": [
+      {
+        "current": null,
+        "kind": "KILL",
+        "objective_id": "kill-con-do",
+        "required": 10,
+        "source": null,
+        "target_name": "Côn đồ"
+      }
+    ],
+    "observed_at_ms": 1797126183012,
+    "quest_id": 742,
+    "reason_code": "SERVER_TIME_UNKNOWN",
+    "state": "RECOVERY_COOLDOWN",
+    "title": "Nhiệm vụ Khấu Chuẩn",
+    "workflow_verification": "DRAFT",
+    "workflow_version": 2
+  },
+  "objective_progress": [
+    {
+      "evidence_source": null,
+      "last_confirmed_count": null,
+      "objective_id": "kill-con-do",
+      "objective_type": "KILL",
+      "observed_count": null,
+      "observed_ui_count": null,
+      "quest_id": 742,
+      "required_count": 10,
+      "status": "NOT_READ",
+      "target": "Côn đồ",
+      "unknown_reason": "AUTHORITATIVE_COUNTER_NOT_READ",
+      "updated_at_ms": null
+    },
+    {
+      "evidence_source": "TYPED_MISSION_PROGRESS",
+      "last_confirmed_count": 11,
+      "objective_id": "kill",
+      "objective_type": "KILL",
+      "observed_count": 11,
+      "observed_ui_count": null,
+      "quest_id": 1714,
+      "required_count": 30,
+      "status": "VERIFIED",
+      "target": "Hủ thi",
+      "unknown_reason": null,
+      "updated_at_ms": 1797126183012
+    }
+  ],
+  "safety": {
+    "acknowledged_mode": "LUYEN_CONG",
+    "alternative_quest_id": null,
+    "blocked_maps": [
+      205,
+      604
+    ],
+    "cooldown_remaining_seconds": null,
+    "desired_mode": "LUYEN_CONG",
+    "event_id": "van-tieu-10-phai",
+    "event_status": "UNKNOWN",
+    "mode_conflict": false,
+    "mode_source": "RAM_PK_MODE",
+    "next_window_server_ms": null,
+    "observed_mode": "LUYEN_CONG",
+    "reason": "SERVER_TIME_UNKNOWN: Chưa đọc được giờ server; chưa thể xác minh 180 giây ở thành.",
+    "requested_mode": null,
+    "safe_maps": [
+      200
+    ],
+    "server_clock_source": null,
+    "state": "RECOVERY_COOLDOWN",
+    "suspended_quest_id": 742
+  },
+  "pass_auto_quest": false,
+  "task742_completed": false,
+  "level76_reached": false,
+  "main_quest_through76_completed": false,
+  "blockers": [
+    "SERVER_TIME_UNKNOWN: no verified provider server clock.",
+    "Event catalog has no verified current server/build binding; affected-map clearance remains UNKNOWN.",
+    "Task742 authoritative killer condition is not read; historical UI1/10 is separate evidence.",
+    "Task742 completion/reward/next-task workflow is not live verified."
+  ],
+  "repository_limit": "Inherited untracked core/integration files existed before this milestone; this is not a clean-checkout reproducibility claim."
+}

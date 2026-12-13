@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mode": "LIVE_RUNTIME_SAFETY_OBSERVATION",
-  "captured_at_ms": 1797120836280,
+  "captured_at_ms": 1797126183012,
   "level": 19,
   "map_id": 200,
   "pk_mode": "LUYEN_CONG",
@@ -57,12 +57,12 @@
       "status": "VERIFIED",
       "target": "Hủ thi",
       "unknown_reason": null,
-      "updated_at_ms": 1797120836280
+      "updated_at_ms": 1797126183012
     }
   ],
   "main_quest": {
     "branch_id": "kou-zhun",
-    "checkpoint_saved_at_ms": 1797120836280,
+    "checkpoint_saved_at_ms": 1797126183012,
     "detail": "SERVER_TIME_UNKNOWN: Chưa đọc được giờ server; chưa thể xác minh 180 giây ở thành.",
     "execution_ready": false,
     "next_quest_id": null,
@@ -76,7 +76,7 @@
         "target_name": "Côn đồ"
       }
     ],
-    "observed_at_ms": 1797120836280,
+    "observed_at_ms": 1797126183012,
     "quest_id": 742,
     "reason_code": "SERVER_TIME_UNKNOWN",
     "state": "RECOVERY_COOLDOWN",
@@ -88,17 +88,17 @@
   "execution_audit": {
     "action_failures": 0,
     "combat_actions_dispatched": 0,
-    "last_action": "walk",
-    "last_action_at_ms": 1797120832894,
+    "last_action": null,
+    "last_action_at_ms": null,
     "last_interact_map_id": null,
     "last_interact_npc_id": null,
     "last_interact_npc_name": null,
     "loot_actions_dispatched": 0,
-    "observed_ticks": 185,
+    "observed_ticks": 1,
     "party_actions_dispatched": 0,
     "premature_loot_before_kill": 0,
     "verified_monster_events": 0,
-    "walk_actions_dispatched": 32
+    "walk_actions_dispatched": 0
   },
   "checkpoint_saved": true,
   "safe_map_ack": 200,
@@ -106,8 +106,8 @@
   "pass_auto": false,
   "pin_profile": "coexist_autokht_10384",
   "source": {
-    "path": "qa/verify-event-awareness-20261213/live-safe-return-final.json",
-    "sha256": "3981da8ee6f34e5220d83c6a7126cf3dea68a3659f4aeb934211a8bcbf7f7123"
+    "path": "qa/verify-quest-navigation-20261213/live-resume-final.json",
+    "sha256": "999ecb13a14e97a4340cfd2aa832fba43ad93a68bb5e23a87f46ccc8c290a288"
   },
   "operator_ui_observations": [
     {

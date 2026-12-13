@@ -17,6 +17,14 @@
       ],
       "affected_maps": [205, 604],
       "safe_maps": [200],
+      "safe_destinations": [
+        {
+          "map_id": 200,
+          "npc_anchor": "Sứ giả môn phái",
+          "arrival_radius_mps": 256,
+          "source_evidence": ["profiles/kht2/kb/minimap_npcs.json:map200:static:settings_c.pak:0x9d01f884"]
+        }
+      ],
       "pk_restrictions": "TRAINING_ONLY_NO_EVENT_FACTION_SELECTION",
       "recovery_cooldown_seconds": 180,
       "return_timeout_seconds": 180,

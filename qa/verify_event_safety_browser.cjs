@@ -4,7 +4,7 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 
 async function main() {
-  const output = path.resolve("qa/verify-event-awareness-20261213");
+  const output = path.resolve(process.env.ATFARM_QA_OUT || "qa/verify-event-awareness-20261213");
   await fs.mkdir(path.join(output, "screenshots"), { recursive: true });
   const browser = await chromium.launch({ headless: true });
   const checks = [];

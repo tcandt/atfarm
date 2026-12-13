@@ -5,7 +5,7 @@
   "map_id": 200,
   "execution": {
     "branch_id": "kou-zhun",
-    "checkpoint_saved_at_ms": 1797120836280,
+    "checkpoint_saved_at_ms": 1797126183012,
     "detail": "SERVER_TIME_UNKNOWN: Chưa đọc được giờ server; chưa thể xác minh 180 giây ở thành.",
     "execution_ready": false,
     "next_quest_id": null,
@@ -19,7 +19,7 @@
         "target_name": "Côn đồ"
       }
     ],
-    "observed_at_ms": 1797120836280,
+    "observed_at_ms": 1797126183012,
     "quest_id": 742,
     "reason_code": "SERVER_TIME_UNKNOWN",
     "state": "RECOVERY_COOLDOWN",
@@ -33,7 +33,7 @@
   "next_quest_transition_verified": false,
   "source": {
     "database": "artifacts/runtime-data/atfarm.db",
-    "checkpoint_id": 10,
+    "checkpoint_id": 15,
     "evidence_ref": "production_world_snapshot"
   }
 }
