@@ -2,11 +2,11 @@
   "schema_version": 1,
   "mode": "OBSERVATION_CHECKPOINT",
   "level": 19,
-  "map_id": 205,
+  "map_id": 200,
   "execution": {
     "branch_id": "kou-zhun",
-    "checkpoint_saved_at_ms": 1797080922172,
-    "detail": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+    "checkpoint_saved_at_ms": 1797120836280,
+    "detail": "SERVER_TIME_UNKNOWN: Chưa đọc được giờ server; chưa thể xác minh 180 giây ở thành.",
     "execution_ready": false,
     "next_quest_id": null,
     "objectives": [
@@ -19,13 +19,13 @@
         "target_name": "Côn đồ"
       }
     ],
-    "observed_at_ms": 1797080922172,
+    "observed_at_ms": 1797120836280,
     "quest_id": 742,
-    "reason_code": "QUEST_OBJECTIVE_UNVERIFIED",
-    "state": "BLOCKED",
+    "reason_code": "SERVER_TIME_UNKNOWN",
+    "state": "RECOVERY_COOLDOWN",
     "title": "Nhiệm vụ Khấu Chuẩn",
     "workflow_verification": "DRAFT",
-    "workflow_version": 1
+    "workflow_version": 2
   },
   "checkpoint_event": "RECONCILE",
   "durable_character_binding_verified": false,
@@ -33,7 +33,7 @@
   "next_quest_transition_verified": false,
   "source": {
     "database": "artifacts/runtime-data/atfarm.db",
-    "checkpoint_id": 5,
+    "checkpoint_id": 10,
     "evidence_ref": "production_world_snapshot"
   }
 }

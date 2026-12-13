@@ -21,7 +21,7 @@
 <main>
 <section id="overview" role="tabpanel">
 <div class="notice"><b>Chưa xác định được đường chính tuyến đầy đủ tới level 76.</b> Dữ liệu resource xác nhận nội dung và thứ tự hướng dẫn; điều kiện server, cấp mở khóa và quan hệ AND/OR còn thiếu bằng chứng.</div>
-<div id="execution"></div><div class="metrics" id="metrics"></div>
+<div id="safety-observation" style="overflow-wrap:anywhere"></div><div id="execution"></div><div class="metrics" id="metrics"></div>
 <div class="columns"><div><h2>Nhân vật đang nghiên cứu</h2><div id="current"></div><h2 style="margin-top:26px">Phạm vi theo giai đoạn</h2><div class="timeline" id="timeline"></div></div><div><h2>Các chuỗi đã lập chỉ mục</h2><div id="branches"></div></div></div>
 </section>
 <section id="graph" role="tabpanel" hidden>
@@ -56,6 +56,11 @@ const D=JSON.parse(document.getElementById('research-data').textContent);
 const $=id=>document.getElementById(id), esc=s=>String(s??'UNKNOWN').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const all=[...D.quests,...D.steps], byKey=new Map(all.map(q=>[q.node_key,q])), byBranch=new Map(D.branches.map(b=>[b.branch_id,b]));
 const branchName=id=>byBranch.get(id)?.name||id, unknown=v=>v??'UNKNOWN';
+if(D.safety){
+const s=D.safety,t=s.quest_safety;
+const a=s.execution_audit,provenance=s.mode==='LIVE_RUNTIME_SAFETY_OBSERVATION'?`ATFarm live: ${esc(a?.walk_actions_dispatched)} lệnh đi · ${esc(a?.combat_actions_dispatched)} lệnh đánh · ${esc(a?.loot_actions_dispatched)} lệnh nhặt. ACK bản đồ an toàn: ${esc(s.safe_map_ack)}. Checkpoint: ${s.checkpoint_saved?'đã lưu':'chưa xác nhận'}. Controller: ${s.disarmed_after?'đã bỏ tích':'chưa xác nhận'}.`:'0 hành động game. Chưa lưu checkpoint gameplay mới.';
+$('safety-observation').innerHTML=`<div class="band"><h2>An toàn sự kiện · ${s.mode==='LIVE_RUNTIME_SAFETY_OBSERVATION'?'kết quả ATFarm live':'quan sát chỉ đọc'}</h2><p>Level ${esc(s.level)} · Map ${esc(s.map_id)} · Luyện công: ${esc(s.pk_mode)} · ${esc(t?.state)} · Sự kiện: ${esc(t?.event_status)}</p><p class="red">${esc(t?.reason)}</p><p>Giờ server: ${esc(s.server_clock?.source)} · Chờ phục hồi: ${esc(t?.cooldown_remaining_seconds)} giây · Nhiệm vụ thay thế: ${esc(t?.alternative_quest_id)}</p><dl class="definition">${(s.main_quest?.objectives||[]).map(o=>`<dt>#${esc(s.main_quest.quest_id)} · ${esc(o.target_name)}</dt><dd>RAM: ${esc(o.current)} / ${esc(o.required)} · ${esc(o.source)}</dd>`).join('')}${s.operator_ui_observations.map(o=>`<dt>Quan sát UI trước đây</dt><dd>${esc(o.observed_ui_count)} / ${esc(o.required_count)} · ${esc(o.status)} · thời điểm: UNKNOWN</dd>`).join('')}</dl><p>Thời điểm đọc: ${esc(new Date(s.captured_at_ms).toLocaleString('vi-VN'))}. Nguồn: ${esc(s.source.path)}.</p><p class="muted">${provenance} Chưa nghiệm thu PASS_AUTO chính tuyến. Quan sát UI được lưu riêng, không thay thế tiến độ RAM.</p></div>`;
+}
 function executionDetails(key){
 const e=D.execution?.execution;if(!e||key!=='task:'+e.quest_id)return '';
 return `<div class="band"><h3>Checkpoint quan sát · #${esc(e.quest_id)}</h3><p>Level ${esc(D.execution.level)} · Map ${esc(D.execution.map_id)} · ${esc(e.state)} · Workflow v${esc(e.workflow_version)} (${esc(e.workflow_verification)})</p><dl class="definition">${e.objectives.map(o=>`<dt>${esc(o.kind)}: ${esc(o.target_name)}</dt><dd>${esc(o.current??'—')} / ${esc(o.required)} · ${esc(o.source)}</dd>`).join('')}</dl><p class="red">${esc(e.reason_code)}: ${esc(e.detail)}</p><p>Checkpoint: ${esc(new Date(e.checkpoint_saved_at_ms).toLocaleString('vi-VN'))}. Nhiệm vụ kế tiếp đã xác minh: ${esc(e.next_quest_id)}.</p><small>Snapshot lưu từ SQLite, không phải kết nối live. Hoàn tất gameplay: chưa xác minh. Resume định danh nhân vật: ${D.execution.durable_character_binding_verified?'đã gắn':'cần RECONCILE'}.</small></div>`;

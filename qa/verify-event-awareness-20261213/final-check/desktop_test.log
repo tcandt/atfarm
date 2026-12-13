@@ -1,0 +1,18 @@
+$ vitest run
+
+ RUN  v2.1.9 C:/Users/TINH-NGUYEN/Downloads/ATFarm/apps/desktop
+
+ ✓ src/__tests__/compact-v5.test.ts (3 tests) 8ms
+ ✓ src/__tests__/pin-profile-menu.test.tsx (2 tests) 17ms
+ ✓ src/__tests__/main-quest-progress.test.tsx (2 tests) 51ms
+ ✓ src/__tests__/spec02-game-telemetry.test.tsx (4 tests) 80ms
+ ✓ src/__tests__/spec21-sell-stats-stop-ui.test.tsx (3 tests) 29ms
+ ✓ src/__tests__/spec25-parity-party-kb.test.tsx (6 tests) 78ms
+ ✓ src/__tests__/spec03-quest-engine.test.tsx (11 tests) 67ms
+ ✓ src/__tests__/spec01-device-lifecycle.test.tsx (6 tests) 51ms
+
+ Test Files  8 passed (8)
+      Tests  37 passed (37)
+   Start at  07:10:28
+   Duration  2.58s (transform 1.82s, setup 0ms, collect 5.76s, tests 382ms, environment 3ms, prepare 5.08s)
+

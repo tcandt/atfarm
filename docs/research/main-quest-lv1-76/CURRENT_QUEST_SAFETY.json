@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "mode": "LIVE_RUNTIME_SAFETY_OBSERVATION",
+  "captured_at_ms": 1797120836280,
+  "level": 19,
+  "map_id": 200,
+  "pk_mode": "LUYEN_CONG",
+  "server_clock": null,
+  "quest_safety": {
+    "acknowledged_mode": "LUYEN_CONG",
+    "alternative_quest_id": null,
+    "blocked_maps": [
+      205,
+      604
+    ],
+    "cooldown_remaining_seconds": null,
+    "desired_mode": "LUYEN_CONG",
+    "event_id": "van-tieu-10-phai",
+    "event_status": "UNKNOWN",
+    "mode_conflict": false,
+    "mode_source": "RAM_PK_MODE",
+    "next_window_server_ms": null,
+    "observed_mode": "LUYEN_CONG",
+    "reason": "SERVER_TIME_UNKNOWN: Chưa đọc được giờ server; chưa thể xác minh 180 giây ở thành.",
+    "requested_mode": null,
+    "safe_maps": [
+      200
+    ],
+    "server_clock_source": null,
+    "state": "RECOVERY_COOLDOWN",
+    "suspended_quest_id": 742
+  },
+  "objective_progress": [
+    {
+      "evidence_source": null,
+      "last_confirmed_count": null,
+      "objective_id": "kill-con-do",
+      "objective_type": "KILL",
+      "observed_count": null,
+      "observed_ui_count": null,
+      "quest_id": 742,
+      "required_count": 10,
+      "status": "NOT_READ",
+      "target": "Côn đồ",
+      "unknown_reason": "AUTHORITATIVE_COUNTER_NOT_READ",
+      "updated_at_ms": null
+    },
+    {
+      "evidence_source": "TYPED_MISSION_PROGRESS",
+      "last_confirmed_count": 11,
+      "objective_id": "kill",
+      "objective_type": "KILL",
+      "observed_count": 11,
+      "observed_ui_count": null,
+      "quest_id": 1714,
+      "required_count": 30,
+      "status": "VERIFIED",
+      "target": "Hủ thi",
+      "unknown_reason": null,
+      "updated_at_ms": 1797120836280
+    }
+  ],
+  "main_quest": {
+    "branch_id": "kou-zhun",
+    "checkpoint_saved_at_ms": 1797120836280,
+    "detail": "SERVER_TIME_UNKNOWN: Chưa đọc được giờ server; chưa thể xác minh 180 giây ở thành.",
+    "execution_ready": false,
+    "next_quest_id": null,
+    "objectives": [
+      {
+        "current": null,
+        "kind": "KILL",
+        "objective_id": "kill-con-do",
+        "required": 10,
+        "source": null,
+        "target_name": "Côn đồ"
+      }
+    ],
+    "observed_at_ms": 1797120836280,
+    "quest_id": 742,
+    "reason_code": "SERVER_TIME_UNKNOWN",
+    "state": "RECOVERY_COOLDOWN",
+    "title": "Nhiệm vụ Khấu Chuẩn",
+    "workflow_verification": "DRAFT",
+    "workflow_version": 2
+  },
+  "game_actions": null,
+  "execution_audit": {
+    "action_failures": 0,
+    "combat_actions_dispatched": 0,
+    "last_action": "walk",
+    "last_action_at_ms": 1797120832894,
+    "last_interact_map_id": null,
+    "last_interact_npc_id": null,
+    "last_interact_npc_name": null,
+    "loot_actions_dispatched": 0,
+    "observed_ticks": 185,
+    "party_actions_dispatched": 0,
+    "premature_loot_before_kill": 0,
+    "verified_monster_events": 0,
+    "walk_actions_dispatched": 32
+  },
+  "checkpoint_saved": true,
+  "safe_map_ack": 200,
+  "disarmed_after": true,
+  "pass_auto": false,
+  "pin_profile": "coexist_autokht_10384",
+  "source": {
+    "path": "qa/verify-event-awareness-20261213/live-safe-return-final.json",
+    "sha256": "3981da8ee6f34e5220d83c6a7126cf3dea68a3659f4aeb934211a8bcbf7f7123"
+  },
+  "operator_ui_observations": [
+    {
+      "quest_id": 742,
+      "objective_id": "kill-con-do",
+      "target": "Côn đồ",
+      "required_count": 10,
+      "observed_ui_count": 1,
+      "observed_at_ms": null,
+      "status": "USER_REPORTED_UI",
+      "source": "operator request and supplied gameplay image",
+      "runtime_authority": false,
+      "note": "Historical observation; not proof of the current count."
+    }
+  ]
+}

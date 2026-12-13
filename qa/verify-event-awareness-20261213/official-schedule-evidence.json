@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "retrieved_date": "2026-12-13",
+  "source_url": "https://kht10p.tpl.vn/van-tieu-kiem-hiep-tinh-2-mobile-phien-ban-10-phai",
+  "source_title": "Van Tieu Kiem Hiep Tinh 2 Mobile phien ban 10 phai",
+  "method": "web_search_readable_official_article",
+  "verification_status": "VERIFIED_OFFICIAL",
+  "facts": {
+    "weekdays": ["SATURDAY", "SUNDAY"],
+    "windows_local": ["09:00-11:00", "13:00-17:00", "21:00-23:00"],
+    "affected_map_names": ["Dong Bien Kinh", "Nhan Mon Quan"],
+    "acceptance_city": "Bien Kinh",
+    "guide_minimum_level": 73,
+    "guide_channels": [1, 2]
+  },
+  "not_established": [
+    "Timezone explicitly declared by the article",
+    "Applicability to the current character server",
+    "Whether the event affects characters below participation level 73",
+    "Runtime server time or active-event state"
+  ],
+  "notes": "Previous retrieval attempts failed. A later search returned the readable official article. Guide participation requirements do not establish safety of lower-level characters on affected maps."
+}

@@ -1,0 +1,128 @@
+{
+  "scope": "OFFLINE_HTML_BROWSER_QA",
+  "url": "http://127.0.0.1:8784/QUEST_ROADMAP_LV1_76.html",
+  "checks": [
+    {
+      "name": "six_existing_tabs",
+      "passed": true,
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "name": "checkpoint_map_sync",
+      "passed": true,
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "name": "checkpoint_state_sync",
+      "passed": true,
+      "actual": "RECOVERY_COOLDOWN",
+      "expected": "RECOVERY_COOLDOWN"
+    },
+    {
+      "name": "checkpoint_version_sync",
+      "passed": true,
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "observation_provenance",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "live_walk_audit",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "safe_map_ack",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "pending_recovery_preserved",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "unknown_not_zero",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "operator_count_separate",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "tab_graph",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "tab_list",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "tab_detail",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "tab_maps",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "tab_evidence",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "tab_overview",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "graph_nodes_rendered",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "graph_canvas_visible",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "mobile_safety_width",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "page_errors",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    }
+  ],
+  "errors": [],
+  "gameplay_actions": 0
+}

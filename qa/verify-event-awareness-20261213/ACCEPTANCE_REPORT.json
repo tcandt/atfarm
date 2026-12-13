@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "acceptance": "PARTIAL_BLOCKED",
+  "full_scope_acceptance": "FAIL_INCOMPLETE",
+  "offline_gates": "PASS_OFFLINE",
+  "rust_tests_passed": 324,
+  "frontend_tests_passed": 37,
+  "canonical_binary_sha256": "51079e06ace6a4b96153ca40057e428a9e63a0e6f14b077cacadf2bdc7559298",
+  "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+  "expected_lock_unchanged": true,
+  "browser_checks_passed": 20,
+  "read_only_provider": {
+    "captured_at_ms": 1797120963191,
+    "level": 19,
+    "map_id": 200,
+    "pk_mode": "LUYEN_CONG",
+    "pin_profile": "coexist_autokht_10384",
+    "game_sha256": "e96f37bc06924a095b45299bace3bbdc1a346271bc4c2b5f671ac4f9b62ea12e",
+    "game_actions": 0,
+    "active_quest_id": 742,
+    "objective_progress": [
+      {
+        "evidence_source": null,
+        "last_confirmed_count": null,
+        "objective_id": "kill-con-do",
+        "objective_type": "KILL",
+        "observed_count": null,
+        "observed_ui_count": null,
+        "quest_id": 742,
+        "required_count": 10,
+        "status": "NOT_READ",
+        "target": "Côn đồ",
+        "unknown_reason": "AUTHORITATIVE_COUNTER_NOT_READ",
+        "updated_at_ms": null
+      },
+      {
+        "evidence_source": "TYPED_MISSION_PROGRESS",
+        "last_confirmed_count": 11,
+        "objective_id": "kill",
+        "objective_type": "KILL",
+        "observed_count": 11,
+        "observed_ui_count": null,
+        "quest_id": 1714,
+        "required_count": 30,
+        "status": "VERIFIED",
+        "target": "Hủ thi",
+        "unknown_reason": null,
+        "updated_at_ms": 1797120963191
+      }
+    ],
+    "server_clock": null,
+    "quest_safety": {
+      "acknowledged_mode": "LUYEN_CONG",
+      "alternative_quest_id": null,
+      "blocked_maps": [
+        205,
+        604
+      ],
+      "cooldown_remaining_seconds": null,
+      "desired_mode": "LUYEN_CONG",
+      "event_id": "van-tieu-10-phai",
+      "event_status": "UNKNOWN",
+      "mode_conflict": false,
+      "mode_source": "RAM_PK_MODE",
+      "next_window_server_ms": null,
+      "observed_mode": "LUYEN_CONG",
+      "reason": "Lịch sự kiện vẫn cần kiểm tra cho từng bản đồ và tuyến đường.",
+      "requested_mode": null,
+      "safe_maps": [
+        200
+      ],
+      "server_clock_source": null,
+      "state": "READY",
+      "suspended_quest_id": null
+    }
+  },
+  "live_safe_return": {
+    "scope": "CANONICAL_ATFARM_BOUNDED_EVENT_RETURN",
+    "status": "OBSERVED_LIVE",
+    "pass_auto_quest": false,
+    "level76_completed": false,
+    "maximum_seconds": 200,
+    "controller_isolation": {
+      "oracle_absent": true,
+      "canonical_host_count": 1,
+      "initially_disarmed": true,
+      "combat_validation_enabled": false
+    },
+    "canonical_binary_sha256": "51079e06ace6a4b96153ca40057e428a9e63a0e6f14b077cacadf2bdc7559298",
+    "pin_profile": "coexist_autokht_10384",
+    "started_at_ms": 1797120766954,
+    "last_statuses": [
+      {
+        "detail": "BLOCKED_BY_EVENT: Dừng chiến đấu; trở về thành bằng tuyến đã xác minh. Không chọn phe PK.",
+        "device_id": "ld-1",
+        "status": {
+          "kind": "PAUSED"
+        },
+        "task_id": "nv-chinhtuyen",
+        "updated_at_ms": 1797120835805
+      }
+    ],
+    "safe_map_ack": 200,
+    "stop_reason": "SAFE_MAP_OBSERVED",
+    "elapsed_seconds": 69.594,
+    "safe_return_verification": "SAFE_MAP_ACK_OBSERVED",
+    "disarmed_after": true,
+    "trace_samples": 186,
+    "evidence_path": "qa/verify-event-awareness-20261213/live-safe-return-final.json",
+    "evidence_sha256": "3981da8ee6f34e5220d83c6a7126cf3dea68a3659f4aeb934211a8bcbf7f7123"
+  },
+  "current_runtime_safety": {
+    "captured_at_ms": 1797120836280,
+    "level": 19,
+    "map_id": 200,
+    "pk_mode": "LUYEN_CONG",
+    "position_mps": {
+      "x": 50432,
+      "y": 98048
+    },
+    "is_moving": false,
+    "quest_safety": {
+      "acknowledged_mode": "LUYEN_CONG",
+      "alternative_quest_id": null,
+      "blocked_maps": [
+        205,
+        604
+      ],
+      "cooldown_remaining_seconds": null,
+      "desired_mode": "LUYEN_CONG",
+      "event_id": "van-tieu-10-phai",
+      "event_status": "UNKNOWN",
+      "mode_conflict": false,
+      "mode_source": "RAM_PK_MODE",
+      "next_window_server_ms": null,
+      "observed_mode": "LUYEN_CONG",
+      "reason": "SERVER_TIME_UNKNOWN: Chưa đọc được giờ server; chưa thể xác minh 180 giây ở thành.",
+      "requested_mode": null,
+      "safe_maps": [
+        200
+      ],
+      "server_clock_source": null,
+      "state": "RECOVERY_COOLDOWN",
+      "suspended_quest_id": 742
+    },
+    "main_quest": {
+      "branch_id": "kou-zhun",
+      "checkpoint_saved_at_ms": 1797120836280,
+      "detail": "SERVER_TIME_UNKNOWN: Chưa đọc được giờ server; chưa thể xác minh 180 giây ở thành.",
+      "execution_ready": false,
+      "next_quest_id": null,
+      "objectives": [
+        {
+          "current": null,
+          "kind": "KILL",
+          "objective_id": "kill-con-do",
+          "required": 10,
+          "source": null,
+          "target_name": "Côn đồ"
+        }
+      ],
+      "observed_at_ms": 1797120836280,
+      "quest_id": 742,
+      "reason_code": "SERVER_TIME_UNKNOWN",
+      "state": "RECOVERY_COOLDOWN",
+      "title": "Nhiệm vụ Khấu Chuẩn",
+      "workflow_verification": "DRAFT",
+      "workflow_version": 2
+    },
+    "objective_progress": [
+      {
+        "evidence_source": null,
+        "last_confirmed_count": null,
+        "objective_id": "kill-con-do",
+        "objective_type": "KILL",
+        "observed_count": null,
+        "observed_ui_count": null,
+        "quest_id": 742,
+        "required_count": 10,
+        "status": "NOT_READ",
+        "target": "Côn đồ",
+        "unknown_reason": "AUTHORITATIVE_COUNTER_NOT_READ",
+        "updated_at_ms": null
+      },
+      {
+        "evidence_source": "TYPED_MISSION_PROGRESS",
+        "last_confirmed_count": 11,
+        "objective_id": "kill",
+        "objective_type": "KILL",
+        "observed_count": 11,
+        "observed_ui_count": null,
+        "quest_id": 1714,
+        "required_count": 30,
+        "status": "VERIFIED",
+        "target": "Hủ thi",
+        "unknown_reason": null,
+        "updated_at_ms": 1797120836280
+      }
+    ],
+    "execution_audit": {
+      "action_failures": 0,
+      "combat_actions_dispatched": 0,
+      "last_action": "walk",
+      "last_action_at_ms": 1797120832894,
+      "last_interact_map_id": null,
+      "last_interact_npc_id": null,
+      "last_interact_npc_name": null,
+      "loot_actions_dispatched": 0,
+      "observed_ticks": 185,
+      "party_actions_dispatched": 0,
+      "premature_loot_before_kill": 0,
+      "verified_monster_events": 0,
+      "walk_actions_dispatched": 32
+    },
+    "read_latency_ms": 83
+  },
+  "checkpoint_validation": {
+    "scope": "READ_ONLY_LOCAL_SQLITE_VERIFICATION",
+    "result": "PASS_LIVE_CHECKPOINT",
+    "checkpoint_id": 10,
+    "quest_id": 742,
+    "map_id": 200,
+    "workflow_version": 2,
+    "captured_at_ms": 1797120836280,
+    "checks": {
+      "sqlite_integrity": true,
+      "foreign_keys": true,
+      "quest_identity_matches_trial": true,
+      "map_ack_matches_trial": true,
+      "workflow_version_matches_trial": true,
+      "state_matches_trial": true,
+      "objectives_match_trial": true,
+      "objectives_match_tables": true,
+      "pending_recovery_preserved": true,
+      "suspended_quest_preserved": true,
+      "server_cooldown_not_fabricated": true,
+      "controller_disarmed": true
+    },
+    "evidence": "qa/verify-event-awareness-20261213/live-safe-return-final.json",
+    "game_actions": 0,
+    "quest_completion_claimed": false
+  },
+  "cases": [
+    {
+      "scenario": "event_starts_outside_town",
+      "test": "event_starts_in_field_saves_quest_and_blocks_combat",
+      "result": "PASS_OFFLINE",
+      "evidence": "test auto_ai::event_safety::tests::event_starts_in_field_saves_quest_and_blocks_combat ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "event_starts_during_quest",
+      "test": "event_starts_in_field_saves_quest_and_blocks_combat",
+      "result": "PASS_OFFLINE",
+      "evidence": "test auto_ai::event_safety::tests::event_starts_in_field_saves_quest_and_blocks_combat ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "affected_route_transit",
+      "test": "affected_destination_and_transit_are_blocked_but_safe_exit_remains",
+      "result": "PASS_OFFLINE",
+      "evidence": "test data_kb::events::tests::affected_destination_and_transit_are_blocked_but_safe_exit_remains ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "safe_town_before_180_seconds",
+      "test": "safe_arrival_waits_180_seconds_one_mode_request_ack_and_event_end",
+      "result": "PASS_OFFLINE",
+      "evidence": "test auto_ai::event_safety::tests::safe_arrival_waits_180_seconds_one_mode_request_ack_and_event_end ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "training_ack_absent_after_cooldown",
+      "test": "safe_arrival_waits_180_seconds_one_mode_request_ack_and_event_end",
+      "result": "PASS_OFFLINE",
+      "evidence": "test auto_ai::event_safety::tests::safe_arrival_waits_180_seconds_one_mode_request_ack_and_event_end ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "training_ack_event_still_active",
+      "test": "safe_arrival_waits_180_seconds_one_mode_request_ack_and_event_end",
+      "result": "PASS_OFFLINE",
+      "evidence": "test auto_ai::event_safety::tests::safe_arrival_waits_180_seconds_one_mode_request_ack_and_event_end ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "event_ends",
+      "test": "safe_arrival_waits_180_seconds_one_mode_request_ack_and_event_end",
+      "result": "PASS_OFFLINE",
+      "evidence": "test auto_ai::event_safety::tests::safe_arrival_waits_180_seconds_one_mode_request_ack_and_event_end ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "quest_count_unknown_zero_one_ten",
+      "test": "unknown_zero_one_complete_stale_and_conflict_are_distinct",
+      "result": "PASS_OFFLINE",
+      "evidence": "test data_kb::objectives::tests::unknown_zero_one_complete_stale_and_conflict_are_distinct ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "independent_objectives",
+      "test": "same_name_two_objectives_and_collection_remain_independent",
+      "result": "PASS_OFFLINE",
+      "evidence": "test data_kb::objectives::tests::same_name_two_objectives_and_collection_remain_independent ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "two_authoritative_sources_disagree",
+      "test": "exact_killer_and_packed_counter_disagreement_blocks_the_same_task",
+      "result": "PASS_OFFLINE",
+      "evidence": "test data_kb::objectives::tests::exact_killer_and_packed_counter_disagreement_blocks_the_same_task ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "disconnect_cannot_skip_cooldown",
+      "test": "disconnect_restart_and_unknown_time_cannot_skip_safe_residence",
+      "result": "PASS_OFFLINE",
+      "evidence": "test auto_ai::event_safety::tests::disconnect_restart_and_unknown_time_cannot_skip_safe_residence ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "persist_and_reopen_atfarm",
+      "test": "event_checkpoint_survives_reopen_and_isolates_devices",
+      "result": "PASS_OFFLINE",
+      "evidence": "test quest_execution::tests::event_checkpoint_survives_reopen_and_isolates_devices ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "clock_gap_restarts_cooldown",
+      "test": "clock_gap_restarts_cooldown_and_new_event_retires_old_mode_request",
+      "result": "PASS_OFFLINE",
+      "evidence": "test auto_ai::event_safety::tests::clock_gap_restarts_cooldown_and_new_event_retires_old_mode_request ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "teleport_cannot_bypass_event_gate",
+      "test": "final_dispatch_cannot_bypass_event_routes_with_hyperlinks_or_teleports",
+      "result": "PASS_OFFLINE",
+      "evidence": "test data_kb::events::tests::final_dispatch_cannot_bypass_event_routes_with_hyperlinks_or_teleports ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "npc_support_quest_not_kill",
+      "test": "npc_support_quest_never_becomes_a_sumon_kill_objective",
+      "result": "PASS_OFFLINE",
+      "evidence": "test data_kb::objectives::tests::npc_support_quest_never_becomes_a_sumon_kill_objective ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "bounded_safe_return",
+      "test": "safe_return_deadline_stops_without_map_ack_and_survives_movement",
+      "result": "PASS_OFFLINE",
+      "evidence": "test auto_ai::event_safety::tests::safe_return_deadline_stops_without_map_ack_and_survives_movement ... ok",
+      "raw_log": "qa/verify-event-awareness-20261213/final-check/cargo_test.log",
+      "live_result": "NOT_TESTED"
+    },
+    {
+      "scenario": "eligible_alternative_quest",
+      "result": "NOT_IMPLEMENTED",
+      "reason": "Registry contains no execution-ready alternative workflow"
+    },
+    {
+      "scenario": "no_alternative_quest",
+      "result": "PARTIAL",
+      "reason": "Recovery waits; alternative route selection is not implemented"
+    }
+  ],
+  "official_schedule_verification": "VERIFIED_OFFICIAL",
+  "official_schedule_evidence": "qa/verify-event-awareness-20261213/official-schedule-evidence.json",
+  "server_schedule_binding": "UNVERIFIED",
+  "pass_auto_main_quest": false,
+  "level76_reached": false,
+  "main_quest_scope_through76_completed": false,
+  "performance_benchmark": {
+    "cpu_average": null,
+    "cpu_peak": null,
+    "ram_average": null,
+    "ram_peak": null,
+    "performance_improvement_claimed": false
+  },
+  "known_limits": [
+    "No authoritative Task742 counter binding",
+    "No verified server clock or server/build schedule binding",
+    "No execution-ready alternative quest in current registry",
+    "Native in-flight combat cancellation not verified",
+    "Only one PK observation source; independent conflict resolution unavailable",
+    "BUY/CRAFT/TALK/ESCORT/USE_ITEM/completion bindings remain unavailable",
+    "Event catalog update requires rebuilding ATFarm"
+  ],
+  "commit_scope": "New components and review artifacts only; inherited dirty integration files remain in workspace"
+}

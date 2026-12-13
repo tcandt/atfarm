@@ -18,6 +18,8 @@ data = {
     "maps": load("MAP_UNLOCK_REQUIREMENTS")["records"],
     "current": load("CURRENT_CHARACTER_RESEARCH"), "coverage": load("COVERAGE_REPORT"),
     "execution": load("CURRENT_QUEST_EXECUTION") if (OUT / "CURRENT_QUEST_EXECUTION.json").exists() else None,
+    "safety": load("CURRENT_QUEST_SAFETY") if (OUT / "CURRENT_QUEST_SAFETY.json").exists() else None,
+    "event_catalog": json.loads((ROOT / "profiles/kht2/data/EVENT_SCHEDULE_CATALOG.json").read_text(encoding="utf-8")),
     "transitions": load("OBSERVED_QUEST_TRANSITIONS")["records"] if (OUT / "OBSERVED_QUEST_TRANSITIONS.json").exists() else [],
     "implementation": load("IMPLEMENTATION_AUDIT") if (OUT / "IMPLEMENTATION_AUDIT.json").exists() else None,
     "sources": load("SOURCE_EVIDENCE")["records"],
