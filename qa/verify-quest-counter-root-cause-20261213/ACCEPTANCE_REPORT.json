@@ -1,0 +1,753 @@
+{
+  "acceptance": "FAIL_INCOMPLETE",
+  "base_commit": "4817db4",
+  "scope": "Read-only root-cause investigation and QA probes; no runtime counter fix",
+  "classification": {
+    "gameplay": "MANUAL_QA",
+    "history_reader": "VERIFIED_OBSERVATION_OF_HISTORY_ONLY",
+    "pass_auto": false
+  },
+  "controller_isolation": {
+    "atfarm_checkbox": false,
+    "checkbox_checked_at_ms": 1797145593738,
+    "checkbox_source": "Read-only local ATFarm profile API",
+    "autokht_process_observed": false,
+    "oracle_check_scope": "Absent from prior process check and current Windows app inventory",
+    "pin_profile": "coexist_autokht_10384",
+    "game_process_unchanged_during_retention_trial": true
+  },
+  "compatibility": {
+    "stock_sha256": "5707deb382eb6979af03504d5238dc7deb866385b4ae38d7637bf1cc6b219b5c",
+    "runtime_sha256": "e96f37bc06924a095b45299bace3bbdc1a346271bc4c2b5f671ac4f9b62ea12e",
+    "verified_function_ranges": [
+      {
+        "entry": "0x9055a0",
+        "bytes": 223,
+        "stock_sha256": "2c4225feaf3273bbcba80ab9f444e0e92e29f90d1279f8305368b748743e72fa",
+        "runtime_sha256": "2c4225feaf3273bbcba80ab9f444e0e92e29f90d1279f8305368b748743e72fa",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x9056c0",
+        "bytes": 22,
+        "stock_sha256": "924d1972a514216cd96527de727f84f552a91b27701c0db9e95a96982bad8c7d",
+        "runtime_sha256": "924d1972a514216cd96527de727f84f552a91b27701c0db9e95a96982bad8c7d",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x9056e0",
+        "bytes": 138,
+        "stock_sha256": "d7de6aae0f800752c5e212cf3ed868e56c7eeadc0f51205166e1fb335929488c",
+        "runtime_sha256": "d7de6aae0f800752c5e212cf3ed868e56c7eeadc0f51205166e1fb335929488c",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x905780",
+        "bytes": 99,
+        "stock_sha256": "1a790d870fcbde68e706b1078ae027c77462fd532ed3803bac7a2fd7e279071b",
+        "runtime_sha256": "1a790d870fcbde68e706b1078ae027c77462fd532ed3803bac7a2fd7e279071b",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x9088f0",
+        "bytes": 301,
+        "stock_sha256": "8815df94f3f060d4155b64109f5036e63df6e04a566cda41a108a71b13c6045c",
+        "runtime_sha256": "8815df94f3f060d4155b64109f5036e63df6e04a566cda41a108a71b13c6045c",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x9092a0",
+        "bytes": 135,
+        "stock_sha256": "67067d0bb6ee92d7820bb6bf9f41cef5d1291a9eee806268e035c1cb56eb93b0",
+        "runtime_sha256": "67067d0bb6ee92d7820bb6bf9f41cef5d1291a9eee806268e035c1cb56eb93b0",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x8f9a50",
+        "bytes": 22,
+        "stock_sha256": "70a0dbcd96b61a5a4a8a6a8d00046f779039c0917547f59b0a10d10bc442b46a",
+        "runtime_sha256": "70a0dbcd96b61a5a4a8a6a8d00046f779039c0917547f59b0a10d10bc442b46a",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xb1e7c0",
+        "bytes": 421,
+        "stock_sha256": "9ee35eb57b0606ca1d3d5de66cff3ddfe3a5959166a6bcd343430371572f4056",
+        "runtime_sha256": "9ee35eb57b0606ca1d3d5de66cff3ddfe3a5959166a6bcd343430371572f4056",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xc65f30",
+        "bytes": 5491,
+        "stock_sha256": "8ce624401257bf766a340bdb0e9c0aab7e0bc49412da3c7b35cd068205dc4d11",
+        "runtime_sha256": "8ce624401257bf766a340bdb0e9c0aab7e0bc49412da3c7b35cd068205dc4d11",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xc674b0",
+        "bytes": 2900,
+        "stock_sha256": "23afe70753e7f3d25ed8505208cca6267494e9a8dd9e0b882766e816acea378e",
+        "runtime_sha256": "23afe70753e7f3d25ed8505208cca6267494e9a8dd9e0b882766e816acea378e",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xba95f0",
+        "bytes": 243,
+        "stock_sha256": "15106328e6323f332b67f1de92e492b505417cc0336afb69a481848956a13ba8",
+        "runtime_sha256": "15106328e6323f332b67f1de92e492b505417cc0336afb69a481848956a13ba8",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xba7af0",
+        "bytes": 637,
+        "stock_sha256": "b36275a7cf751faddc828ece1e70fefeac363ec862079bd34374ee3743834e0b",
+        "runtime_sha256": "b36275a7cf751faddc828ece1e70fefeac363ec862079bd34374ee3743834e0b",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xa4ff40",
+        "bytes": 1887,
+        "stock_sha256": "d63dc2b4942865dec0fdecd6efcea424703e126d0bc075e8ac89abf8a77a5a1c",
+        "runtime_sha256": "d63dc2b4942865dec0fdecd6efcea424703e126d0bc075e8ac89abf8a77a5a1c",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xc65460",
+        "bytes": 260,
+        "stock_sha256": "c7f361c50117a24ecb8bbe170f5da16b4893c16a83662e5c8e290ad6fd820d2f",
+        "runtime_sha256": "c7f361c50117a24ecb8bbe170f5da16b4893c16a83662e5c8e290ad6fd820d2f",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xba7e10",
+        "bytes": 1838,
+        "stock_sha256": "ea28ba74cb706632594e9ef01e015a318795bcea95abf6548f6fb828aaa8adde",
+        "runtime_sha256": "ea28ba74cb706632594e9ef01e015a318795bcea95abf6548f6fb828aaa8adde",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xba8d30",
+        "bytes": 1135,
+        "stock_sha256": "256ba07734f983b168d3112f86ad68f3d62d486ff8d34c806a4124e4849750c2",
+        "runtime_sha256": "256ba07734f983b168d3112f86ad68f3d62d486ff8d34c806a4124e4849750c2",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xbaef40",
+        "bytes": 170,
+        "stock_sha256": "9306e7af1f9c722c16cc523520bf113dc9aa288ca02042dab3896af6b5c45894",
+        "runtime_sha256": "9306e7af1f9c722c16cc523520bf113dc9aa288ca02042dab3896af6b5c45894",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xba8900",
+        "bytes": 298,
+        "stock_sha256": "6d17986d940f0d8c855c0c9c781602889f94b409cf02cf8ed33e28ad2405011f",
+        "runtime_sha256": "6d17986d940f0d8c855c0c9c781602889f94b409cf02cf8ed33e28ad2405011f",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xba8610",
+        "bytes": 333,
+        "stock_sha256": "b9c9714eba7af7a28b6e43c92c104228659e6ebcb7ca1ccabf3f7d945b9ec432",
+        "runtime_sha256": "b9c9714eba7af7a28b6e43c92c104228659e6ebcb7ca1ccabf3f7d945b9ec432",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xbb0f20",
+        "bytes": 78,
+        "stock_sha256": "40a5c505248ad0debc352e803e14572f131136582e83f3d03267e7b7df2970b7",
+        "runtime_sha256": "40a5c505248ad0debc352e803e14572f131136582e83f3d03267e7b7df2970b7",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xb643d0",
+        "bytes": 399,
+        "stock_sha256": "0e769c7e06f50eca101428e1c7de9e008a716a0a947d9532a31fc94d7d8e1d3e",
+        "runtime_sha256": "0e769c7e06f50eca101428e1c7de9e008a716a0a947d9532a31fc94d7d8e1d3e",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xc70fb0",
+        "bytes": 71,
+        "stock_sha256": "5af02a94a88ddb3f3788d4119bcd989084a7ae0887f1a08dd45d935dd95d871a",
+        "runtime_sha256": "5af02a94a88ddb3f3788d4119bcd989084a7ae0887f1a08dd45d935dd95d871a",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xbafcd0",
+        "bytes": 1526,
+        "stock_sha256": "f8beaaf296c191255636f787c69869c880fbca3997916b1d93a50431e9bc2c23",
+        "runtime_sha256": "f8beaaf296c191255636f787c69869c880fbca3997916b1d93a50431e9bc2c23",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x9de1c0",
+        "bytes": 560,
+        "stock_sha256": "186df96a37b86647931f646ee163d6bcb2376f81c7eb490831746123a97b1c9f",
+        "runtime_sha256": "186df96a37b86647931f646ee163d6bcb2376f81c7eb490831746123a97b1c9f",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x9e12e0",
+        "bytes": 268,
+        "stock_sha256": "a6ce1e5bc3f712ed5a5960201be2b09765737691b316ea32ce8bce5b2a9f8c53",
+        "runtime_sha256": "a6ce1e5bc3f712ed5a5960201be2b09765737691b316ea32ce8bce5b2a9f8c53",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0xba91a0",
+        "bytes": 469,
+        "stock_sha256": "a34d8f7f20df32750247227c4e8b809c49bc8a73229bf8b262055ebf04ea1617",
+        "runtime_sha256": "a34d8f7f20df32750247227c4e8b809c49bc8a73229bf8b262055ebf04ea1617",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x9354b0",
+        "bytes": 311,
+        "stock_sha256": "ae96f77d9336285e385df733fea33655b6575775b117e0a56c33269108f2ee40",
+        "runtime_sha256": "ae96f77d9336285e385df733fea33655b6575775b117e0a56c33269108f2ee40",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x9922a0",
+        "bytes": 161,
+        "stock_sha256": "d19b21c041aa9195e7460ec42da956f45f31e5b549634e114eea32c2197bfb17",
+        "runtime_sha256": "d19b21c041aa9195e7460ec42da956f45f31e5b549634e114eea32c2197bfb17",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x909330",
+        "bytes": 381,
+        "stock_sha256": "2cdd58144b1f09f3755b6ca72ea5c062544be8eb83486c1f8704a6333f7603ba",
+        "runtime_sha256": "2cdd58144b1f09f3755b6ca72ea5c062544be8eb83486c1f8704a6333f7603ba",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x908650",
+        "bytes": 350,
+        "stock_sha256": "b23f5ccdd81659881a80757e036bdb736764c77cde21345197bd1688b3791aec",
+        "runtime_sha256": "b23f5ccdd81659881a80757e036bdb736764c77cde21345197bd1688b3791aec",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x905330",
+        "bytes": 112,
+        "stock_sha256": "3a32457913766f8465a761e2d586de93cb2ed24fac6f5f11bb725c5354938d55",
+        "runtime_sha256": "3a32457913766f8465a761e2d586de93cb2ed24fac6f5f11bb725c5354938d55",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x908450",
+        "bytes": 507,
+        "stock_sha256": "6c539637a9e12977997a86c40b381a239b3c31b9dd37e0742041433f400080d5",
+        "runtime_sha256": "6c539637a9e12977997a86c40b381a239b3c31b9dd37e0742041433f400080d5",
+        "bytes_equal": true
+      },
+      {
+        "entry": "0x8d5c50",
+        "bytes": 449,
+        "stock_sha256": "fac9f623c2d199925f11bc10dfe3378b50a2dd132d2369392d0b662e3ba87eab",
+        "runtime_sha256": "fac9f623c2d199925f11bc10dfe3378b50a2dd132d2369392d0b662e3ba87eab",
+        "bytes_equal": true
+      }
+    ],
+    "limitation": "Static byte equality does not establish live hook equivalence"
+  },
+  "source_observations": {
+    "task_source": [
+      {
+        "task_id": 742,
+        "primary_conditions": 0,
+        "secondary_conditions": 0,
+        "primary_condition_ids": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "secondary_condition_ids": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "task_id": 1714,
+        "primary_conditions": 0,
+        "secondary_conditions": 0,
+        "primary_condition_ids": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "secondary_condition_ids": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "task_id": 756,
+        "primary_conditions": 0,
+        "secondary_conditions": 0,
+        "primary_condition_ids": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "secondary_condition_ids": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "live_task_definitions": [
+      {
+        "definition": {
+          "authorizes_execution": false,
+          "current": null,
+          "primary_condition_ids": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "secondary_condition_ids": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "task_id": 742,
+          "tree_key_matches_payload": true
+        },
+        "nodes_read": 9,
+        "requested_task_id": 742
+      },
+      {
+        "definition": {
+          "authorizes_execution": false,
+          "current": null,
+          "primary_condition_ids": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "secondary_condition_ids": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "task_id": 1714,
+          "tree_key_matches_payload": true
+        },
+        "nodes_read": 13,
+        "requested_task_id": 1714
+      },
+      {
+        "definition": {
+          "authorizes_execution": false,
+          "current": null,
+          "primary_condition_ids": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "secondary_condition_ids": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "task_id": 756,
+          "tree_key_matches_payload": true
+        },
+        "nodes_read": 9,
+        "requested_task_id": 756
+      }
+    ],
+    "native_condition_root_cause": "Task definition has zero primary/secondary condition IDs. 908650 exits on the first zero ID, so no KillerCondition is created. This does not exclude another progress source.",
+    "all_ktask_words_compared": 5000,
+    "ktask_changed_indices_across_manual_kills": [
+      2597,
+      3299,
+      3461
+    ],
+    "changed_word_semantics": "UNVERIFIED; none is bound to Task 742",
+    "sumon_counter": "Independent packed KTask[3288] binding; cannot supply Task 742",
+    "history_layout": {
+      "root_rva": "0x1b1d5b4",
+      "store_offset": "0x658",
+      "vptr_rva": "0x147c5a0",
+      "rtti": "18KWndMessageListBox",
+      "array_offset": "0x78",
+      "count_offset": "0x7c",
+      "capacity_offset": "0x80",
+      "record_text_offset": "0x264",
+      "record_length_offset": "0x54",
+      "observed_capacity": 120,
+      "task_id": null,
+      "objective_id": null,
+      "universal_progress_binding": null
+    },
+    "historical_reported_counts": [
+      1,
+      2
+    ],
+    "retention_trial_reported_counts": [],
+    "retention_trial_exp": 1846,
+    "subsequent_manual_reported_counts": [
+      3
+    ],
+    "third_kill_ktask_changed_indices": [
+      2597,
+      3299,
+      3461
+    ],
+    "retention_result": "1/2 messages evicted with Task 742 active in the same process; a later manual action produced a new 3/10 history line",
+    "history_probe_consistency": "Current probe rejects pointer-array changes even when count/capacity stay constant. A separate post-validation live read succeeded; this does not retrospectively supply the missing contemporaneous Game/RAM/UI equality.",
+    "current_provider_counter": null,
+    "received_packet_task_identity": "NOT_ESTABLISHED",
+    "native_candidate_9354b0": "Rejected: template says channel join, not quest progress",
+    "native_candidate_9922a0": {
+      "destination": "8d5c50 writes a separate tree at KPlayer+0x434c",
+      "observed_tree_count": 0,
+      "task_binding": null,
+      "limitation": "An empty tree in this observation does not establish general semantics"
+    }
+  },
+  "live_matrix": [
+    {
+      "game_message": "1/10",
+      "ram_history": "1/10",
+      "tool_ui": "UNKNOWN/10",
+      "contemporaneous_three_way_pass": false
+    },
+    {
+      "game_message": "2/10",
+      "ram_history": "2/10",
+      "tool_ui": "UNKNOWN/10",
+      "contemporaneous_three_way_pass": false
+    },
+    {
+      "game_message": "3/10",
+      "ram_history": "3/10",
+      "tool_ui": "UNKNOWN/10",
+      "contemporaneous_three_way_pass": false
+    },
+    {
+      "game_message": null,
+      "ram_history": null,
+      "tool_ui": null,
+      "required_milestone": "10/10",
+      "contemporaneous_three_way_pass": false
+    }
+  ],
+  "final_state": {
+    "level": 19,
+    "exp": 1848,
+    "map_id": 203,
+    "pk_mode": "LUYEN_CONG",
+    "task_id": 742,
+    "progress_binding": null,
+    "execution_ready": false,
+    "task_completed": false,
+    "task_turned_in": false,
+    "next_task_verified": false,
+    "level76_verified": false
+  },
+  "remaining_evidence": [
+    "Exact task/objective identity and lifetime for received progress",
+    "Live source for counts after history eviction, map change and game relogin",
+    "Contemporaneous Game = authoritative RAM = ATFarm UI at 1,2,3,10",
+    "Completion and turn-in ACK, next task and Level 76",
+    "Authoritative server clock and current S21/build event schedule applicability"
+  ],
+  "event_verification": {
+    "server_clock": "UNVERIFIED",
+    "schedule_applicability": "UNVERIFIED",
+    "web_search": "No usable result returned",
+    "direct_public_site_read": "https://kht2.tpl.vn/ timed out; no applicability established",
+    "auto_clearance_changed": false
+  },
+  "offline_gates": {
+    "cargo_clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "tests_passed": null,
+      "raw_log": "qa\\verify-quest-counter-root-cause-20261213\\verified-probe-gates\\cargo_clippy.log",
+      "canonical_binary_sha256": "a2e226cca3bea0cda2b612e9e9cfc3c41353cce7812375d4cbada2d2a7004d9f",
+      "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+      "source_fingerprint": "c3dee26a904b5092fd52511e580e76c709e6b79c00389486c2e66849c2da61a9",
+      "build_inputs_unchanged": true
+    },
+    "cargo_test": {
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--workspace"
+      ],
+      "exit_code": 0,
+      "tests_passed": 335,
+      "raw_log": "qa\\verify-quest-counter-root-cause-20261213\\verified-probe-gates\\cargo_test.log",
+      "canonical_binary_sha256": "a2e226cca3bea0cda2b612e9e9cfc3c41353cce7812375d4cbada2d2a7004d9f",
+      "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+      "source_fingerprint": "c3dee26a904b5092fd52511e580e76c709e6b79c00389486c2e66849c2da61a9",
+      "build_inputs_unchanged": true
+    },
+    "desktop_test": {
+      "command": [
+        "pnpm.cmd",
+        "--dir",
+        "apps/desktop",
+        "test"
+      ],
+      "exit_code": 0,
+      "tests_passed": 38,
+      "raw_log": "qa\\verify-quest-counter-root-cause-20261213\\verified-probe-gates\\desktop_test.log",
+      "canonical_binary_sha256": "a2e226cca3bea0cda2b612e9e9cfc3c41353cce7812375d4cbada2d2a7004d9f",
+      "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+      "source_fingerprint": "c3dee26a904b5092fd52511e580e76c709e6b79c00389486c2e66849c2da61a9",
+      "build_inputs_unchanged": true
+    },
+    "desktop_build": {
+      "command": [
+        "pnpm.cmd",
+        "--dir",
+        "apps/desktop",
+        "build"
+      ],
+      "exit_code": 0,
+      "tests_passed": null,
+      "raw_log": "qa\\verify-quest-counter-root-cause-20261213\\verified-probe-gates\\desktop_build.log",
+      "canonical_binary_sha256": "a2e226cca3bea0cda2b612e9e9cfc3c41353cce7812375d4cbada2d2a7004d9f",
+      "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+      "source_fingerprint": "c3dee26a904b5092fd52511e580e76c709e6b79c00389486c2e66849c2da61a9",
+      "build_inputs_unchanged": true
+    },
+    "host_build": {
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "-p",
+        "atfarm-desktop-host",
+        "--bin",
+        "atfarm"
+      ],
+      "exit_code": 0,
+      "tests_passed": null,
+      "raw_log": "qa\\verify-quest-counter-root-cause-20261213\\verified-probe-gates\\host_build.log",
+      "canonical_binary_sha256": "a2e226cca3bea0cda2b612e9e9cfc3c41353cce7812375d4cbada2d2a7004d9f",
+      "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+      "source_fingerprint": "c3dee26a904b5092fd52511e580e76c709e6b79c00389486c2e66849c2da61a9",
+      "build_inputs_unchanged": true
+    }
+  },
+  "local_evidence": [
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/counter-native-comparison.json",
+      "sha256": "6093636c71a677e1cd9174091666c7cb098e9ce35d91a125c0c9ab332855c63c"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/chatdata-lua-producer.json",
+      "sha256": "bf294d60334026eca683a8fcac4d6014e3350229c6b2adc5f2f40ae3c812d416"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/chat-cache-storage.json",
+      "sha256": "1414894186267878e74d25c140ef674325b76f6381231ff9f0a9e7a442bfbe13"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/chat-history-insert.json",
+      "sha256": "1b6a6a23de10a64247a50ff2ffed11131d964705c24af00d8bf8b11c9a27eb45"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/chat-history-ring.json",
+      "sha256": "ce61c5b58be98c953bcc4c82c4f25b5e1925433ccdc21388802be701c247a3d9"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/chat-owned-buffers.json",
+      "sha256": "73ff1afc6a70be089a0707591cf1ef95fd8a0ae3914cf6d0379c081e47932abf"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/packed-progress-receive-candidates.json",
+      "sha256": "a5bf44291e9e3b5e8cd56f31108d7930c0d963b5e67f30d0a53bfd062ee276c3"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/task-and-message-callers.json",
+      "sha256": "c3b077045ea486a2cf90c9648d2330c69a0083bb500adf14434b9c82e40c40aa"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/task-condition-construction.json",
+      "sha256": "b85c8091059222e3eb8fbca4125fb037d1b60270c647c6d53edd3fc4c444e055"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/packed-receive-destination.json",
+      "sha256": "0f4d368f92c9b818ebe271f3e791daf9c893f626aaf697bd61d0a5948fb56901"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/final-typed-history.json",
+      "sha256": "77c310dec225edc45cc254e3b51313221f6cd29c11788e7ff7f6d154289098b4"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/history-retention-final.json",
+      "sha256": "d0d6da9abbbc805b2375d431e5de5c4b0d432193b237320a73bcc1934e6a54c4"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/final-readonly.json",
+      "sha256": "bc501825cc1a5bcd5e2babdee282bde637fdd61c81be0814efe9c2bcd9a15e2f"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/field-before-combat.json",
+      "sha256": "3521022d0c837850e06c86efaa96fa460c16433ebda7916e462c63ebc0ad266d"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/manual-system-2-readonly.json",
+      "sha256": "a75d3e3b936ae7250a7e58c707c578f0a4f93215ba4a128a9b2c8277fffa43b3"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/screenshots/manual-system-1-and-2.png",
+      "sha256": "681fba5268677781e251082b4990e312bf19813d05f5fbe4ad62b73d5e5abc2d"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/screenshots/manual-system-3.png",
+      "sha256": "30c09fee2bcd914444dbcddf06d6e9b886cdc3180076d771fb7769dceafb8bc6"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/manual-third-history.json",
+      "sha256": "15a3a6cdb03d4d053172e94c98417f7e5ca61b024aefe8d480e4f75866ca9372"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/live-task-definitions.json",
+      "sha256": "9fc4a8f780c809622a3d33669afe07fe7c18c4840785863d905761bf1d3d8c3f"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/resume-readonly.json",
+      "sha256": "05ff3b7b7c2f0347fd8eb511a03d9ace8088822d5677df5598b3cc520ff97605"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/manual-selection-readonly.json",
+      "sha256": "2d10d5e8420fdb59e9424aa9f2d1cab7cd44301174222c00361a80be724e6e99"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/post-investigation-readonly.json",
+      "sha256": "95206c8667a564c5c3db5a990c807e5978217fbc1eed340d5647b145ee85943f"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/live-task-and-structured-definitions.json",
+      "sha256": "c70160b25b621dd7c3ec0310e31b5d0275b2c7e626f04427aa0d351e5148eca4"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/post-validation-history.json",
+      "sha256": "ec04527f2557a2728f93153ad4a616de8592da0daa8373ca53f8cefd31b3bedd"
+    },
+    {
+      "path": "qa/verify-quest-counter-root-cause-20261213/verified-probe-gates/offline-gates.json",
+      "sha256": "5933a24091d8102ac4c9cdffd179512666b03e8ff7224d67b9435570e72f40ab"
+    }
+  ],
+  "unperformed": [
+    "No injection, hooks, protection bypass, game RAM writes or native action dispatch",
+    "No new fixtures or new unit tests used as live acceptance",
+    "No runtime engine, UI, navigation, PK guard or execution binding changes",
+    "No game/LDPlayer restart or Oracle gameplay"
+  ],
+  "tool_limitations": [
+    "Prior screenshot helper expired; fresh Windows window selection and game capture succeeded",
+    "Auto-review rejected an unverified menu-coordinate action; it was not retried or bypassed",
+    "Post-build ATFarm checkbox checked through local API; ATFarm window placement not reverified"
+  ],
+  "repository_scope": "Scoped diagnostic files only. Five gates exercised the inherited dirty integrated workspace, which is not claimed reproducible from this commit alone."
+}
