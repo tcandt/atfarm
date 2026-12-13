@@ -275,6 +275,23 @@ export interface WorldSnapshot {
     evidence_source: string | null;
     updated_at_ms: number | null;
     unknown_reason: string | null;
+    observation_refs?: string[];
+  }>;
+  observation_mode?: string | null;
+  quest_history_read_at_ms?: number | null;
+  quest_history_read_error?: string | null;
+  quest_progress_observations?: Array<{
+    evidence_id: string;
+    source: string;
+    target: string;
+    reported_current: number;
+    reported_required: number;
+    captured_at_ms: number;
+    received_at_ms: number | null;
+    quest_id: number | null;
+    objective_id: string | null;
+    target_template_key: number | null;
+    quest_epoch: string | null;
   }>;
   sumon_server_day?: string | null;
   sumon_reset_at_ms?: number | null;

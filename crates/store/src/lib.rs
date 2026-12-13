@@ -1,4 +1,8 @@
+pub mod account_store;
 pub mod instance_store;
+pub mod quest_execution;
+pub mod quest_progress_evidence;
+pub use account_store::{AccountCredential, AccountStore, AccountsLocalFile};
 pub use instance_store::InstanceStore;
 
 use atfarm_contracts::{
@@ -12,7 +16,7 @@ use std::fs;
 use std::path::{Component, Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
-pub const CURRENT_SCHEMA_VERSION: i64 = 1;
+pub const CURRENT_SCHEMA_VERSION: i64 = 3;
 
 #[derive(Clone)]
 pub struct SqliteStore {
@@ -24,7 +28,12 @@ pub struct SqliteStore {
 impl SqliteStore {
     pub fn open_in_memory(evidence_root: impl Into<PathBuf>) -> Result<Self, ServiceError> {
         let conn = Connection::open_in_memory().map_err(|e| {
-            ServiceError::new("DB_OPEN_FAILED", format!("Không thể mở SQLite: {e}"), false, "init")
+            ServiceError::new(
+                "DB_OPEN_FAILED",
+                format!("Không thể mở SQLite: {e}"),
+                false,
+                "init",
+            )
         })?;
         let store = Self {
             conn: Arc::new(Mutex::new(conn)),
@@ -51,7 +60,12 @@ impl SqliteStore {
             })?;
         }
         let conn = Connection::open(&db_path).map_err(|e| {
-            ServiceError::new("DB_OPEN_FAILED", format!("Không thể mở SQLite: {e}"), false, "init")
+            ServiceError::new(
+                "DB_OPEN_FAILED",
+                format!("Không thể mở SQLite: {e}"),
+                false,
+                "init",
+            )
         })?;
         let store = Self {
             conn: Arc::new(Mutex::new(conn)),
@@ -64,7 +78,12 @@ impl SqliteStore {
 
     pub fn initialize_and_migrate(&self, correlation_id: &str) -> Result<(), ServiceError> {
         let mut conn = self.conn.lock().map_err(|_| {
-            ServiceError::new("DB_LOCK_POISONED", "Lỗi khóa cơ sở dữ liệu", false, correlation_id)
+            ServiceError::new(
+                "DB_LOCK_POISONED",
+                "Lỗi khóa cơ sở dữ liệu",
+                false,
+                correlation_id,
+            )
         })?;
 
         conn.execute_batch("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;")
@@ -122,8 +141,19 @@ impl SqliteStore {
         if current_version < CURRENT_SCHEMA_VERSION {
             if let Some(ref db_path) = self.db_path {
                 if db_path.exists() && current_version > 0 {
-                    let backup_path = db_path.with_extension("db.bak");
-                    let _ = fs::copy(db_path, backup_path);
+                    // SQLite copies a coherent database, including committed WAL pages.
+                    let backup_path = db_path.with_extension(format!(
+                        "v{current_version}-{}.bak", uuid::Uuid::new_v4()
+                    ));
+                    conn.execute("VACUUM INTO ?1", [backup_path.to_string_lossy().as_ref()])
+                        .and_then(|_| {
+                            fs::OpenOptions::new().read(true).write(true).open(&backup_path)
+                                .and_then(|file| file.sync_all())
+                                .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))
+                        })
+                        .map_err(|e| ServiceError::new(
+                            "DB_MIGRATION_BACKUP_FAILED", e.to_string(), false, correlation_id,
+                        ))?;
                 }
             }
 
@@ -269,6 +299,12 @@ impl SqliteStore {
                 )
             })?;
 
+            tx.execute_batch(include_str!("quest_execution.sql")).map_err(|e| {
+                ServiceError::new("DB_QUEST_MIGRATION_FAILED", e.to_string(), false, correlation_id)
+            })?;
+            tx.execute_batch(include_str!("quest_progress_evidence.sql")).map_err(|e| {
+                ServiceError::new("DB_PROGRESS_EVIDENCE_MIGRATION_FAILED", e.to_string(), false, correlation_id)
+            })?;
             tx.execute(
                 "INSERT INTO schema_migrations (version, applied_at) VALUES (?1, ?2)",
                 params![CURRENT_SCHEMA_VERSION, chrono::Utc::now().to_rfc3339()],
@@ -292,6 +328,8 @@ impl SqliteStore {
             })?;
         }
 
+        conn.execute_batch(include_str!("event_safety.sql")).map_err(|e|
+            ServiceError::new("DB_EVENT_SAFETY_MIGRATION_FAILED", e.to_string(), false, correlation_id))?;
         drop(conn);
         // Crash reconciliation: mark any active runs from prior process as Blocked (INTERRUPTED_BY_RESTART).
         self.reconcile_interrupted_runs_on_startup(correlation_id)?;
@@ -360,9 +398,9 @@ impl SqliteStore {
             ));
         }
 
-        let tx = conn.transaction().map_err(|e| {
-            ServiceError::new("DB_TX_FAILED", e.to_string(), false, correlation_id)
-        })?;
+        let tx = conn
+            .transaction()
+            .map_err(|e| ServiceError::new("DB_TX_FAILED", e.to_string(), false, correlation_id))?;
 
         let status_str = serde_json::to_value(record.status)
             .ok()
@@ -531,9 +569,9 @@ impl SqliteStore {
         let mut conn = self.conn.lock().map_err(|_| {
             ServiceError::new("DB_LOCK_POISONED", "Lỗi khóa DB", false, correlation_id)
         })?;
-        let tx = conn.transaction().map_err(|e| {
-            ServiceError::new("DB_TX_FAILED", e.to_string(), false, correlation_id)
-        })?;
+        let tx = conn
+            .transaction()
+            .map_err(|e| ServiceError::new("DB_TX_FAILED", e.to_string(), false, correlation_id))?;
 
         let current_rev: u64 = tx
             .query_row(
@@ -558,7 +596,12 @@ impl SqliteStore {
         let next_rev = current_rev + 1;
         let now = chrono::Utc::now().to_rfc3339();
         let serialized = serde_json::to_string(config_json).map_err(|e| {
-            ServiceError::new("JSON_SERIALIZE_FAILED", e.to_string(), false, correlation_id)
+            ServiceError::new(
+                "JSON_SERIALIZE_FAILED",
+                e.to_string(),
+                false,
+                correlation_id,
+            )
         })?;
 
         tx.execute(
@@ -684,7 +727,12 @@ impl SqliteStore {
             ],
         )
         .map_err(|e| {
-            ServiceError::new("DB_PREF_UPSERT_FAILED", e.to_string(), false, correlation_id)
+            ServiceError::new(
+                "DB_PREF_UPSERT_FAILED",
+                e.to_string(),
+                false,
+                correlation_id,
+            )
         })?;
         Ok(())
     }
@@ -764,7 +812,9 @@ impl SqliteStore {
                 run.error_code,
             ],
         )
-        .map_err(|e| ServiceError::new("DB_RUN_SAVE_FAILED", e.to_string(), false, correlation_id))?;
+        .map_err(|e| {
+            ServiceError::new("DB_RUN_SAVE_FAILED", e.to_string(), false, correlation_id)
+        })?;
         Ok(())
     }
 
@@ -833,9 +883,9 @@ impl SqliteStore {
         let mut conn = self.conn.lock().map_err(|_| {
             ServiceError::new("DB_LOCK_POISONED", "Lỗi khóa DB", false, correlation_id)
         })?;
-        let tx = conn.transaction().map_err(|e| {
-            ServiceError::new("DB_TX_FAILED", e.to_string(), false, correlation_id)
-        })?;
+        let tx = conn
+            .transaction()
+            .map_err(|e| ServiceError::new("DB_TX_FAILED", e.to_string(), false, correlation_id))?;
 
         let existing: Option<(String, String)> = tx
             .query_row(
@@ -1019,7 +1069,12 @@ impl SqliteStore {
             ],
         )
         .map_err(|e| {
-            ServiceError::new("DB_OBSERVATION_FAILED", e.to_string(), false, correlation_id)
+            ServiceError::new(
+                "DB_OBSERVATION_FAILED",
+                e.to_string(),
+                false,
+                correlation_id,
+            )
         })?;
         Ok(id)
     }
@@ -1079,8 +1134,20 @@ impl SqliteStore {
         let mut prev_comparable: Option<(u128, String, Option<String>)> = None;
 
         for r in rows {
-            let (id, dev_id, gen, frame_id, amount_str, currency_kind, character_key, source, quality, observed_at) =
-                r.map_err(|e| ServiceError::new("DB_ROW_FAILED", e.to_string(), false, correlation_id))?;
+            let (
+                id,
+                dev_id,
+                gen,
+                frame_id,
+                amount_str,
+                currency_kind,
+                character_key,
+                source,
+                quality,
+                observed_at,
+            ) = r.map_err(|e| {
+                ServiceError::new("DB_ROW_FAILED", e.to_string(), false, correlation_id)
+            })?;
 
             let mut comparable_delta = None;
             if quality == ObservationQuality::Verified && currency_kind != "unknown" {
@@ -1097,7 +1164,8 @@ impl SqliteStore {
                             }
                         }
                     }
-                    prev_comparable = Some((curr_val, currency_kind.clone(), character_key.clone()));
+                    prev_comparable =
+                        Some((curr_val, currency_kind.clone(), character_key.clone()));
                 }
             } else {
                 prev_comparable = None;
@@ -1135,9 +1203,12 @@ impl SqliteStore {
         let rel = Path::new(relative_path);
         if rel.is_absolute()
             || relative_path.contains('\\')
-            || rel
-                .components()
-                .any(|c| matches!(c, Component::ParentDir | Component::Prefix(_) | Component::RootDir))
+            || rel.components().any(|c| {
+                matches!(
+                    c,
+                    Component::ParentDir | Component::Prefix(_) | Component::RootDir
+                )
+            })
         {
             return Err(ServiceError::new(
                 "EVIDENCE_PATH_TRAVERSAL",
@@ -1239,7 +1310,12 @@ impl SqliteStore {
             ServiceError::new("DB_LOCK_POISONED", "Lỗi khóa DB", false, correlation_id)
         })?;
         let json_str = serde_json::to_string(settings).map_err(|e| {
-            ServiceError::new("JSON_SERIALIZE_FAILED", e.to_string(), false, correlation_id)
+            ServiceError::new(
+                "JSON_SERIALIZE_FAILED",
+                e.to_string(),
+                false,
+                correlation_id,
+            )
         })?;
         conn.execute(
             "INSERT INTO settings (key, version, value_json) VALUES ('app_settings', 1, ?1)
@@ -1269,7 +1345,12 @@ impl SqliteStore {
 
         match raw {
             Some(s) => serde_json::from_str(&s).map_err(|e| {
-                ServiceError::new("SETTINGS_PARSE_FAILED", e.to_string(), false, correlation_id)
+                ServiceError::new(
+                    "SETTINGS_PARSE_FAILED",
+                    e.to_string(),
+                    false,
+                    correlation_id,
+                )
             }),
             None => Ok(AppSettings::default()),
         }
@@ -1348,7 +1429,10 @@ mod tests {
             .unwrap();
         assert_eq!(loaded.id, "dev-s7");
         assert_eq!(loaded.first_seen_at, "2026-11-26T08:00:00Z");
-        assert!(!loaded.armed, "Armed MUST be false after restart (ATF-V5-16)");
+        assert!(
+            !loaded.armed,
+            "Armed MUST be false after restart (ATF-V5-16)"
+        );
 
         let runs = store2.list_runs_for_device("dev-s7", "corr-2").unwrap();
         assert_eq!(runs.len(), 1);
@@ -1443,9 +1527,13 @@ mod tests {
             severity: None,
         };
 
-        let dup1 = store.commit_checkpoint_with_event(&cp, &ev, "corr-1").unwrap();
+        let dup1 = store
+            .commit_checkpoint_with_event(&cp, &ev, "corr-1")
+            .unwrap();
         assert!(!dup1);
-        let dup2 = store.commit_checkpoint_with_event(&cp, &ev, "corr-1").unwrap();
+        let dup2 = store
+            .commit_checkpoint_with_event(&cp, &ev, "corr-1")
+            .unwrap();
         assert!(dup2);
         assert_eq!(store.list_checkpoints("run-1", "corr-1").unwrap().len(), 1);
 
@@ -1456,15 +1544,15 @@ mod tests {
         assert_eq!(err.code, "EVIDENCE_PATH_TRAVERSAL");
 
         // Valid evidence registration and tamper detection (E2E-025)
-        let frame_path = tmp.path().join("frames/f1.png");
+        let frame_path = tmp.path().join("frames/f1.bin");
         fs::create_dir_all(frame_path.parent().unwrap()).unwrap();
-        fs::write(&frame_path, b"PNG_DATA_123").unwrap();
+        fs::write(&frame_path, b"TELEMETRY_DATA_123").unwrap();
         let mut hasher = Sha256::new();
-        hasher.update(b"PNG_DATA_123");
+        hasher.update(b"TELEMETRY_DATA_123");
         let digest = hex::encode(hasher.finalize());
 
         store
-            .register_evidence(&digest, "image/png", "frames/f1.png", "failure", "corr-1")
+            .register_evidence(&digest, "application/octet-stream", "frames/f1.bin", "failure", "corr-1")
             .unwrap();
         assert!(store.verify_evidence_digest(&digest, "corr-1").unwrap());
 

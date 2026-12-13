@@ -1002,6 +1002,14 @@ pub struct WorldSnapshot {
     pub quest_safety: Option<crate::quest_safety::QuestSafetyTelemetry>,
     #[serde(default)]
     pub objective_progress: Vec<crate::quest_safety::ObjectiveProgressTelemetry>,
+    #[serde(default)]
+    pub quest_progress_observations: Vec<crate::quest_safety::QuestProgressObservation>,
+    #[serde(default)]
+    pub quest_history_read_at_ms: Option<u64>,
+    #[serde(default)]
+    pub quest_history_read_error: Option<String>,
+    #[serde(default)]
+    pub observation_mode: Option<String>,
 }
 
 impl WorldSnapshot {
@@ -1137,6 +1145,10 @@ impl WorldSnapshot {
             server_clock: None,
             quest_safety: None,
             objective_progress: Vec::new(),
+            quest_progress_observations: Vec::new(),
+            quest_history_read_at_ms: None,
+            quest_history_read_error: None,
+            observation_mode: None,
         }
     }
 

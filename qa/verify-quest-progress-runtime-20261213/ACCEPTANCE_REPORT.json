@@ -1,0 +1,1097 @@
+{
+  "status": "FAIL_INCOMPLETE",
+  "base_commit": "0902a633964496b8554f8986493ef4b45fe0e351",
+  "branch": "codex/sumon-v3-prerequisites",
+  "verified_scope": "Read-only MANUAL_QA runtime, UI observation and SQLite checkpoint integration",
+  "pass_auto": false,
+  "canonical_binary_sha256": "307ce89dbc768accf4fe9e06eee44bfa29145e39053967df2d35131eb69c5622",
+  "cargo_lock_sha256": "c8a3884005f55963ff7e5361fe91295901977c41d6db301d12904bf4d51a24de",
+  "source_fingerprint": "f24711712b4edcf7995f04de17baa854f03185ff6400faa6c36bebacfc96aa3c",
+  "controller_isolation": {
+    "oracle_running": false,
+    "auto_device_enabled": false
+  },
+  "pin_profile": "coexist_autokht_10384",
+  "library_sha256": "e96f37bc06924a095b45299bace3bbdc1a346271bc4c2b5f671ac4f9b62ea12e",
+  "offline_gates": {
+    "cargo_clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 18.965,
+      "source_fingerprint": "f24711712b4edcf7995f04de17baa854f03185ff6400faa6c36bebacfc96aa3c"
+    },
+    "cargo_test": {
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--workspace"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 56.514,
+      "source_fingerprint": "f24711712b4edcf7995f04de17baa854f03185ff6400faa6c36bebacfc96aa3c",
+      "tests_passed": 338
+    },
+    "desktop_test": {
+      "command": [
+        "pnpm.cmd",
+        "--dir",
+        "apps/desktop",
+        "test"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.721,
+      "source_fingerprint": "f24711712b4edcf7995f04de17baa854f03185ff6400faa6c36bebacfc96aa3c",
+      "tests_passed": 39
+    },
+    "desktop_build": {
+      "command": [
+        "pnpm.cmd",
+        "--dir",
+        "apps/desktop",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.078,
+      "source_fingerprint": "f24711712b4edcf7995f04de17baa854f03185ff6400faa6c36bebacfc96aa3c"
+    },
+    "host_build": {
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "-p",
+        "atfarm-desktop-host",
+        "--bin",
+        "atfarm"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 15.395,
+      "source_fingerprint": "f24711712b4edcf7995f04de17baa854f03185ff6400faa6c36bebacfc96aa3c"
+    }
+  },
+  "runtime": {
+    "game_actions": 0,
+    "host_restarted": true,
+    "game_pid_unchanged": true,
+    "game_or_emulator_restarted": false,
+    "before": [
+      {
+        "captured_at_ms": 1797149339955,
+        "observation_mode": "MANUAL_QA",
+        "pid": 21143,
+        "map_id": 200,
+        "level": 19,
+        "pk_mode": "LUYEN_CONG",
+        "sha256_verified": true,
+        "integrity_ok": true,
+        "read_latency_ms": 210,
+        "main_quest": {
+          "branch_id": "kou-zhun",
+          "checkpoint_saved_at_ms": 1797148886020,
+          "detail": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "execution_ready": false,
+          "next_quest_id": null,
+          "objectives": [
+            {
+              "current": null,
+              "kind": "KILL",
+              "objective_id": "kill-con-do",
+              "required": 10,
+              "source": null,
+              "target_name": "Côn đồ"
+            }
+          ],
+          "observed_at_ms": 1797149339955,
+          "quest_id": 742,
+          "reason_code": "QUEST_OBJECTIVE_UNVERIFIED",
+          "state": "BLOCKED",
+          "title": "Nhiệm vụ Khấu Chuẩn",
+          "workflow_verification": "DRAFT",
+          "workflow_version": 3
+        },
+        "objective_progress": [
+          {
+            "evidence_source": null,
+            "last_confirmed_count": null,
+            "objective_id": "kill-con-do",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": null,
+            "observed_ui_count": null,
+            "quest_id": 742,
+            "required_count": 10,
+            "status": "UNKNOWN",
+            "target": "Côn đồ",
+            "unknown_reason": "AUTHORITATIVE_COUNTER_NOT_READ",
+            "updated_at_ms": null
+          },
+          {
+            "evidence_source": "TYPED_MISSION_PROGRESS",
+            "last_confirmed_count": 11,
+            "objective_id": "kill",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": 11,
+            "observed_ui_count": null,
+            "quest_id": 1714,
+            "required_count": 30,
+            "status": "VERIFIED_PROGRESS",
+            "target": "Hủ thi",
+            "unknown_reason": null,
+            "updated_at_ms": 1797149339955
+          }
+        ],
+        "quest_history_read_at_ms": 1797149339955,
+        "quest_history_read_error": null,
+        "quest_progress_observations": [],
+        "quest_safety": {
+          "acknowledged_mode": "LUYEN_CONG",
+          "alternative_quest_id": null,
+          "blocked_maps": [
+            205,
+            604
+          ],
+          "cooldown_remaining_seconds": null,
+          "desired_mode": "LUYEN_CONG",
+          "event_id": "van-tieu-10-phai",
+          "event_status": "UNKNOWN",
+          "mode_conflict": false,
+          "mode_source": "RAM_PK_MODE",
+          "next_window_server_ms": null,
+          "observed_mode": "LUYEN_CONG",
+          "reason": "Lịch sự kiện vẫn cần kiểm tra cho từng bản đồ và tuyến đường.",
+          "requested_mode": null,
+          "safe_maps": [
+            200
+          ],
+          "server_clock_source": null,
+          "state": "READY",
+          "suspended_quest_id": null
+        },
+        "live_task_summary": {
+          "active_task_label": "Nhiệm vụ Khấu Chuẩn #742",
+          "live_action_text": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "objective_summary": "Côn đồ (UNKNOWN/10)"
+        }
+      },
+      {
+        "captured_at_ms": 1797149341397,
+        "observation_mode": "MANUAL_QA",
+        "pid": 21143,
+        "map_id": 200,
+        "level": 19,
+        "pk_mode": "LUYEN_CONG",
+        "sha256_verified": true,
+        "integrity_ok": true,
+        "read_latency_ms": 186,
+        "main_quest": {
+          "branch_id": "kou-zhun",
+          "checkpoint_saved_at_ms": 1797148886020,
+          "detail": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "execution_ready": false,
+          "next_quest_id": null,
+          "objectives": [
+            {
+              "current": null,
+              "kind": "KILL",
+              "objective_id": "kill-con-do",
+              "required": 10,
+              "source": null,
+              "target_name": "Côn đồ"
+            }
+          ],
+          "observed_at_ms": 1797149341397,
+          "quest_id": 742,
+          "reason_code": "QUEST_OBJECTIVE_UNVERIFIED",
+          "state": "BLOCKED",
+          "title": "Nhiệm vụ Khấu Chuẩn",
+          "workflow_verification": "DRAFT",
+          "workflow_version": 3
+        },
+        "objective_progress": [
+          {
+            "evidence_source": null,
+            "last_confirmed_count": null,
+            "objective_id": "kill-con-do",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": null,
+            "observed_ui_count": null,
+            "quest_id": 742,
+            "required_count": 10,
+            "status": "UNKNOWN",
+            "target": "Côn đồ",
+            "unknown_reason": "AUTHORITATIVE_COUNTER_NOT_READ",
+            "updated_at_ms": null
+          },
+          {
+            "evidence_source": "TYPED_MISSION_PROGRESS",
+            "last_confirmed_count": 11,
+            "objective_id": "kill",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": 11,
+            "observed_ui_count": null,
+            "quest_id": 1714,
+            "required_count": 30,
+            "status": "VERIFIED_PROGRESS",
+            "target": "Hủ thi",
+            "unknown_reason": null,
+            "updated_at_ms": 1797149341397
+          }
+        ],
+        "quest_history_read_at_ms": 1797149341397,
+        "quest_history_read_error": null,
+        "quest_progress_observations": [],
+        "quest_safety": {
+          "acknowledged_mode": "LUYEN_CONG",
+          "alternative_quest_id": null,
+          "blocked_maps": [
+            205,
+            604
+          ],
+          "cooldown_remaining_seconds": null,
+          "desired_mode": "LUYEN_CONG",
+          "event_id": "van-tieu-10-phai",
+          "event_status": "UNKNOWN",
+          "mode_conflict": false,
+          "mode_source": "RAM_PK_MODE",
+          "next_window_server_ms": null,
+          "observed_mode": "LUYEN_CONG",
+          "reason": "Lịch sự kiện vẫn cần kiểm tra cho từng bản đồ và tuyến đường.",
+          "requested_mode": null,
+          "safe_maps": [
+            200
+          ],
+          "server_clock_source": null,
+          "state": "READY",
+          "suspended_quest_id": null
+        },
+        "live_task_summary": {
+          "active_task_label": "Nhiệm vụ Khấu Chuẩn #742",
+          "live_action_text": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "objective_summary": "Côn đồ (UNKNOWN/10)"
+        }
+      },
+      {
+        "captured_at_ms": 1797149342919,
+        "observation_mode": "MANUAL_QA",
+        "pid": 21143,
+        "map_id": 200,
+        "level": 19,
+        "pk_mode": "LUYEN_CONG",
+        "sha256_verified": true,
+        "integrity_ok": true,
+        "read_latency_ms": 138,
+        "main_quest": {
+          "branch_id": "kou-zhun",
+          "checkpoint_saved_at_ms": 1797148886020,
+          "detail": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "execution_ready": false,
+          "next_quest_id": null,
+          "objectives": [
+            {
+              "current": null,
+              "kind": "KILL",
+              "objective_id": "kill-con-do",
+              "required": 10,
+              "source": null,
+              "target_name": "Côn đồ"
+            }
+          ],
+          "observed_at_ms": 1797149342919,
+          "quest_id": 742,
+          "reason_code": "QUEST_OBJECTIVE_UNVERIFIED",
+          "state": "BLOCKED",
+          "title": "Nhiệm vụ Khấu Chuẩn",
+          "workflow_verification": "DRAFT",
+          "workflow_version": 3
+        },
+        "objective_progress": [
+          {
+            "evidence_source": null,
+            "last_confirmed_count": null,
+            "objective_id": "kill-con-do",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": null,
+            "observed_ui_count": null,
+            "quest_id": 742,
+            "required_count": 10,
+            "status": "UNKNOWN",
+            "target": "Côn đồ",
+            "unknown_reason": "AUTHORITATIVE_COUNTER_NOT_READ",
+            "updated_at_ms": null
+          },
+          {
+            "evidence_source": "TYPED_MISSION_PROGRESS",
+            "last_confirmed_count": 11,
+            "objective_id": "kill",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": 11,
+            "observed_ui_count": null,
+            "quest_id": 1714,
+            "required_count": 30,
+            "status": "VERIFIED_PROGRESS",
+            "target": "Hủ thi",
+            "unknown_reason": null,
+            "updated_at_ms": 1797149342919
+          }
+        ],
+        "quest_history_read_at_ms": 1797149342919,
+        "quest_history_read_error": null,
+        "quest_progress_observations": [],
+        "quest_safety": {
+          "acknowledged_mode": "LUYEN_CONG",
+          "alternative_quest_id": null,
+          "blocked_maps": [
+            205,
+            604
+          ],
+          "cooldown_remaining_seconds": null,
+          "desired_mode": "LUYEN_CONG",
+          "event_id": "van-tieu-10-phai",
+          "event_status": "UNKNOWN",
+          "mode_conflict": false,
+          "mode_source": "RAM_PK_MODE",
+          "next_window_server_ms": null,
+          "observed_mode": "LUYEN_CONG",
+          "reason": "Lịch sự kiện vẫn cần kiểm tra cho từng bản đồ và tuyến đường.",
+          "requested_mode": null,
+          "safe_maps": [
+            200
+          ],
+          "server_clock_source": null,
+          "state": "READY",
+          "suspended_quest_id": null
+        },
+        "live_task_summary": {
+          "active_task_label": "Nhiệm vụ Khấu Chuẩn #742",
+          "live_action_text": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "objective_summary": "Côn đồ (UNKNOWN/10)"
+        }
+      }
+    ],
+    "after": [
+      {
+        "captured_at_ms": 1797150808400,
+        "observation_mode": "MANUAL_QA",
+        "pid": 21143,
+        "map_id": 200,
+        "level": 19,
+        "pk_mode": "LUYEN_CONG",
+        "sha256_verified": true,
+        "integrity_ok": true,
+        "read_latency_ms": 254,
+        "main_quest": {
+          "branch_id": "kou-zhun",
+          "checkpoint_saved_at_ms": 1797150717651,
+          "detail": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "execution_ready": false,
+          "next_quest_id": null,
+          "objectives": [
+            {
+              "current": null,
+              "kind": "KILL",
+              "objective_id": "kill-con-do",
+              "required": 10,
+              "source": null,
+              "target_name": "Côn đồ"
+            }
+          ],
+          "observed_at_ms": 1797150808400,
+          "quest_id": 742,
+          "reason_code": "QUEST_OBJECTIVE_UNVERIFIED",
+          "state": "BLOCKED",
+          "title": "Nhiệm vụ Khấu Chuẩn",
+          "workflow_verification": "DRAFT",
+          "workflow_version": 3
+        },
+        "objective_progress": [
+          {
+            "evidence_source": null,
+            "last_confirmed_count": null,
+            "objective_id": "kill-con-do",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": null,
+            "observed_ui_count": null,
+            "quest_id": 742,
+            "required_count": 10,
+            "status": "UNKNOWN",
+            "target": "Côn đồ",
+            "unknown_reason": "AUTHORITATIVE_COUNTER_NOT_READ",
+            "updated_at_ms": null
+          },
+          {
+            "evidence_source": "TYPED_MISSION_PROGRESS",
+            "last_confirmed_count": 11,
+            "objective_id": "kill",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": 11,
+            "observed_ui_count": null,
+            "quest_id": 1714,
+            "required_count": 30,
+            "status": "VERIFIED_PROGRESS",
+            "target": "Hủ thi",
+            "unknown_reason": null,
+            "updated_at_ms": 1797150808400
+          }
+        ],
+        "quest_history_read_at_ms": 1797150808400,
+        "quest_history_read_error": null,
+        "quest_progress_observations": [],
+        "quest_safety": {
+          "acknowledged_mode": "LUYEN_CONG",
+          "alternative_quest_id": null,
+          "blocked_maps": [
+            205,
+            604
+          ],
+          "cooldown_remaining_seconds": null,
+          "desired_mode": "LUYEN_CONG",
+          "event_id": "van-tieu-10-phai",
+          "event_status": "UNKNOWN",
+          "mode_conflict": false,
+          "mode_source": "RAM_PK_MODE",
+          "next_window_server_ms": null,
+          "observed_mode": "LUYEN_CONG",
+          "reason": "Lịch sự kiện vẫn cần kiểm tra cho từng bản đồ và tuyến đường.",
+          "requested_mode": null,
+          "safe_maps": [
+            200
+          ],
+          "server_clock_source": null,
+          "state": "READY",
+          "suspended_quest_id": null
+        },
+        "live_task_summary": {
+          "active_task_label": "Nhiệm vụ Khấu Chuẩn #742",
+          "live_action_text": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "objective_summary": "Côn đồ (UNKNOWN/10)"
+        }
+      },
+      {
+        "captured_at_ms": 1797150809897,
+        "observation_mode": "MANUAL_QA",
+        "pid": 21143,
+        "map_id": 200,
+        "level": 19,
+        "pk_mode": "LUYEN_CONG",
+        "sha256_verified": true,
+        "integrity_ok": true,
+        "read_latency_ms": 129,
+        "main_quest": {
+          "branch_id": "kou-zhun",
+          "checkpoint_saved_at_ms": 1797150717651,
+          "detail": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "execution_ready": false,
+          "next_quest_id": null,
+          "objectives": [
+            {
+              "current": null,
+              "kind": "KILL",
+              "objective_id": "kill-con-do",
+              "required": 10,
+              "source": null,
+              "target_name": "Côn đồ"
+            }
+          ],
+          "observed_at_ms": 1797150809897,
+          "quest_id": 742,
+          "reason_code": "QUEST_OBJECTIVE_UNVERIFIED",
+          "state": "BLOCKED",
+          "title": "Nhiệm vụ Khấu Chuẩn",
+          "workflow_verification": "DRAFT",
+          "workflow_version": 3
+        },
+        "objective_progress": [
+          {
+            "evidence_source": null,
+            "last_confirmed_count": null,
+            "objective_id": "kill-con-do",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": null,
+            "observed_ui_count": null,
+            "quest_id": 742,
+            "required_count": 10,
+            "status": "UNKNOWN",
+            "target": "Côn đồ",
+            "unknown_reason": "AUTHORITATIVE_COUNTER_NOT_READ",
+            "updated_at_ms": null
+          },
+          {
+            "evidence_source": "TYPED_MISSION_PROGRESS",
+            "last_confirmed_count": 11,
+            "objective_id": "kill",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": 11,
+            "observed_ui_count": null,
+            "quest_id": 1714,
+            "required_count": 30,
+            "status": "VERIFIED_PROGRESS",
+            "target": "Hủ thi",
+            "unknown_reason": null,
+            "updated_at_ms": 1797150809897
+          }
+        ],
+        "quest_history_read_at_ms": 1797150809897,
+        "quest_history_read_error": null,
+        "quest_progress_observations": [],
+        "quest_safety": {
+          "acknowledged_mode": "LUYEN_CONG",
+          "alternative_quest_id": null,
+          "blocked_maps": [
+            205,
+            604
+          ],
+          "cooldown_remaining_seconds": null,
+          "desired_mode": "LUYEN_CONG",
+          "event_id": "van-tieu-10-phai",
+          "event_status": "UNKNOWN",
+          "mode_conflict": false,
+          "mode_source": "RAM_PK_MODE",
+          "next_window_server_ms": null,
+          "observed_mode": "LUYEN_CONG",
+          "reason": "Lịch sự kiện vẫn cần kiểm tra cho từng bản đồ và tuyến đường.",
+          "requested_mode": null,
+          "safe_maps": [
+            200
+          ],
+          "server_clock_source": null,
+          "state": "READY",
+          "suspended_quest_id": null
+        },
+        "live_task_summary": {
+          "active_task_label": "Nhiệm vụ Khấu Chuẩn #742",
+          "live_action_text": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "objective_summary": "Côn đồ (UNKNOWN/10)"
+        }
+      },
+      {
+        "captured_at_ms": 1797150811277,
+        "observation_mode": "MANUAL_QA",
+        "pid": 21143,
+        "map_id": 200,
+        "level": 19,
+        "pk_mode": "LUYEN_CONG",
+        "sha256_verified": true,
+        "integrity_ok": true,
+        "read_latency_ms": 184,
+        "main_quest": {
+          "branch_id": "kou-zhun",
+          "checkpoint_saved_at_ms": 1797150717651,
+          "detail": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "execution_ready": false,
+          "next_quest_id": null,
+          "objectives": [
+            {
+              "current": null,
+              "kind": "KILL",
+              "objective_id": "kill-con-do",
+              "required": 10,
+              "source": null,
+              "target_name": "Côn đồ"
+            }
+          ],
+          "observed_at_ms": 1797150811277,
+          "quest_id": 742,
+          "reason_code": "QUEST_OBJECTIVE_UNVERIFIED",
+          "state": "BLOCKED",
+          "title": "Nhiệm vụ Khấu Chuẩn",
+          "workflow_verification": "DRAFT",
+          "workflow_version": 3
+        },
+        "objective_progress": [
+          {
+            "evidence_source": null,
+            "last_confirmed_count": null,
+            "objective_id": "kill-con-do",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": null,
+            "observed_ui_count": null,
+            "quest_id": 742,
+            "required_count": 10,
+            "status": "UNKNOWN",
+            "target": "Côn đồ",
+            "unknown_reason": "AUTHORITATIVE_COUNTER_NOT_READ",
+            "updated_at_ms": null
+          },
+          {
+            "evidence_source": "TYPED_MISSION_PROGRESS",
+            "last_confirmed_count": 11,
+            "objective_id": "kill",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": 11,
+            "observed_ui_count": null,
+            "quest_id": 1714,
+            "required_count": 30,
+            "status": "VERIFIED_PROGRESS",
+            "target": "Hủ thi",
+            "unknown_reason": null,
+            "updated_at_ms": 1797150811277
+          }
+        ],
+        "quest_history_read_at_ms": 1797150811277,
+        "quest_history_read_error": null,
+        "quest_progress_observations": [],
+        "quest_safety": {
+          "acknowledged_mode": "LUYEN_CONG",
+          "alternative_quest_id": null,
+          "blocked_maps": [
+            205,
+            604
+          ],
+          "cooldown_remaining_seconds": null,
+          "desired_mode": "LUYEN_CONG",
+          "event_id": "van-tieu-10-phai",
+          "event_status": "UNKNOWN",
+          "mode_conflict": false,
+          "mode_source": "RAM_PK_MODE",
+          "next_window_server_ms": null,
+          "observed_mode": "LUYEN_CONG",
+          "reason": "Lịch sự kiện vẫn cần kiểm tra cho từng bản đồ và tuyến đường.",
+          "requested_mode": null,
+          "safe_maps": [
+            200
+          ],
+          "server_clock_source": null,
+          "state": "READY",
+          "suspended_quest_id": null
+        },
+        "live_task_summary": {
+          "active_task_label": "Nhiệm vụ Khấu Chuẩn #742",
+          "live_action_text": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "objective_summary": "Côn đồ (UNKNOWN/10)"
+        }
+      }
+    ],
+    "checkpoint_before": {
+      "quest_id": 742,
+      "state": "BLOCKED",
+      "evidence_ref": "MANUAL_QA_READ_ONLY_PROVIDER",
+      "character_key": null,
+      "objectives": [
+        [
+          "kill-con-do",
+          null,
+          10,
+          null
+        ]
+      ]
+    },
+    "checkpoint_after": {
+      "quest_id": 742,
+      "state": "BLOCKED",
+      "evidence_ref": "MANUAL_QA_READ_ONLY_PROVIDER",
+      "character_key": null,
+      "objectives": [
+        [
+          "kill-con-do",
+          null,
+          10,
+          null
+        ]
+      ]
+    },
+    "schema_version": 3,
+    "live_history_observation_count": 0,
+    "live_history_persistence_with_nonempty_records": "UNVERIFIED",
+    "latency_target_150ms": "NOT_ESTABLISHED"
+  },
+  "focused_static_callers": [
+    {
+      "entry": "0xba7e10",
+      "bytes": 1838,
+      "extent_source": "ELF .eh_frame FDE",
+      "bytes_equal": true,
+      "stock_sha256": "ea28ba74cb706632594e9ef01e015a318795bcea95abf6548f6fb828aaa8adde",
+      "runtime_sha256": "ea28ba74cb706632594e9ef01e015a318795bcea95abf6548f6fb828aaa8adde",
+      "provider_image_base": "0x10000",
+      "provider_selected_address": "0xbb7e10",
+      "decompilation_sha256": "33aba812d83abaa59ad001b6c111a79020907d8bb0fb12c50a04d0f16c932bbe",
+      "finding": "Chat formatting/distribution into the shared history store; no established quest lifetime identity"
+    },
+    {
+      "entry": "0xba91a0",
+      "bytes": 469,
+      "extent_source": "ELF .eh_frame FDE",
+      "bytes_equal": true,
+      "stock_sha256": "a34d8f7f20df32750247227c4e8b809c49bc8a73229bf8b262055ebf04ea1617",
+      "runtime_sha256": "a34d8f7f20df32750247227c4e8b809c49bc8a73229bf8b262055ebf04ea1617",
+      "provider_image_base": "0x10000",
+      "provider_selected_address": "0xbb91a0",
+      "decompilation_sha256": "b69b1972e2e15c68fb7c8c8d0629922ef4ac629077efbaec0e4928f077c583b9",
+      "finding": "Chat formatting/distribution into the shared history store; no established quest lifetime identity"
+    }
+  ],
+  "static_limitations": [
+    "The first absolute-address Ghidra output selected the wrong function and is excluded.",
+    "Corrected decompilations use provider image base 0x10000 plus ELF RVA.",
+    "Static caller inspection does not establish received TASK_REV identity or live progress binding."
+  ],
+  "resumed_manual_qa": {
+    "status": "FAIL_INCOMPLETE",
+    "fresh_provider_samples": [
+      {
+        "captured_at_ms": 1797153266912,
+        "observation_mode": "MANUAL_QA",
+        "pid": 21143,
+        "map_id": 203,
+        "level": 19,
+        "pk_mode": "LUYEN_CONG",
+        "sha256_verified": true,
+        "integrity_ok": true,
+        "read_latency_ms": 185,
+        "main_quest": {
+          "branch_id": "kou-zhun",
+          "checkpoint_saved_at_ms": 1797153011754,
+          "detail": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "execution_ready": false,
+          "next_quest_id": null,
+          "objectives": [
+            {
+              "current": null,
+              "kind": "KILL",
+              "objective_id": "kill-con-do",
+              "required": 10,
+              "source": null,
+              "target_name": "Côn đồ"
+            }
+          ],
+          "observed_at_ms": 1797153266912,
+          "quest_id": 742,
+          "reason_code": "QUEST_OBJECTIVE_UNVERIFIED",
+          "state": "BLOCKED",
+          "title": "Nhiệm vụ Khấu Chuẩn",
+          "workflow_verification": "DRAFT",
+          "workflow_version": 3
+        },
+        "objective_progress": [
+          {
+            "evidence_source": null,
+            "last_confirmed_count": null,
+            "objective_id": "kill-con-do",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": null,
+            "observed_ui_count": null,
+            "quest_id": 742,
+            "required_count": 10,
+            "status": "UNKNOWN",
+            "target": "Côn đồ",
+            "unknown_reason": "AUTHORITATIVE_COUNTER_NOT_READ",
+            "updated_at_ms": null
+          },
+          {
+            "evidence_source": "TYPED_MISSION_PROGRESS",
+            "last_confirmed_count": 11,
+            "objective_id": "kill",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": 11,
+            "observed_ui_count": null,
+            "quest_id": 1714,
+            "required_count": 30,
+            "status": "VERIFIED_PROGRESS",
+            "target": "Hủ thi",
+            "unknown_reason": null,
+            "updated_at_ms": 1797153266912
+          }
+        ],
+        "quest_history_read_at_ms": 1797153266912,
+        "quest_history_read_error": null,
+        "quest_progress_observations": [],
+        "quest_safety": {
+          "acknowledged_mode": "LUYEN_CONG",
+          "alternative_quest_id": null,
+          "blocked_maps": [
+            205,
+            604
+          ],
+          "cooldown_remaining_seconds": null,
+          "desired_mode": "LUYEN_CONG",
+          "event_id": "van-tieu-10-phai",
+          "event_status": "UNKNOWN",
+          "mode_conflict": false,
+          "mode_source": "RAM_PK_MODE",
+          "next_window_server_ms": null,
+          "observed_mode": "LUYEN_CONG",
+          "reason": "Lịch sự kiện vẫn cần kiểm tra cho từng bản đồ và tuyến đường.",
+          "requested_mode": null,
+          "safe_maps": [
+            200
+          ],
+          "server_clock_source": null,
+          "state": "READY",
+          "suspended_quest_id": null
+        },
+        "live_task_summary": {
+          "active_task_label": "Nhiệm vụ Khấu Chuẩn #742",
+          "live_action_text": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "objective_summary": "Côn đồ (UNKNOWN/10)"
+        }
+      },
+      {
+        "captured_at_ms": 1797153268329,
+        "observation_mode": "MANUAL_QA",
+        "pid": 21143,
+        "map_id": 203,
+        "level": 19,
+        "pk_mode": "LUYEN_CONG",
+        "sha256_verified": true,
+        "integrity_ok": true,
+        "read_latency_ms": 172,
+        "main_quest": {
+          "branch_id": "kou-zhun",
+          "checkpoint_saved_at_ms": 1797153011754,
+          "detail": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "execution_ready": false,
+          "next_quest_id": null,
+          "objectives": [
+            {
+              "current": null,
+              "kind": "KILL",
+              "objective_id": "kill-con-do",
+              "required": 10,
+              "source": null,
+              "target_name": "Côn đồ"
+            }
+          ],
+          "observed_at_ms": 1797153268329,
+          "quest_id": 742,
+          "reason_code": "QUEST_OBJECTIVE_UNVERIFIED",
+          "state": "BLOCKED",
+          "title": "Nhiệm vụ Khấu Chuẩn",
+          "workflow_verification": "DRAFT",
+          "workflow_version": 3
+        },
+        "objective_progress": [
+          {
+            "evidence_source": null,
+            "last_confirmed_count": null,
+            "objective_id": "kill-con-do",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": null,
+            "observed_ui_count": null,
+            "quest_id": 742,
+            "required_count": 10,
+            "status": "UNKNOWN",
+            "target": "Côn đồ",
+            "unknown_reason": "AUTHORITATIVE_COUNTER_NOT_READ",
+            "updated_at_ms": null
+          },
+          {
+            "evidence_source": "TYPED_MISSION_PROGRESS",
+            "last_confirmed_count": 11,
+            "objective_id": "kill",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": 11,
+            "observed_ui_count": null,
+            "quest_id": 1714,
+            "required_count": 30,
+            "status": "VERIFIED_PROGRESS",
+            "target": "Hủ thi",
+            "unknown_reason": null,
+            "updated_at_ms": 1797153268329
+          }
+        ],
+        "quest_history_read_at_ms": 1797153268329,
+        "quest_history_read_error": null,
+        "quest_progress_observations": [],
+        "quest_safety": {
+          "acknowledged_mode": "LUYEN_CONG",
+          "alternative_quest_id": null,
+          "blocked_maps": [
+            205,
+            604
+          ],
+          "cooldown_remaining_seconds": null,
+          "desired_mode": "LUYEN_CONG",
+          "event_id": "van-tieu-10-phai",
+          "event_status": "UNKNOWN",
+          "mode_conflict": false,
+          "mode_source": "RAM_PK_MODE",
+          "next_window_server_ms": null,
+          "observed_mode": "LUYEN_CONG",
+          "reason": "Lịch sự kiện vẫn cần kiểm tra cho từng bản đồ và tuyến đường.",
+          "requested_mode": null,
+          "safe_maps": [
+            200
+          ],
+          "server_clock_source": null,
+          "state": "READY",
+          "suspended_quest_id": null
+        },
+        "live_task_summary": {
+          "active_task_label": "Nhiệm vụ Khấu Chuẩn #742",
+          "live_action_text": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "objective_summary": "Côn đồ (UNKNOWN/10)"
+        }
+      },
+      {
+        "captured_at_ms": 1797153269758,
+        "observation_mode": "MANUAL_QA",
+        "pid": 21143,
+        "map_id": 203,
+        "level": 19,
+        "pk_mode": "LUYEN_CONG",
+        "sha256_verified": true,
+        "integrity_ok": true,
+        "read_latency_ms": 132,
+        "main_quest": {
+          "branch_id": "kou-zhun",
+          "checkpoint_saved_at_ms": 1797153011754,
+          "detail": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "execution_ready": false,
+          "next_quest_id": null,
+          "objectives": [
+            {
+              "current": null,
+              "kind": "KILL",
+              "objective_id": "kill-con-do",
+              "required": 10,
+              "source": null,
+              "target_name": "Côn đồ"
+            }
+          ],
+          "observed_at_ms": 1797153269758,
+          "quest_id": 742,
+          "reason_code": "QUEST_OBJECTIVE_UNVERIFIED",
+          "state": "BLOCKED",
+          "title": "Nhiệm vụ Khấu Chuẩn",
+          "workflow_verification": "DRAFT",
+          "workflow_version": 3
+        },
+        "objective_progress": [
+          {
+            "evidence_source": null,
+            "last_confirmed_count": null,
+            "objective_id": "kill-con-do",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": null,
+            "observed_ui_count": null,
+            "quest_id": 742,
+            "required_count": 10,
+            "status": "UNKNOWN",
+            "target": "Côn đồ",
+            "unknown_reason": "AUTHORITATIVE_COUNTER_NOT_READ",
+            "updated_at_ms": null
+          },
+          {
+            "evidence_source": "TYPED_MISSION_PROGRESS",
+            "last_confirmed_count": 11,
+            "objective_id": "kill",
+            "objective_type": "KILL",
+            "observation_refs": [],
+            "observed_count": 11,
+            "observed_ui_count": null,
+            "quest_id": 1714,
+            "required_count": 30,
+            "status": "VERIFIED_PROGRESS",
+            "target": "Hủ thi",
+            "unknown_reason": null,
+            "updated_at_ms": 1797153269758
+          }
+        ],
+        "quest_history_read_at_ms": 1797153269758,
+        "quest_history_read_error": null,
+        "quest_progress_observations": [],
+        "quest_safety": {
+          "acknowledged_mode": "LUYEN_CONG",
+          "alternative_quest_id": null,
+          "blocked_maps": [
+            205,
+            604
+          ],
+          "cooldown_remaining_seconds": null,
+          "desired_mode": "LUYEN_CONG",
+          "event_id": "van-tieu-10-phai",
+          "event_status": "UNKNOWN",
+          "mode_conflict": false,
+          "mode_source": "RAM_PK_MODE",
+          "next_window_server_ms": null,
+          "observed_mode": "LUYEN_CONG",
+          "reason": "Lịch sự kiện vẫn cần kiểm tra cho từng bản đồ và tuyến đường.",
+          "requested_mode": null,
+          "safe_maps": [
+            200
+          ],
+          "server_clock_source": null,
+          "state": "READY",
+          "suspended_quest_id": null
+        },
+        "live_task_summary": {
+          "active_task_label": "Nhiệm vụ Khấu Chuẩn #742",
+          "live_action_text": "Chưa xác minh bộ đếm Côn đồ (KILL) cho Task 742; không dùng 0/1 thay thế",
+          "objective_summary": "Côn đồ (UNKNOWN/10)"
+        }
+      }
+    ],
+    "controller_isolation": {
+      "oracle_running": false,
+      "auto_device_enabled": false
+    },
+    "evidence_archive_rows": 0,
+    "game_or_emulator_restarted": false,
+    "map_transition_observed": [
+      200,
+      203
+    ],
+    "new_kill_milestones": [],
+    "combat_actions_executed": 0,
+    "combat_selection": "AUTOMATIC_APPROVAL_REVIEW_REJECTED",
+    "rejection_reason": "The clicked coordinate did not establish an unambiguous monster selection.",
+    "rejected_action_retried_or_bypassed": false,
+    "task742_current": null,
+    "next_task": null,
+    "observer_restart_reason": "MANUAL_QA_STOPPED_ON_CONTROLLER_OR_PIN_CHANGE",
+    "qa_polling_limit_seconds": 5,
+    "screenshots_local_only": [
+      "screenshots/resumed-atfarm-map203.png",
+      "screenshots/resumed-game-map203.png"
+    ]
+  },
+  "manual_visual_observations": {
+    "server_label": "S21. Kim Quy (07/11)",
+    "build_label": "v10384",
+    "map": "Biện Kinh",
+    "task742_still_visible": true,
+    "atfarm_mode_label": "MANUAL_QA",
+    "atfarm_task742": "UNKNOWN/10",
+    "atfarm_task1714": "11/30 VERIFIED_PROGRESS",
+    "screenshots_local_only": [
+      "screenshots/game-city.png",
+      "screenshots/manual-qa-runtime.png",
+      "screenshots/objective-sources.png"
+    ]
+  },
+  "remaining": [
+    "Task742 exact received-progress and acceptance-lifetime binding",
+    "Contemporaneous Game/RAM/ATFarm UI 1/2/3/10 verification",
+    "Nonempty live observation archive/restart verification",
+    "Known-count continuity across map/task changes and relogin",
+    "Task742 completion and turn-in ACK, actual next Task and Level76",
+    "Verified current-server clock and S21 event-schedule applicability"
+  ],
+  "git_scope": "Tests ran in the inherited dirty workspace. The scoped integration commit does not include all pre-existing untracked infrastructure and catalogs; these receipts do not establish a clean-checkout build."
+}

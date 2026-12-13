@@ -2,7 +2,8 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 
 use atfarm_contracts::{
-    DeviceLogEntry, DeviceRuntimeView, InstanceProfile, LogCategory, LogLevel,
+    DeviceLogEntry, DeviceRuntimeView, GameTelemetryPayload, InstanceProfile, LogCategory,
+    LogLevel, TaskStatusUpdate, WorldSnapshot,
 };
 use atfarm_desktop_host::{
     AccountDetails, AccountsConfig, AppProfile, AppRegistry, DesktopAppHost, EmulatorDevice,
@@ -19,6 +20,44 @@ use std::sync::Arc;
 use std::thread;
 use tauri::{Emitter, Manager};
 use tokio::sync::mpsc;
+
+static SPEC25_UI_EVIDENCE: std::sync::Mutex<Option<serde_json::Value>> = std::sync::Mutex::new(None);
+
+fn place_left_of_emulator(window: &tauri::WebviewWindow) -> Result<(), String> {
+    use atfarm_desktop_host::ldplayer::{app_position_left_of, visible_window_rect};
+    let emulator = visible_window_rect("LDPlayer-1")?;
+    window.unmaximize().map_err(|e| e.to_string())?;
+    window.unminimize().map_err(|e| e.to_string())?;
+    window.set_size(tauri::Size::Logical(tauri::LogicalSize { width: 780.0, height: 900.0 }))
+        .map_err(|e| e.to_string())?;
+    // Moving between monitors can change DPI and therefore the outer frame width.
+    for _ in 0..3 {
+        let size = window.outer_size().map_err(|e| e.to_string())?;
+        let (x, y) = app_position_left_of(emulator, size.width)?;
+        window.set_position(tauri::Position::Physical(tauri::PhysicalPosition { x, y }))
+            .map_err(|e| e.to_string())?;
+        let actual = window.outer_position().map_err(|e| e.to_string())?;
+        let actual_size = window.outer_size().map_err(|e| e.to_string())?;
+        if actual.x.checked_add_unsigned(actual_size.width) == Some(emulator[0])
+            && actual.y == emulator[1] {
+            window.show().map_err(|e| e.to_string())?;
+            return Ok(());
+        }
+    }
+    Err("ATFarm window placement could not be confirmed".into())
+}
+
+/// Diagnostic DOM observations only; never used as automation/business state.
+#[tauri::command]
+fn spec25_record_ui_evidence(state: serde_json::Value) -> Result<(), String> {
+    if !state.is_object() || state.to_string().len() > 65_536 {
+        return Err("Invalid UI evidence".into());
+    }
+    *SPEC25_UI_EVIDENCE.lock().map_err(|e| e.to_string())? = Some(serde_json::json!({
+        "captured_at_ms": atfarm_diagnostics::current_epoch_ms(), "state": state,
+    }));
+    Ok(())
+}
 
 // =========================================================================
 // SPEC_01 Standard Tauri IPC Commands (Section 7.3)
@@ -90,11 +129,96 @@ fn get_device_logs(
 }
 
 #[tauri::command(rename_all = "snake_case")]
-fn clear_device_logs(
-    host: tauri::State<'_, Arc<DesktopAppHost>>,
-    device_id: Option<String>,
-) {
+fn clear_device_logs(host: tauri::State<'_, Arc<DesktopAppHost>>, device_id: Option<String>) {
     host.spec01_clear_device_logs(device_id.as_deref());
+}
+
+// =========================================================================
+// SPEC_02 Extended Tauri IPC Commands (Section 6.2)
+// =========================================================================
+
+#[tauri::command(rename_all = "snake_case")]
+fn get_game_telemetry(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    app_id: String,
+    device_id: Option<String>,
+) -> Result<GameTelemetryPayload, String> {
+    host.spec02_get_game_telemetry(&app_id, device_id.as_deref())
+}
+
+#[tauri::command(rename_all = "snake_case")]
+fn get_latest_world_snapshot(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    device_id: String,
+) -> Option<WorldSnapshot> {
+    host.spec02_get_latest_world_snapshot(&device_id)
+}
+
+// =========================================================================
+// SPEC_03 Extended Tauri IPC Commands (Section 6.1)
+// =========================================================================
+
+#[tauri::command(rename_all = "snake_case")]
+fn get_instance_task_statuses(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    device_id: String,
+) -> Vec<TaskStatusUpdate> {
+    host.spec03_get_instance_task_statuses(&device_id)
+}
+
+#[tauri::command(rename_all = "snake_case")]
+async fn save_instance_utilities(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    app_id: String,
+    device_id: String,
+    utilities: serde_json::Value,
+) -> Result<InstanceProfile, String> {
+    host.spec03_save_instance_utilities(&app_id, &device_id, utilities)
+        .await
+}
+
+#[tauri::command(rename_all = "snake_case")]
+async fn save_instance_task_config(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    app_id: String, device_id: String, task_id: String, config: serde_json::Value,
+) -> Result<InstanceProfile, String> {
+    host.device_reconciler.save_instance_task_config(&app_id, &device_id, &task_id, config)
+        .await.map_err(|e| e.to_string())
+}
+
+#[tauri::command(rename_all = "snake_case")]
+async fn save_instance_pin_profile(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    app_id: String,
+    device_id: String,
+    pin_profile: String,
+) -> Result<InstanceProfile, String> {
+    host.save_instance_pin_profile(&app_id, &device_id, &pin_profile)
+        .await
+}
+
+#[tauri::command(rename_all = "snake_case")]
+async fn save_instance_sumon_config(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    app_id: String,
+    device_id: String,
+    config: serde_json::Value,
+) -> Result<InstanceProfile, String> {
+    host.spec13_save_instance_sumon_config(&app_id, &device_id, config)
+        .await
+}
+
+#[tauri::command(rename_all = "snake_case")]
+fn trigger_sell_bag_now(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+    device_id: String,
+) -> serde_json::Value {
+    host.spec21_trigger_sell_bag_now(&device_id)
+}
+
+#[tauri::command(rename_all = "snake_case")]
+fn trigger_sell_bag_all(host: tauri::State<'_, Arc<DesktopAppHost>>) -> serde_json::Value {
+    host.spec21_trigger_sell_bag_all()
 }
 
 #[tauri::command]
@@ -109,7 +233,9 @@ fn invoke_ipc(
 }
 
 #[tauri::command]
-fn get_profile_registry(host: tauri::State<'_, Arc<DesktopAppHost>>) -> Result<AppRegistry, String> {
+fn get_profile_registry(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+) -> Result<AppRegistry, String> {
     host.profile_store.get_registry()
 }
 
@@ -281,7 +407,9 @@ fn win_close_or_exit(
 }
 
 #[tauri::command]
-fn ldplayer_get_settings(host: tauri::State<'_, Arc<DesktopAppHost>>) -> Result<serde_json::Value, String> {
+fn ldplayer_get_settings(
+    host: tauri::State<'_, Arc<DesktopAppHost>>,
+) -> Result<serde_json::Value, String> {
     let settings = host.profile_store.get_ldplayer_settings();
     let detected = LdPlayerController::detect_ldconsole_path(settings.custom_path.as_deref());
     let detected_str = detected.map(|p| p.to_string_lossy().to_string());
@@ -299,8 +427,10 @@ fn ldplayer_save_settings(
     settings: LdPlayerSettings,
 ) -> Result<(), String> {
     host.profile_store.save_ldplayer_settings(&settings)?;
-    host.emulator_manager.update_ld_path(settings.custom_path.as_deref());
-    if let Some(detected) = LdPlayerController::detect_ldconsole_path(settings.custom_path.as_deref())
+    host.emulator_manager
+        .update_ld_path(settings.custom_path.as_deref());
+    if let Some(detected) =
+        LdPlayerController::detect_ldconsole_path(settings.custom_path.as_deref())
     {
         host.log_hub.emit_system(
             LogLevel::Info,
@@ -364,7 +494,8 @@ fn save_nv_chinhtuyen_config(
     app_id: String,
     config: NvChinhTuyenConfig,
 ) -> Result<(), String> {
-    host.profile_store.save_nv_chinhtuyen_config(&app_id, &config)
+    host.profile_store
+        .save_nv_chinhtuyen_config(&app_id, &config)
 }
 
 #[tauri::command]
@@ -406,7 +537,8 @@ fn save_nv_batnha_lon_config(
     app_id: String,
     config: NvBatNhaLonConfig,
 ) -> Result<(), String> {
-    host.profile_store.save_nv_batnha_lon_config(&app_id, &config)
+    host.profile_store
+        .save_nv_batnha_lon_config(&app_id, &config)
 }
 
 #[tauri::command]
@@ -524,8 +656,8 @@ fn save_utilities_config(
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-    let data_dir = env::var("ATFARM_DATA_DIR")
-        .unwrap_or_else(|_| "artifacts/runtime-data".to_string());
+    let data_dir =
+        env::var("ATFARM_DATA_DIR").unwrap_or_else(|_| "artifacts/runtime-data".to_string());
 
     let (log_tx, mut log_rx) = mpsc::unbounded_channel::<RunnerLogEvent>();
 
@@ -560,7 +692,17 @@ fn main() {
             arrange_emulator_windows,
             get_device_logs,
             clear_device_logs,
+            get_game_telemetry,
+            get_latest_world_snapshot,
+            get_instance_task_statuses,
+            save_instance_utilities,
+            save_instance_task_config,
+            save_instance_sumon_config,
+            save_instance_pin_profile,
+            trigger_sell_bag_now,
+            trigger_sell_bag_all,
             invoke_ipc,
+            spec25_record_ui_evidence,
             get_profile_registry,
             load_app_profile,
             get_accounts_config,
@@ -610,6 +752,25 @@ fn main() {
         ])
         .setup(|app| {
             let handle = app.handle().clone();
+            if let Some(request) = std::env::args().find_map(|a| a.strip_prefix("--manual-qa=").map(str::to_owned)) {
+                if let Some((device, serial)) = request.split_once(',') {
+                    let device = device.to_owned();
+                    let serial = serial.to_owned();
+                    let observer = handle.state::<Arc<DesktopAppHost>>().inner().clone();
+                    tauri::async_runtime::spawn(async move {
+                        if let Err(error) = observer.run_manual_quest_observer(&device, &serial).await {
+                            observer.log_hub.emit(
+                                Some(&device), &device, LogLevel::Error, LogCategory::Session,
+                                format!("MANUAL_QA: {error}"));
+                            // Never leave the last observation looking live after read failure.
+                            if !error.starts_with("MANUAL_QA_STOPPED_ON_CONTROLLER") {
+                                observer.telemetry_hub.update_runtime(atfarm_contracts::GameRuntimeTelemetry::unattached(
+                                    &device, "libMyGame.so", atfarm_diagnostics::current_epoch_ms()));
+                            }
+                        }
+                    });
+                }
+            }
 
             // Default Compact V5 size 480x820 with safe min size (allow Maximize/Restore on Windows)
             if let Some(window) = handle.get_webview_window("main") {
@@ -664,6 +825,24 @@ fn main() {
                 }
             });
 
+            // SPEC_02: Forward GameTelemetryHub events (`game:snapshot-updated`, throttled >= 1000ms)
+            let handle_telem = handle.clone();
+            let mut telem_rx = host_for_reconciler.telemetry_hub.subscribe();
+            tauri::async_runtime::spawn(async move {
+                while let Ok(ev) = telem_rx.recv().await {
+                    let _ = handle_telem.emit("game:snapshot-updated", &ev);
+                }
+            });
+
+            // SPEC_03: Forward TaskStatusHub events (`task:status-updated`)
+            let handle_tasks = handle.clone();
+            let mut tasks_rx = host_for_reconciler.task_status_hub.subscribe();
+            tauri::async_runtime::spawn(async move {
+                while let Ok(ev) = tasks_rx.recv().await {
+                    let _ = handle_tasks.emit("task:status-updated", &ev);
+                }
+            });
+
             // SPEC_01: Background Scanner every 2500ms with diff-only emit (Section 3.4)
             let host_for_scanner = host_for_reconciler.clone();
             tauri::async_runtime::spawn(async move {
@@ -710,11 +889,71 @@ fn main() {
                                         let _ = s.write_all(resp.as_bytes());
                                         continue;
                                     }
+                                    if let Some(api_path) = path.strip_prefix("/api/spec02/") {
+                                        let json_body = handle_spec02_http_api(
+                                            &host_for_http,
+                                            api_path,
+                                        );
+                                        let resp = format!(
+                                            "HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                                            json_body.len(),
+                                            json_body
+                                        );
+                                        let _ = s.write_all(resp.as_bytes());
+                                        continue;
+                                    }
+                                    if let Some(api_path) = path.strip_prefix("/api/spec03/") {
+                                        let json_body = handle_spec03_http_api(
+                                            &host_for_http,
+                                            api_path,
+                                        );
+                                        let resp = format!(
+                                            "HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                                            json_body.len(),
+                                            json_body
+                                        );
+                                        let _ = s.write_all(resp.as_bytes());
+                                        continue;
+                                    }
+                                    if let Some(route) = path.strip_prefix("/api/spec25/") {
+                                        let data = match route {
+                                            "ui-evidence" => SPEC25_UI_EVIDENCE.lock().ok()
+                                                .and_then(|v| v.clone()).ok_or_else(|| "No DOM evidence received".to_string()),
+                                            "catalog" => host_for_http.invoke_ipc("get_kht2_task_catalog", serde_json::json!({}), "spec25-e2e")
+                                                .map_err(|e| e.to_string()),
+                                            "kb" => host_for_http.invoke_ipc("get_quest_monster_book", serde_json::json!({}), "spec25-e2e")
+                                                .map_err(|e| e.to_string()),
+                                            _ => Err("Unknown SPEC_25 route".to_string()),
+                                        };
+                                        let json_body = match data {
+                                            Ok(data) => serde_json::json!({"ok": true, "data": data}),
+                                            Err(error) => serde_json::json!({"ok": false, "error": error}),
+                                        }.to_string();
+                                        let _ = write!(s, "HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", json_body.len(), json_body);
+                                        continue;
+                                    }
                                     if let Some(action) = path.strip_prefix("/action/") {
                                         println!("[ACTION RECEIVED]: {action}");
                                         let mut eval_info = "window_not_found".to_string();
                                         if let Some(window) = handle.get_webview_window("main") {
-                                            if action == "resize-window" {
+                                            if action == "spec25-place-window" {
+                                                if let Err(error) = place_left_of_emulator(&window) {
+                                                    let body = format!("Window placement failed: {error}");
+                                                    let _ = write!(s, "HTTP/1.1 409 Conflict\r\nContent-Type: text/plain\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", body.len(), body);
+                                                    continue;
+                                                }
+                                            } else if action == "spec25-report-ui" {
+                                                let _ = window.eval(r#"(() => {
+                                                  const text = sel => document.querySelector(sel)?.innerText ?? null;
+                                                  window.__TAURI_INTERNALS__.invoke('spec25_record_ui_evidence', {state: {
+                                                    row_text: text('[data-testid="device-row-ld-1"]'),
+                                                    task_config_ids: Array.from(document.querySelectorAll('[data-testid^="task-config-"]')).map(e => e.dataset.testid),
+                                                    info_text: text('[data-testid="spec25-live-telemetry"]'),
+                                                    kb_text: text('[data-testid="quest-monster-kb"]'),
+                                                    active_tab: text('.atf-tab-btn-active')
+                                                  }});
+                                                })()"#);
+                                            } else if action == "resize-window" {
                                                 let _ = window.set_size(tauri::Size::Logical(tauri::LogicalSize {
                                                     width: 780.0,
                                                     height: 820.0,
@@ -765,11 +1004,42 @@ fn main() {
     host.runtime.shutdown();
 }
 
+fn percent_decode_query_value(input: &str) -> String {
+    let bytes = input.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        match bytes[i] {
+            b'+' => {
+                out.push(b' ');
+                i += 1;
+            }
+            b'%' if i + 2 < bytes.len() => {
+                if let (Some(h), Some(l)) = (
+                    (bytes[i + 1] as char).to_digit(16),
+                    (bytes[i + 2] as char).to_digit(16),
+                ) {
+                    out.push(((h << 4) | l) as u8);
+                    i += 3;
+                } else {
+                    out.push(b'%');
+                    i += 1;
+                }
+            }
+            b => {
+                out.push(b);
+                i += 1;
+            }
+        }
+    }
+    String::from_utf8_lossy(&out).to_string()
+}
+
 fn parse_query_params(query: &str) -> std::collections::HashMap<String, String> {
     let mut map = std::collections::HashMap::new();
     for pair in query.split('&') {
         if let Some((k, v)) = pair.split_once('=') {
-            map.insert(k.to_string(), v.to_string());
+            map.insert(percent_decode_query_value(k), percent_decode_query_value(v));
         }
     }
     map
@@ -844,6 +1114,147 @@ fn handle_spec01_http_api(host: &Arc<DesktopAppHost>, api_path: &str) -> String 
         "arrange" => tauri::async_runtime::block_on(host.spec01_arrange_emulator_windows())
             .map(|msg| serde_json::json!({ "message": msg })),
         _ => Err(format!("Unknown SPEC_01 route: {route}")),
+    };
+
+    match result {
+        Ok(data) => serde_json::json!({ "ok": true, "data": data }).to_string(),
+        Err(err) => serde_json::json!({ "ok": false, "error": err }).to_string(),
+    }
+}
+
+fn handle_spec02_http_api(host: &Arc<DesktopAppHost>, api_path: &str) -> String {
+    let (route, query) = api_path.split_once('?').unwrap_or((api_path, ""));
+    let params = parse_query_params(query);
+    let app_id = params
+        .get("app_id")
+        .cloned()
+        .unwrap_or_else(|| "kht2".to_string());
+
+    let result: Result<serde_json::Value, String> = match route {
+        "telemetry" => {
+            let device_id = params.get("device_id").map(|s| s.as_str());
+            host.spec02_get_game_telemetry(&app_id, device_id)
+                .map(|v| serde_json::to_value(v).unwrap_or_default())
+        }
+        "snapshot" => {
+            let device_id = params
+                .get("device_id")
+                .cloned()
+                .unwrap_or_else(|| "ld-1".to_string());
+            let snap = host.spec02_get_latest_world_snapshot(&device_id);
+            Ok(serde_json::to_value(snap).unwrap_or_default())
+        }
+        _ => Err(format!("Unknown SPEC_02 route: {route}")),
+    };
+
+    match result {
+        Ok(data) => serde_json::json!({ "ok": true, "data": data }).to_string(),
+        Err(err) => serde_json::json!({ "ok": false, "error": err }).to_string(),
+    }
+}
+
+fn handle_spec03_http_api(host: &Arc<DesktopAppHost>, api_path: &str) -> String {
+    let (route, query) = api_path.split_once('?').unwrap_or((api_path, ""));
+    let params = parse_query_params(query);
+    let app_id = params
+        .get("app_id")
+        .cloned()
+        .unwrap_or_else(|| "kht2".to_string());
+    let device_id = params
+        .get("device_id")
+        .cloned()
+        .unwrap_or_else(|| "ld-1".to_string());
+
+    let result: Result<serde_json::Value, String> = match route {
+        "task-statuses" => {
+            let list = host.spec03_get_instance_task_statuses(&device_id);
+            Ok(serde_json::to_value(list).unwrap_or_default())
+        }
+        "save-utilities" => {
+            let parsed_util: Result<serde_json::Value, String> =
+                if let Some(raw_json) = params.get("utilities_json") {
+                    serde_json::from_str::<serde_json::Value>(raw_json)
+                        .map_err(|e| format!("Invalid utilities_json: {e}"))
+                } else {
+                    let repair_pct = params
+                        .get("repair_durability_pct")
+                        .and_then(|s| s.parse::<u8>().ok())
+                        .unwrap_or(10);
+                    let wait_regen_pct = params
+                        .get("wait_regen_pct")
+                        .and_then(|s| s.parse::<u8>().ok())
+                        .unwrap_or(85);
+                    Ok(serde_json::json!({
+                        "page1": {
+                            "repair_enabled": true,
+                            "repair_durability_pct": repair_pct,
+                            "wait_regen_enabled": true,
+                            "wait_regen_pct": wait_regen_pct,
+                            "pk_peace": true,
+                            "use_free_buff": true
+                        }
+                    }))
+                };
+            match parsed_util {
+                Ok(utilities) => tauri::async_runtime::block_on(
+                    host.spec03_save_instance_utilities(&app_id, &device_id, utilities),
+                )
+                .map(|p| serde_json::to_value(p).unwrap_or_default()),
+                Err(e) => Err(e),
+            }
+        }
+        "save-task-config" => {
+            match (params.get("task_id"), params.get("config_json")) {
+                (Some(task_id), Some(raw)) => match serde_json::from_str::<serde_json::Value>(raw) {
+                    Ok(config) => tauri::async_runtime::block_on(
+                        host.device_reconciler.save_instance_task_config(
+                            &app_id, &device_id, task_id, config),
+                    ).map(|profile| serde_json::to_value(profile).unwrap_or_default())
+                        .map_err(|error| error.to_string()),
+                    Err(error) => Err(format!("Invalid config_json: {error}")),
+                },
+                _ => Err("Missing task_id or config_json".into()),
+            }
+        }
+        "save-sumon-config" => {
+            if let Some(raw_json) = params.get("config_json") {
+                match serde_json::from_str::<serde_json::Value>(raw_json) {
+                    Ok(cfg_val) => tauri::async_runtime::block_on(
+                        host.spec13_save_instance_sumon_config(&app_id, &device_id, cfg_val),
+                    )
+                    .map(|p| serde_json::to_value(p).unwrap_or_default()),
+                    Err(e) => Err(format!("Invalid config_json: {e}")),
+                }
+            } else {
+                Err("Missing config_json".to_string())
+            }
+        }
+        "trigger-sell-bag" => Ok(host.spec21_trigger_sell_bag_now(&device_id)),
+        "trigger-sell-bag-all" => Ok(host.spec21_trigger_sell_bag_all()),
+        "simulate-unknown" => {
+            let reason_code = params
+                .get("reason_code")
+                .cloned()
+                .unwrap_or_else(|| "SIMULATED_UNKNOWN_MODAL".to_string());
+            let detail = params
+                .get("detail")
+                .cloned()
+                .unwrap_or_else(|| "E2E-14 simulated unknown state escalation".to_string());
+            host.quest_engine_hook
+                .trigger_simulated_unknown(&device_id, reason_code, detail);
+            Ok(serde_json::json!({ "triggered": true, "device_id": device_id }))
+        }
+        "forensics" => {
+            let dirs: Vec<String> = host
+                .quest_engine_hook
+                .forensic_writer()
+                .list_pack_dirs()
+                .into_iter()
+                .map(|p| atfarm_diagnostics::clean_display_path(&p))
+                .collect();
+            Ok(serde_json::to_value(dirs).unwrap_or_default())
+        }
+        _ => Err(format!("Unknown SPEC_03 route: {route}")),
     };
 
     match result {

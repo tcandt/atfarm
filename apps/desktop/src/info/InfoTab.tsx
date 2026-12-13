@@ -23,6 +23,7 @@ export const LiveTelemetryDetails: React.FC<{ snapshot?: WorldSnapshot | null }>
   const progress = (count: number | null | undefined, required: number) =>
     count == null ? `UNKNOWN / ${required}` : pair(count, required);
   const rows = [
+    ...(s?.observation_mode ? [["Chế độ quan sát", s.observation_mode]] : []),
     ...(s?.quest_safety ? [
       ["PK thực tế / mong muốn", `${mode(s.quest_safety.observed_mode)} / ${mode(s.quest_safety.desired_mode)}`],
       ["Yêu cầu / ACK Luyện công", `${mode(s.quest_safety.requested_mode)} / ${mode(s.quest_safety.acknowledged_mode)}`],
@@ -71,6 +72,11 @@ export const LiveTelemetryDetails: React.FC<{ snapshot?: WorldSnapshot | null }>
       [`#${o.quest_id} · ${o.target} · nguồn`, o.evidence_source ?? "UNKNOWN"],
       [`#${o.quest_id} · ${o.target} · lý do`, o.unknown_reason ?? "—"],
     ]),
+    ...(s?.quest_progress_observations ?? []).map((o, i) => [
+      `Lịch sử game ${i + 1} · ${o.target}`,
+      `${pair(o.reported_current, o.reported_required)} · UNBOUND_PROGRESS · ${o.source} · ${new Date(o.captured_at_ms).toLocaleString("vi-VN")} · Task/lần nhận: —`,
+    ]),
+    ...(s?.quest_history_read_error ? [["Lỗi đọc bằng chứng", s.quest_history_read_error]] : []),
     ["Quái đã xác thực trong KB", value(s?.verified_quest_monster_count)],
     ["Sư Môn", s?.sumon?.status_text ?? "—"],
     ["Lượt đã nhận / đã trả", pair(s?.sumon?.accepted_today, s?.sumon?.completed_today)],

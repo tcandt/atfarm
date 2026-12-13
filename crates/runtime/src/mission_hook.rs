@@ -19,6 +19,7 @@ pub use atfarm_contracts::quest::{
 #[derive(Clone)]
 pub struct GameTelemetryHub {
     inner: Arc<GameTelemetryHubInner>,
+    progress_store: Option<atfarm_store::SqliteStore>,
 }
 
 struct GameTelemetryHubInner {
@@ -39,6 +40,7 @@ impl GameTelemetryHub {
     pub fn new(emit_throttle: Duration) -> Self {
         let (event_tx, _) = broadcast::channel(256);
         Self {
+            progress_store: None,
             inner: Arc::new(GameTelemetryHubInner {
                 runtimes: Mutex::new(HashMap::new()),
                 snapshots: Mutex::new(HashMap::new()),
@@ -51,6 +53,11 @@ impl GameTelemetryHub {
 
     pub fn subscribe(&self) -> broadcast::Receiver<GameSnapshotUpdatedEvent> {
         self.inner.event_tx.subscribe()
+    }
+
+    pub fn with_progress_store(mut self, store: atfarm_store::SqliteStore) -> Self {
+        self.progress_store = Some(store);
+        self
     }
 
     pub fn update_runtime(&self, telemetry: GameRuntimeTelemetry) {
@@ -119,6 +126,11 @@ impl GameTelemetryHub {
         runtime_override: Option<GameRuntimeTelemetry>,
         force_emit: bool,
     ) {
+        if let Some(store) = &self.progress_store {
+            if let Err(error) = store.record_quest_progress_evidence(&snapshot) {
+                snapshot.quest_history_read_error = Some(format!("EVIDENCE_STORE_FAILED: {error}"));
+            }
+        }
         snapshot.live_task_summary = atfarm_task_engine::data_kb::objectives::live_task_summary(&snapshot);
         {
             let mut snaps = self.inner.snapshots.lock().unwrap();

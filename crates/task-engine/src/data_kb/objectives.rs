@@ -138,21 +138,48 @@ pub fn validate_quest_pickup(snapshot: &WorldSnapshot, id: u32, index: i32) -> R
 }
 
 type ObjectiveKey = (u32, String, String, String, u32);
+type TrackerIdentity = (String, u32, u64, Option<u32>, Option<String>);
 
 fn key(value: &Progress) -> ObjectiveKey {
     (value.quest_id, value.objective_id.clone(), value.objective_type.clone(),
         value.target.clone(), value.required_count)
 }
 
+fn annotate_observations(snapshot: &WorldSnapshot, value: &mut Progress) {
+    if value.objective_type != "KILL" || !snapshot.sha256_verified || !snapshot.integrity_ok {
+        return;
+    }
+    // Label/count similarity is only a search aid. It cannot create a task or
+    // acceptance-epoch binding, choose the last line, or override a RAM counter.
+    value.observation_refs = snapshot.quest_progress_observations.iter()
+        .filter(|o| o.source == "PINNED_GAME_HISTORY"
+            && snapshot.captured_at_ms.checked_sub(o.captured_at_ms).is_some_and(|age| age <= 2_000)
+            && o.reported_required == value.required_count
+            && o.reported_current <= o.reported_required
+            && crate::goals::sumon::resolver::exact_name_matches(&o.target, &value.target))
+        .map(|o| o.evidence_id.clone()).collect();
+    if !value.observation_refs.is_empty() && value.status == Status::Unknown {
+        value.status = Status::UnboundProgress;
+        value.unknown_reason = Some("HISTORY_TASK_AND_ACCEPTANCE_EPOCH_UNBOUND".into());
+    }
+}
+
 #[derive(Default)]
 pub struct ObjectiveTracker {
-    identity: Option<(String, u32, u64, Option<String>)>,
+    identity: Option<TrackerIdentity>,
     confirmed: BTreeMap<ObjectiveKey, (u32, u64)>,
 }
 
 impl ObjectiveTracker {
     pub fn observe(&mut self, snapshot: &mut WorldSnapshot) {
-        let identity = (snapshot.device_id.clone(), snapshot.pid, snapshot.lib_base_va, snapshot.role_name.clone());
+        if !snapshot.sha256_verified || !snapshot.integrity_ok {
+            self.identity = None;
+            self.confirmed.clear();
+            snapshot.objective_progress.clear();
+            return;
+        }
+        let identity = (snapshot.device_id.clone(), snapshot.pid, snapshot.lib_base_va,
+            snapshot.self_npc_id, snapshot.role_name.clone());
         if self.identity.as_ref() != Some(&identity) {
             self.confirmed.clear();
             self.identity = Some(identity);
@@ -167,8 +194,10 @@ impl ObjectiveTracker {
                     last_confirmed_count: None, observed_ui_count: None,
                     status: Status::Unknown, evidence_source: o.source.clone(),
                     updated_at_ms: None, unknown_reason: None,
+                    observation_refs: Vec::new(),
                 };
                 self.confirm(&mut value, snapshot.captured_at_ms);
+                annotate_observations(snapshot, &mut value);
                 progress.push(value);
             }
         }
@@ -188,6 +217,7 @@ impl ObjectiveTracker {
                 observed_ui_count: None, status: Status::Unknown,
                 evidence_source: count.map(|_| "TYPED_MISSION_PROGRESS".into()),
                 updated_at_ms: None, unknown_reason: None,
+                observation_refs: Vec::new(),
             };
             self.confirm(&mut value, snapshot.captured_at_ms);
             if super::progress::mission_progress_conflict(snapshot, mission.mission_id) {
@@ -234,14 +264,14 @@ impl ObjectiveTracker {
         match (value.observed_count, value.evidence_source.as_deref()) {
             (Some(_), Some("OBSERVED_UI" | "MANUAL_QA")) => {
                 value.observed_ui_count = value.observed_count.take();
-                value.status = Status::ObservedUi;
+                value.status = Status::ObservedProgress;
                 value.unknown_reason = Some("UI_OBSERVATION_NOT_RUNTIME_AUTHORITY".into());
             }
             (Some(count), Some("COHERENT_INVENTORY" | "EXACT_KILLER_CONDITION"
                 | "TYPED_MISSION_PROGRESS" | "EXACT_GAME_ACK")) => {
                 if previous.is_some_and(|(_, before)| at_ms < before) {
                     value.observed_count = None;
-                    value.status = Status::Stale;
+                    value.status = Status::StaleProgress;
                     value.unknown_reason = Some("OUT_OF_ORDER_OBSERVATION".into());
                 } else if value.objective_type != "COLLECT"
                     && (count > value.required_count || previous.is_some_and(|(n, _)| count < n))
@@ -253,13 +283,13 @@ impl ObjectiveTracker {
                     self.confirmed.insert(key, (count, at_ms));
                     value.last_confirmed_count = Some(count);
                     value.updated_at_ms = Some(at_ms);
-                    value.status = if count >= value.required_count { Status::Complete } else { Status::Verified };
+                    value.status = Status::VerifiedProgress;
                 }
             }
             _ => {
                 value.observed_count = None;
-                value.status = if previous.is_some() { Status::Stale }
-                    else if value.observed_ui_count.is_some() { Status::ObservedUi } else { Status::NotRead };
+                value.status = if previous.is_some() { Status::StaleProgress }
+                    else if value.observed_ui_count.is_some() { Status::ObservedProgress } else { Status::Unknown };
                 value.unknown_reason = Some("AUTHORITATIVE_COUNTER_NOT_READ".into());
             }
         }
@@ -277,6 +307,7 @@ mod tests {
             last_confirmed_count: None, observed_ui_count: None, status: Status::Unknown,
             evidence_source: Some("EXACT_KILLER_CONDITION".into()),
             updated_at_ms: None, unknown_reason: None,
+            observation_refs: Vec::new(),
         }
     }
 
@@ -407,8 +438,8 @@ mod tests {
         let mut unknown = sample(None);
         tracker.confirm(&mut unknown, 100);
         assert_eq!(unknown.observed_count, None);
-        assert_eq!(unknown.status, Status::NotRead);
-        for (count, state) in [(0, Status::Verified), (1, Status::Verified), (10, Status::Complete)] {
+        assert_eq!(unknown.status, Status::Unknown);
+        for (count, state) in [(0, Status::VerifiedProgress), (1, Status::VerifiedProgress), (10, Status::VerifiedProgress)] {
             let mut value = sample(Some(count));
             tracker.confirm(&mut value, 200 + u64::from(count));
             assert_eq!(value.status, state);
@@ -416,7 +447,7 @@ mod tests {
         }
         let mut stale = sample(None);
         tracker.confirm(&mut stale, 300);
-        assert_eq!(stale.status, Status::Stale);
+        assert_eq!(stale.status, Status::StaleProgress);
         assert_eq!(stale.observed_count, None);
         assert_eq!(stale.last_confirmed_count, Some(10));
         let mut conflict = sample(Some(1));
@@ -437,7 +468,7 @@ mod tests {
             assert_eq!(value.observed_count, None);
             if source == "OBSERVED_UI" || source == "MANUAL_QA" {
                 assert_eq!(value.observed_ui_count, Some(1));
-                assert_eq!(value.status, Status::ObservedUi);
+                assert_eq!(value.status, Status::ObservedProgress);
             }
         }
     }
@@ -467,7 +498,7 @@ mod tests {
             let mut value = sample(Some(1));
             value.objective_type = kind.into();
             tracker.confirm(&mut value, 100);
-            assert_eq!(value.status, Status::Verified);
+            assert_eq!(value.status, Status::VerifiedProgress);
             let mut other = value.clone();
             other.objective_id = "other".into();
             other.observed_count = None;
@@ -480,7 +511,7 @@ mod tests {
         collect.target = "Thiêu tửu".into();
         collect.evidence_source = Some("COHERENT_INVENTORY".into());
         tracker.confirm(&mut collect, 300);
-        assert_eq!(collect.status, Status::Complete);
+        assert_eq!(collect.status, Status::VerifiedProgress);
     }
 
     #[test]
@@ -495,6 +526,20 @@ mod tests {
         tracker.observe(&mut s);
         value.observed_count = None;
         tracker.confirm(&mut value, s.captured_at_ms + 1);
+        assert_eq!(value.last_confirmed_count, None);
+        value.observed_count = Some(2);
+        tracker.confirm(&mut value, s.captured_at_ms + 2);
+        s.self_npc_id = Some(55);
+        tracker.observe(&mut s);
+        value.observed_count = None;
+        tracker.confirm(&mut value, s.captured_at_ms + 3);
+        assert_eq!(value.last_confirmed_count, None);
+        value.observed_count = Some(3);
+        tracker.confirm(&mut value, s.captured_at_ms + 4);
+        s.integrity_ok = false;
+        tracker.observe(&mut s);
+        value.observed_count = None;
+        tracker.confirm(&mut value, s.captured_at_ms + 5);
         assert_eq!(value.last_confirmed_count, None);
     }
 
@@ -522,7 +567,7 @@ mod tests {
         assert_eq!(s.objective_progress[0].observed_count, None);
         s.task_sources[0].killer_conditions[0].current = 1;
         tracker.observe(&mut s);
-        assert_eq!(s.objective_progress[0].status, Status::Verified);
+        assert_eq!(s.objective_progress[0].status, Status::VerifiedProgress);
         assert_eq!(s.objective_progress[0].observed_count, Some(1));
     }
 
@@ -536,5 +581,43 @@ mod tests {
         s.main_quest = None;
         ObjectiveTracker::default().observe(&mut s);
         assert!(s.objective_progress.is_empty());
+    }
+
+    #[test]
+    fn history_is_candidate_evidence_and_never_selects_latest_or_max_counter() {
+        use atfarm_contracts::quest_safety::QuestProgressObservation;
+        let (mut s, _) = bound_fixture();
+        s.main_quest = crate::goals::main_quest::execution::observe(&s);
+        s.quest_progress_observations = [1, 10, 3].into_iter().map(|n| QuestProgressObservation {
+            evidence_id: format!("test-history-{n}"), source: "PINNED_GAME_HISTORY".into(),
+            target: "Côn đồ".into(), reported_current: n, reported_required: 10,
+            captured_at_ms: s.captured_at_ms, received_at_ms: None, quest_id: None,
+            objective_id: None, target_template_key: None, quest_epoch: None,
+        }).collect();
+        let mut tracker = ObjectiveTracker::default();
+        tracker.observe(&mut s);
+        let o = &s.objective_progress[0];
+        assert_eq!(o.status, Status::UnboundProgress);
+        assert_eq!(o.observation_refs.len(), 3);
+        assert_eq!((o.observed_count, o.observed_ui_count, o.last_confirmed_count), (None, None, None));
+        assert_eq!(s.main_quest.as_ref().unwrap().objectives[0].current, None);
+        assert!(!s.main_quest.as_ref().unwrap().execution_ready);
+        assert!(validate_quest_target(&s, 44, Some(7)).is_err());
+        s.captured_at_ms += 2_001;
+        tracker.observe(&mut s);
+        assert!(s.objective_progress[0].observation_refs.is_empty());
+        for observation in &mut s.quest_progress_observations {
+            observation.captured_at_ms = s.captured_at_ms;
+        }
+        s.map_id = Some(200);
+        tracker.observe(&mut s);
+        assert_eq!(s.objective_progress[0].observed_count, None);
+        s.quest_progress_observations.clear(); // Eviction is not a reset to zero.
+        tracker.observe(&mut s);
+        assert_eq!(s.objective_progress[0].status, Status::Unknown);
+        assert_eq!(s.objective_progress[0].last_confirmed_count, None);
+        s.main_quest.as_mut().unwrap().quest_id = 743;
+        tracker.observe(&mut s);
+        assert!(s.objective_progress[0].observation_refs.is_empty());
     }
 }

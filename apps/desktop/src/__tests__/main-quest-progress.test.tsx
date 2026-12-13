@@ -81,3 +81,26 @@ it("shows event cooldown, mode acknowledgement and UI evidence separately", () =
   expect(html).toContain('data-testid="quest-event-blocker"');
   expect(html).not.toContain("0 / 10");
 });
+
+it("renders every unbound history observation without filling the authoritative counter", () => {
+  const snapshot = {
+    observation_mode: "MANUAL_QA",
+    objective_progress: [{
+      quest_id: 742, objective_id: "kill", objective_type: "KILL", target: "Côn đồ",
+      required_count: 10, observed_count: null, last_confirmed_count: null,
+      observed_ui_count: null, status: "UNBOUND_PROGRESS", evidence_source: null,
+      updated_at_ms: null, unknown_reason: "HISTORY_TASK_AND_ACCEPTANCE_EPOCH_UNBOUND",
+    }],
+    quest_progress_observations: [1, 10, 3].map(n => ({
+      evidence_id: `test-${n}`, source: "PINNED_GAME_HISTORY", target: "Côn đồ",
+      reported_current: n, reported_required: 10, captured_at_ms: 100000,
+      received_at_ms: null, quest_id: null, objective_id: null, target_template_key: null, quest_epoch: null,
+    })),
+  } as WorldSnapshot;
+  const html = renderToStaticMarkup(<LiveTelemetryDetails snapshot={snapshot} />);
+  expect(html).toContain("MANUAL_QA");
+  for (const n of [1, 10, 3]) expect(html).toContain(`${n} / 10`);
+  expect(html).toContain("UNKNOWN / 10");
+  expect(html).toContain("Task/lần nhận: —");
+  expect(snapshot.objective_progress?.[0].observed_count).toBeNull();
+});
